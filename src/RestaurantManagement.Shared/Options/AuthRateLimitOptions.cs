@@ -10,6 +10,8 @@ namespace RestaurantManagement.Shared.Options
         public EndpointRateLimit ForgotPassword { get; set; } = new() { PermitLimit = 3, WindowSeconds = 600 };
         public EndpointRateLimit ResetPassword { get; set; } = new() { PermitLimit = 10, WindowSeconds = 600 };
         public EndpointRateLimit ChangePassword { get; set; } = new() { PermitLimit = 10, WindowSeconds = 60 };
+        public EndpointRateLimit PostalCodeLookup { get; set; } = new() { PermitLimit = 30, WindowSeconds = 60 };
+        public EndpointRateLimit PinSignIn { get; set; } = new() { PermitLimit = 60, WindowSeconds = 60 };
         public string[] TrustedProxies { get; set; } = Array.Empty<string>();
     }
 

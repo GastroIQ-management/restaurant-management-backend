@@ -1,6 +1,6 @@
 # Plan: Postal-code lookup client and new rate-limit policies
 
-**Source:** Request: frontend onboarding gaps of 2026-11-26, items 3 and 7 (foundations)   **Date:** 2026-11-26   **Status:** Approved
+**Source:** Request: frontend onboarding gaps of 2026-11-26, items 3 and 7 (foundations)   **Date:** 2026-11-26   **Status:** In progress
 **Risk:** High — new Shared contract and a new external integration
 **Kind:** Setup — client and wiring only, no endpoint yet; skips `/test`
 
@@ -31,7 +31,7 @@ precedent for an external service. Used by slices `2026-11-26-postal-code-lookup
 - [ ] No out-of-scope changes
 
 ## Checklist
-- [ ] T1 — Shared postal-code lookup contract and ViaCEP client
+- [x] T1 — Shared postal-code lookup contract and ViaCEP client
 - [ ] T2 — Register the client and the two rate-limit policies
 
 ## Assumptions

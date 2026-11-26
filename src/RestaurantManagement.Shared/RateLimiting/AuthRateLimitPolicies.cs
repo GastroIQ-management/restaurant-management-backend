@@ -10,5 +10,7 @@ namespace RestaurantManagement.Shared.RateLimiting
         public const string ForgotPassword = "auth-forgot-password";
         public const string ResetPassword = "auth-reset-password";
         public const string ChangePassword = "auth-change-password";
+        public const string PostalCodeLookup = "postal-code-lookup";
+        public const string PinSignIn = "pin-sign-in";
     }
 }

@@ -17,6 +17,8 @@ namespace RestaurantManagement.Shared.Options
             ValidateEndpoint(nameof(options.ForgotPassword), options.ForgotPassword, failures);
             ValidateEndpoint(nameof(options.ResetPassword), options.ResetPassword, failures);
             ValidateEndpoint(nameof(options.ChangePassword), options.ChangePassword, failures);
+            ValidateEndpoint(nameof(options.PostalCodeLookup), options.PostalCodeLookup, failures);
+            ValidateEndpoint(nameof(options.PinSignIn), options.PinSignIn, failures);
             ValidateTrustedProxies(options.TrustedProxies, failures);
 
             return failures.Count == 0
