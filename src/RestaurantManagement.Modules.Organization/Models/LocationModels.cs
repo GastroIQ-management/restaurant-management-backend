@@ -75,9 +75,23 @@ namespace RestaurantManagement.Modules.Organization.Models
             set => _district = string.IsNullOrWhiteSpace(value) ? null : value.Trim();
         }
 
-        // T2 adds validation and blank-to-null handling
-        public string? Cnpj { get; set; }
-        public string? LegalName { get; set; }
+        private string? _cnpj;
+
+        [Cnpj]
+        public string? Cnpj
+        {
+            get => _cnpj;
+            set => _cnpj = string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+        }
+
+        private string? _legalName;
+
+        [MaxLength(150, ErrorMessage = "MaxLengthAttribute_ValidationError")]
+        public string? LegalName
+        {
+            get => _legalName;
+            set => _legalName = string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+        }
 
         [RegularExpression("^(Store|CentralKitchen)$", ErrorMessage = "LocationType_ValidationError")]
         public string? Type { get; set; }

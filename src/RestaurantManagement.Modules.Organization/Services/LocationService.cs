@@ -70,6 +70,8 @@ namespace RestaurantManagement.Modules.Organization.Services
                 StreetNumber = request.StreetNumber,
                 AddressLine2 = request.AddressLine2,
                 District = request.District,
+                Cnpj = CnpjAttribute.Normalize(request.Cnpj),
+                LegalName = request.LegalName,
                 Status = LocationStatus.Active,
                 TimeZone = request.TimeZone!,
                 Type = ParseType(request.Type) ?? LocationType.Store,
@@ -133,6 +135,8 @@ namespace RestaurantManagement.Modules.Organization.Services
             location.StreetNumber = request.StreetNumber;
             location.AddressLine2 = request.AddressLine2;
             location.District = request.District;
+            location.Cnpj = CnpjAttribute.Normalize(request.Cnpj);
+            location.LegalName = request.LegalName;
             location.Status = request.Status ?? location.Status;
             location.TimeZone = request.TimeZone!;
             location.Type = ParseType(request.Type) ?? location.Type;

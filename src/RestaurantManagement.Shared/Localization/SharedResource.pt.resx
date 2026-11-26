@@ -204,6 +204,9 @@
   <data name="IanaTimeZone_ValidationError" xml:space="preserve">
     <value>O campo {0} deve ser um fuso horário IANA válido.</value>
   </data>
+  <data name="Cnpj_ValidationError" xml:space="preserve">
+    <value>O campo {0} deve ser um CNPJ válido.</value>
+  </data>
   <data name="UrlAttribute_ValidationError" xml:space="preserve">
     <value>O campo {0} não é uma URL válida.</value>
   </data>

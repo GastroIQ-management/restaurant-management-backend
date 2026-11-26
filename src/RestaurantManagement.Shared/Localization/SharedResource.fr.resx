@@ -204,6 +204,9 @@
   <data name="IanaTimeZone_ValidationError" xml:space="preserve">
     <value>Le champ {0} doit être un fuseau horaire IANA valide.</value>
   </data>
+  <data name="Cnpj_ValidationError" xml:space="preserve">
+    <value>Le champ {0} doit être un CNPJ valide.</value>
+  </data>
   <data name="UrlAttribute_ValidationError" xml:space="preserve">
     <value>Le champ {0} n'est pas une URL valide.</value>
   </data>
