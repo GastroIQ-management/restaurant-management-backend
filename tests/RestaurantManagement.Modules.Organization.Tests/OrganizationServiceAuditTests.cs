@@ -6,7 +6,7 @@ using NSubstitute;
 using NSubstitute.ExceptionExtensions;
 using RestaurantManagement.Modules.Organization.Entities;
 using RestaurantManagement.Modules.Organization.Models;
-using RestaurantManagement.Modules.Organization.Services;
+using RestaurantManagement.Modules.Organization.Services.Organizations;
 using RestaurantManagement.Shared;
 using RestaurantManagement.Shared.Data.Tenancy;
 using RestaurantManagement.Shared.Services.AuditLog;

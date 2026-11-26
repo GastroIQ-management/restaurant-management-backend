@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Authorization;
 using System.Security.Claims;
 using RestaurantManagement.Shared.Utils.Exceptions;
 using RestaurantManagement.Modules.Organization.Models;
-using RestaurantManagement.Modules.Organization.Services;
+using RestaurantManagement.Modules.Organization.Services.Organizations;
 
 namespace RestaurantManagement.Modules.Organization.Controllers
 {

@@ -40,7 +40,10 @@ using RestaurantManagement.Modules.Identity.Services.Sessions;
 using RestaurantManagement.Modules.Menu.Data;
 using RestaurantManagement.Modules.Menu.Services;
 using RestaurantManagement.Modules.Organization.Data;
-using RestaurantManagement.Modules.Organization.Services;
+using RestaurantManagement.Modules.Organization.Services.BusinessDays;
+using RestaurantManagement.Modules.Organization.Services.Locations;
+using RestaurantManagement.Modules.Organization.Services.Organizations;
+using RestaurantManagement.Modules.Organization.Services.PostalCodes;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -320,6 +323,7 @@ builder.Services.AddSingleton<IPasswordHasher, BcryptPasswordHasher>();
 // Organization Module Services
 builder.Services.AddScoped<IOrganizationService, OrganizationService>();
 builder.Services.AddScoped<ILocationService, LocationService>();
+builder.Services.AddScoped<IPostalCodeService, PostalCodeService>();
 
 // Menu Module Services
 builder.Services.AddScoped<RestaurantManagement.Modules.Menu.Services.IMenuService, RestaurantManagement.Modules.Menu.Services.MenuService>();
@@ -327,9 +331,9 @@ builder.Services.AddScoped<RestaurantManagement.Modules.Menu.Services.IMenuCateg
 builder.Services.AddScoped<RestaurantManagement.Modules.Menu.Services.IMenuChangesService, RestaurantManagement.Modules.Menu.Services.MenuChangesService>();
 
 // Cross-Module Contracts (Shared interface, implemented by the owning module)
-builder.Services.AddScoped<IOrganizationLookup, RestaurantManagement.Modules.Organization.Services.OrganizationLookup>();
+builder.Services.AddScoped<IOrganizationLookup, RestaurantManagement.Modules.Organization.Services.Organizations.OrganizationLookup>();
 builder.Services.AddSingleton<IBusinessDayCalculator, BusinessDayCalculator>();
-builder.Services.AddScoped<ILocationBusinessDay, RestaurantManagement.Modules.Organization.Services.LocationBusinessDay>();
+builder.Services.AddScoped<ILocationBusinessDay, RestaurantManagement.Modules.Organization.Services.BusinessDays.LocationBusinessDay>();
 builder.Services.AddScoped<IMemberAccessLookup, RestaurantManagement.Modules.Identity.Services.Members.MemberAccessLookup>();
 builder.Services.AddScoped<IOrganizationAccessSetup, RestaurantManagement.Modules.Identity.Services.Members.OrganizationAccessSetup>();
 builder.Services.AddScoped<RestaurantManagement.Modules.Identity.Services.Members.IMemberAccessService, RestaurantManagement.Modules.Identity.Services.Members.MemberAccessService>();

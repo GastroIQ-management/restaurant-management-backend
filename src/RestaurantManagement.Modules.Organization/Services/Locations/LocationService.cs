@@ -6,6 +6,7 @@ using Npgsql;
 using RestaurantManagement.Modules.Organization.Data;
 using RestaurantManagement.Modules.Organization.Entities;
 using RestaurantManagement.Modules.Organization.Models;
+using RestaurantManagement.Modules.Organization.Services.Organizations;
 using RestaurantManagement.Shared.Auth;
 using RestaurantManagement.Shared.Utils.Exceptions;
 using RestaurantManagement.Shared.Data.Changes;
@@ -14,9 +15,8 @@ using RestaurantManagement.Shared.Data.Versioning;
 using RestaurantManagement.Shared.Models;
 using RestaurantManagement.Shared.Services.AuditLog;
 using RestaurantManagement.Shared.Services.Changes;
-using RestaurantManagement.Shared.Services.PostalCodes;
 
-namespace RestaurantManagement.Modules.Organization.Services
+namespace RestaurantManagement.Modules.Organization.Services.Locations
 {
     public class LocationService : ILocationService
     {
@@ -27,7 +27,6 @@ namespace RestaurantManagement.Modules.Organization.Services
         private readonly IAuditLog _auditLog;
         private readonly ILogger<LocationService> _logger;
         private readonly ChangeReader? _changeReader;
-        private readonly IPostalCodeLookup? _postalCodeLookup;
         private readonly LocationCodeGenerator _codeGenerator;
         private const int MaxCodeGenerationTries = 10;
 
@@ -38,8 +37,7 @@ namespace RestaurantManagement.Modules.Organization.Services
             IStringLocalizer<SharedResource> localizer,
             IAuditLog auditLog,
             ILogger<LocationService> logger,
-            ChangeReader? changeReader = null,
-            IPostalCodeLookup? postalCodeLookup = null)
+            ChangeReader? changeReader = null)
         {
             _orgDb = orgDb;
             _accessGuard = accessGuard;
@@ -48,7 +46,6 @@ namespace RestaurantManagement.Modules.Organization.Services
             _auditLog = auditLog;
             _logger = logger;
             _changeReader = changeReader;
-            _postalCodeLookup = postalCodeLookup;
             _codeGenerator = new LocationCodeGenerator(orgDb, localizer);
         }
 
@@ -227,43 +224,7 @@ namespace RestaurantManagement.Modules.Organization.Services
             return locations.Select(MapToResponse).ToList();
         }
 
-        public async Task<PostalCodeResponse> GetPostalCodeAsync(string country, string code, CancellationToken cancellationToken = default)
-        {
-            RequireOrganizationId();
-
-            // The access check comes first so no lookup is sent for a caller who may not use it
-            await RequireAnyAccessAsync();
-
-            var result = await _postalCodeLookup!.FindAsync(country, code, cancellationToken);
-            return result.Status switch
-            {
-                PostalCodeLookupStatus.Found => MapPostalCode(result.Address!),
-                PostalCodeLookupStatus.Invalid => throw PostalCodeError(OrganizationErrorCodes.PostalCodeInvalid, "PostalCodeInvalid"),
-                PostalCodeLookupStatus.NotFound => throw PostalCodeError(OrganizationErrorCodes.PostalCodeNotFound, "PostalCodeNotFound"),
-                PostalCodeLookupStatus.NotSupported => throw PostalCodeError(OrganizationErrorCodes.PostalCodeCountryNotSupported, "PostalCodeCountryNotSupported"),
-                _ => throw PostalCodeError(OrganizationErrorCodes.PostalCodeLookupUnavailable, "PostalCodeLookupUnavailable")
-            };
-        }
-
-        private BusinessException PostalCodeError(ErrorCode code, string messageKey)
-            => new(code, _localizer[messageKey].Value);
-
-        private static PostalCodeResponse MapPostalCode(PostalCodeAddressDto address)
-        {
-            var digits = new string(address.PostalCode.Where(char.IsDigit).ToArray());
-            return new PostalCodeResponse
-            {
-                PostalCode = digits.Length == 8 ? $"{digits[..5]}-{digits[5..]}" : address.PostalCode,
-                Street = address.Street,
-                District = address.District,
-                City = address.City,
-                State = address.State,
-                Country = address.Country
-            };
-        }
-
         private Task RequireOwnerAsync() => _accessGuard.RequireOwnerAsync();
-
         private Task RequireAnyAccessAsync() => _accessGuard.RequireAnyAccessAsync();
 
         // Locations Manage at the location; an edit that sets the status Closed needs the Owner.

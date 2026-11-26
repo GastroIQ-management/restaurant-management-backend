@@ -6,7 +6,7 @@ using Microsoft.Extensions.Localization;
 using RestaurantManagement.Shared.Utils.Exceptions;
 using System.Security.Claims;
 using RestaurantManagement.Modules.Organization.Models;
-using RestaurantManagement.Modules.Organization.Services;
+using RestaurantManagement.Modules.Organization.Services.Locations;
 using RestaurantManagement.Shared.Models;
 
 namespace RestaurantManagement.Modules.Organization.Controllers

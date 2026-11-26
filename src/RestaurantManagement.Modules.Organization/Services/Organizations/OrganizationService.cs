@@ -16,7 +16,7 @@ using RestaurantManagement.Shared.Auth;
 using RestaurantManagement.Shared.Services.Identity;
 using RestaurantManagement.Shared.Utils.Exceptions;
 
-namespace RestaurantManagement.Modules.Organization.Services
+namespace RestaurantManagement.Modules.Organization.Services.Organizations
 {
     public class OrganizationService : IOrganizationService
     {

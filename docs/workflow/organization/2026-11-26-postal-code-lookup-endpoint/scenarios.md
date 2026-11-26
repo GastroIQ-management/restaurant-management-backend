@@ -40,6 +40,7 @@ None. `LocationService` gets a new optional last constructor parameter, so no ex
 
 ## Assumptions
 - Decision taken: `LocationService` receives `IPostalCodeLookup` as an optional last constructor parameter (`postalCodeLookup = null`, like `changeReader`), so no existing test is forced to change. The implementer may make it required only together with updating those tests.
+- Decision taken at review: the unit tests now target `PostalCodeService` (required `IPostalCodeLookup`), not `LocationService`; only `CreateSut` and `using` lines changed, no assertion.
 - Decision taken: the service method is `GetPostalCodeAsync(string country, string code, CancellationToken)` returning `PostalCodeResponse` (stubs created). The service formats the 8 digits as `NNNNN-NNN`.
 - Decision taken: translations are not pinned to literal text (the resource keys are the implementer's choice); the tests check code, real text and difference between languages.
 - Decision taken: unit tests cover only service-only rules (any access suffices, arguments forwarded as sent); status codes, codes, messages, 401/403 and 429 are tested once, over HTTP.

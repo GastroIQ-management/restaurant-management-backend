@@ -3,7 +3,7 @@ using RestaurantManagement.Modules.Organization.Data;
 using RestaurantManagement.Modules.Organization.Entities;
 using RestaurantManagement.Shared.Services.Organization;
 
-namespace RestaurantManagement.Modules.Organization.Services
+namespace RestaurantManagement.Modules.Organization.Services.Organizations
 {
     public class OrganizationLookup : IOrganizationLookup
     {

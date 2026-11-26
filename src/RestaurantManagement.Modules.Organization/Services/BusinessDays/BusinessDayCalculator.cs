@@ -1,4 +1,4 @@
-namespace RestaurantManagement.Modules.Organization.Services
+namespace RestaurantManagement.Modules.Organization.Services.BusinessDays
 {
     public class BusinessDayCalculator : IBusinessDayCalculator
     {

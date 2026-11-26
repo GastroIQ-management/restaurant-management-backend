@@ -1,6 +1,6 @@
 using RestaurantManagement.Shared.Utils.Exceptions;
 
-namespace RestaurantManagement.Modules.Organization.Services
+namespace RestaurantManagement.Modules.Organization.Services.Organizations
 {
     /// <summary>Error codes of this feature (the comment on each line is the value and status it answers).</summary>
     [ErrorCodeCatalog]

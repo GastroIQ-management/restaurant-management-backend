@@ -1,5 +1,5 @@
 using RestaurantManagement.Modules.Organization.Entities;
-using RestaurantManagement.Modules.Organization.Services;
+using RestaurantManagement.Modules.Organization.Services.BusinessDays;
 using Shouldly;
 
 namespace RestaurantManagement.Modules.Organization.Tests

@@ -3,7 +3,7 @@ using System;
 using System.Threading.Tasks;
 using RestaurantManagement.Modules.Organization.Models;
 
-namespace RestaurantManagement.Modules.Organization.Services
+namespace RestaurantManagement.Modules.Organization.Services.Organizations
 {
     public interface IOrganizationService
     {

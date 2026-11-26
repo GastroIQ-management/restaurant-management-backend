@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.Hosting;
 using RestaurantManagement.Modules.Identity.Services.Sessions;
 using RestaurantManagement.Modules.Menu.Services;
-using RestaurantManagement.Modules.Organization.Services;
+using RestaurantManagement.Modules.Organization.Services.Organizations;
 using RestaurantManagement.Shared.Utils.Exceptions;
 using Shouldly;
 

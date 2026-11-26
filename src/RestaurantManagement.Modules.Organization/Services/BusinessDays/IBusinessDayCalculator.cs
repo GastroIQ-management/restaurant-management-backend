@@ -1,4 +1,4 @@
-namespace RestaurantManagement.Modules.Organization.Services
+namespace RestaurantManagement.Modules.Organization.Services.BusinessDays
 {
     /// <summary>
     /// Computes the business day a moment belongs to for a location: the local date in the

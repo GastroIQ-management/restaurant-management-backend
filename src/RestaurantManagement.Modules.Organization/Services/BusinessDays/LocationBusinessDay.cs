@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using RestaurantManagement.Modules.Organization.Data;
 using RestaurantManagement.Shared.Services.Organization;
 
-namespace RestaurantManagement.Modules.Organization.Services
+namespace RestaurantManagement.Modules.Organization.Services.BusinessDays
 {
     public class LocationBusinessDay : ILocationBusinessDay
     {

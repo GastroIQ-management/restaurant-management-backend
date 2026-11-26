@@ -1,10 +1,11 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
 using RestaurantManagement.Modules.Organization.Data;
+using RestaurantManagement.Modules.Organization.Services.Organizations;
 using RestaurantManagement.Shared;
 using RestaurantManagement.Shared.Utils.Exceptions;
 
-namespace RestaurantManagement.Modules.Organization.Services
+namespace RestaurantManagement.Modules.Organization.Services.Locations
 {
     // Location codes: normalizes them, checks they are free, and numbers the ones created without a code (lowest free LOC<n>).
     internal sealed class LocationCodeGenerator

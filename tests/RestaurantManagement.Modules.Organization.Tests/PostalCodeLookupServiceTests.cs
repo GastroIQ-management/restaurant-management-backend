@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Logging;
 using NSubstitute;
-using RestaurantManagement.Modules.Organization.Services;
+using RestaurantManagement.Modules.Organization.Services.PostalCodes;
 using RestaurantManagement.Shared.Auth;
 using RestaurantManagement.Shared.Services.AuditLog;
 using RestaurantManagement.Shared.Services.PostalCodes;
@@ -12,7 +12,7 @@ using Xunit;
 namespace RestaurantManagement.Modules.Organization.Tests
 {
     /// <summary>
-    /// The postal-code lookup of LocationService, with IPostalCodeLookup (the ViaCEP client) substituted.
+    /// The postal-code lookup of PostalCodeService, with IPostalCodeLookup (the ViaCEP client) substituted.
     /// Any signed-in member with an organization and any access may look up; it reads no organization data.
     /// </summary>
     public class PostalCodeLookupServiceTests
@@ -35,9 +35,8 @@ namespace RestaurantManagement.Modules.Organization.Tests
             return lookup;
         }
 
-        private static LocationService CreateSut(OrganizationTestDatabase database, ITenantContext tenant, IAccessGuard guard, IPostalCodeLookup lookup)
-            => new(database.CreateContext(tenant), guard, tenant, TestLocalizer.Create(),
-                Substitute.For<IAuditLog>(), Substitute.For<ILogger<LocationService>>(), postalCodeLookup: lookup);
+        private static PostalCodeService CreateSut(OrganizationTestDatabase database, ITenantContext tenant, IAccessGuard guard, IPostalCodeLookup lookup)
+            => new(guard, tenant, TestLocalizer.Create(), lookup);
 
         [Theory]
         [InlineData("Owner")]

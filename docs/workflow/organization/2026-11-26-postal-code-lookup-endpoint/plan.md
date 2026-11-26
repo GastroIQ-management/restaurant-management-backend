@@ -36,4 +36,4 @@ Postal-code answers are not offline data (online lookup only): no offline task.
 - Any signed-in member with an organization in the token and any access may look up (the Owner during onboarding included) — it reads no organization data
 - The country is in the route (`BR` only, any casing) — the platform never assumes a country default
 - Answers: invalid CEP 400 `postal_code.invalid`; unknown CEP 404 `postal_code.not_found`; other country 400 `postal_code.country_not_supported`; ViaCEP down or slow 503 `postal_code.lookup_unavailable`, so the app lets the person type
-- The endpoint sits in Organization (addresses belong to locations) and is served by `LocationService`, so the flat `Services/` folder stays at 9 files
+- The endpoint sits in Organization (addresses belong to locations). Decision taken at review: option A, postal-code lookup moved to `PostalCodeService` and `Services/` split into feature subfolders; tests changed only mechanically (supersedes the earlier assumption that `LocationService` serves it and `Services/` stays at 9 files)

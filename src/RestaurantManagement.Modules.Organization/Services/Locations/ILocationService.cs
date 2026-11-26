@@ -2,7 +2,7 @@ using RestaurantManagement.Shared;
 using RestaurantManagement.Modules.Organization.Models;
 using RestaurantManagement.Shared.Models;
 
-namespace RestaurantManagement.Modules.Organization.Services
+namespace RestaurantManagement.Modules.Organization.Services.Locations
 {
     public interface ILocationService
     {
@@ -11,6 +11,5 @@ namespace RestaurantManagement.Modules.Organization.Services
         Task<LocationResponse> CreateLocationAsync(Guid userId, CreateLocationRequest request);
         Task<List<LocationResponse>> GetLocationsAsync(Guid userId);
         Task<ChangesPageResponse<LocationResponse>> GetLocationChangesAsync(Guid userId, ChangesQuery query);
-        Task<PostalCodeResponse> GetPostalCodeAsync(string country, string code, CancellationToken cancellationToken = default);
     }
 }
