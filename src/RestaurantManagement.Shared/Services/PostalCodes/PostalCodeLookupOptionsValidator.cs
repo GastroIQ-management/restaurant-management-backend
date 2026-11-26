@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Options;
 
-namespace RestaurantManagement.Shared.Options
+namespace RestaurantManagement.Shared.Services.PostalCodes
 {
     public class PostalCodeLookupOptionsValidator : IValidateOptions<PostalCodeLookupOptions>
     {

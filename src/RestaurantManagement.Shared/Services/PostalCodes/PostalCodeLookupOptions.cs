@@ -1,4 +1,4 @@
-namespace RestaurantManagement.Shared.Options
+namespace RestaurantManagement.Shared.Services.PostalCodes
 {
     public class PostalCodeLookupOptions
     {
