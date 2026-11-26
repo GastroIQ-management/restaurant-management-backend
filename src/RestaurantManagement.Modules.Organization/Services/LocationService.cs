@@ -26,6 +26,7 @@ namespace RestaurantManagement.Modules.Organization.Services
         private readonly IAuditLog _auditLog;
         private readonly ILogger<LocationService> _logger;
         private readonly ChangeReader? _changeReader;
+        private const int MaxCodeGenerationTries = 3;
 
         public LocationService(
             OrganizationDbContext orgDb,
@@ -67,7 +68,7 @@ namespace RestaurantManagement.Modules.Organization.Services
                 Status = LocationStatus.Active,
                 TimeZone = request.TimeZone!,
                 Type = ParseType(request.Type) ?? LocationType.Store,
-                Code = NormalizeCode(request.Code),
+                Code = request.Code is null ? string.Empty : NormalizeCode(request.Code),
                 CreatedAt = DateTime.UtcNow,
                 UpdatedAt = DateTime.UtcNow
             };
@@ -76,11 +77,45 @@ namespace RestaurantManagement.Modules.Organization.Services
             // The query filter limits this to the token organization; other organizations' clashes reach the primary key.
             if (await _orgDb.Locations.AnyAsync(l => l.Id == location.Id))
                 throw new BusinessException(ErrorCodes.IdAlreadyUsed, _localizer["IdAlreadyUsed"].Value);
-            await EnsureCodeIsFreeAsync(location.Code, null);
-            _orgDb.Locations.Add(location);
-            await SaveAsync();
+            if (request.Code is null)
+                await SaveWithGeneratedCodeAsync(location);
+            else
+            {
+                await EnsureCodeIsFreeAsync(location.Code, null);
+                _orgDb.Locations.Add(location);
+                await SaveAsync();
+            }
 
             return MapToResponse(location);
+        }
+
+        // The caller sent no code, so a lost race on the unique index is retried with the next free code.
+        private async Task SaveWithGeneratedCodeAsync(Location location)
+        {
+            for (var attempt = 1; ; attempt++)
+            {
+                location.Code = await NextFreeCodeAsync();
+                _orgDb.Locations.Add(location);
+                try
+                {
+                    await SaveAsync();
+                    return;
+                }
+                catch (BusinessException ex) when (attempt < MaxCodeGenerationTries && ex.Code == OrganizationErrorCodes.LocationCodeAlreadyUsed.Value)
+                {
+                    _orgDb.Entry(location).State = EntityState.Detached;
+                }
+            }
+        }
+
+        // The tenant query filter limits this to the token organization.
+        private async Task<string> NextFreeCodeAsync()
+        {
+            var taken = (await _orgDb.Locations.Select(l => l.Code).ToListAsync()).ToHashSet();
+            var number = 1;
+            while (taken.Contains($"LOC{number}"))
+                number++;
+            return $"LOC{number}";
         }
 
         public async Task<LocationResponse> EditLocationAsync(Guid userId, Guid locationId, EditLocationRequest request)
@@ -103,7 +138,8 @@ namespace RestaurantManagement.Modules.Organization.Services
             location.Status = request.Status ?? location.Status;
             location.TimeZone = request.TimeZone!;
             location.Type = ParseType(request.Type) ?? location.Type;
-            location.Code = NormalizeCode(request.Code);
+            if (request.Code is not null)
+                location.Code = NormalizeCode(request.Code);
             location.UpdatedAt = DateTime.UtcNow;
 
             await EnsureCodeIsFreeAsync(location.Code, location.Id);

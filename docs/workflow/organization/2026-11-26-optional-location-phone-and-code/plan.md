@@ -1,6 +1,6 @@
 # Plan: Optional location phone number and code
 
-**Source:** Request: frontend onboarding gaps of 2026-11-26, item 1   **Date:** 2026-11-26   **Status:** Approved
+**Source:** Request: frontend onboarding gaps of 2026-11-26, item 1   **Date:** 2026-11-26   **Status:** In progress
 **Risk:** High — schema change: the locations phone column becomes nullable
 **Kind:** Feature — creating a location no longer needs a phone number or a code
 
@@ -26,7 +26,7 @@ None
 - [ ] No out-of-scope changes
 
 ## Checklist
-- [ ] T1 — Optional phone number and server-generated code
+- [x] T1 — Optional phone number and server-generated code
 - [ ] T2 — Make optional phone and code offline-capable
 
 ## Assumptions

@@ -89,7 +89,6 @@ namespace RestaurantManagement.Modules.Organization.Migrations
                         .HasColumnName("organization_id");
 
                     b.Property<string>("PhoneNumber")
-                        .IsRequired()
                         .HasColumnType("text")
                         .HasColumnName("phone_number");
 

@@ -35,9 +35,15 @@ namespace RestaurantManagement.Modules.Organization.Models
         [MaxLength(100, ErrorMessage = "MaxLengthAttribute_ValidationError")]
         public string Country { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "RequiredAttribute_ValidationError")]
+        private string? _phoneNumber;
+
+        [Phone(ErrorMessage = "PhoneAttribute_ValidationError")]
         [MaxLength(20, ErrorMessage = "MaxLengthAttribute_ValidationError")]
-        public string PhoneNumber { get; set; } = string.Empty;
+        public string? PhoneNumber
+        {
+            get => _phoneNumber;
+            set => _phoneNumber = string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+        }
 
         [Required(ErrorMessage = "RequiredAttribute_ValidationError"), IanaTimeZone]
         public string? TimeZone { get; set; }
@@ -47,11 +53,11 @@ namespace RestaurantManagement.Modules.Organization.Models
 
         private string? _code;
 
-        [Required(ErrorMessage = "RequiredAttribute_ValidationError"), MaxLength(10, ErrorMessage = "MaxLengthAttribute_ValidationError"), RegularExpression("^[A-Za-z0-9]+$", ErrorMessage = "LettersAndDigits_ValidationError")]
+        [MaxLength(10, ErrorMessage = "MaxLengthAttribute_ValidationError"), RegularExpression("^[A-Za-z0-9]+$", ErrorMessage = "LettersAndDigits_ValidationError")]
         public string? Code
         {
             get => _code;
-            set => _code = value?.Trim();
+            set => _code = string.IsNullOrWhiteSpace(value) ? null : value.Trim();
         }
     }
 
@@ -83,9 +89,15 @@ namespace RestaurantManagement.Modules.Organization.Models
         [MaxLength(100, ErrorMessage = "MaxLengthAttribute_ValidationError")]
         public string Country { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "RequiredAttribute_ValidationError")]
+        private string? _phoneNumber;
+
+        [Phone(ErrorMessage = "PhoneAttribute_ValidationError")]
         [MaxLength(20, ErrorMessage = "MaxLengthAttribute_ValidationError")]
-        public string PhoneNumber { get; set; } = string.Empty;
+        public string? PhoneNumber
+        {
+            get => _phoneNumber;
+            set => _phoneNumber = string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+        }
 
         [Required(ErrorMessage = "RequiredAttribute_ValidationError"), IanaTimeZone]
         public string? TimeZone { get; set; }
@@ -95,11 +107,11 @@ namespace RestaurantManagement.Modules.Organization.Models
 
         private string? _code;
 
-        [Required(ErrorMessage = "RequiredAttribute_ValidationError"), MaxLength(10, ErrorMessage = "MaxLengthAttribute_ValidationError"), RegularExpression("^[A-Za-z0-9]+$", ErrorMessage = "LettersAndDigits_ValidationError")]
+        [MaxLength(10, ErrorMessage = "MaxLengthAttribute_ValidationError"), RegularExpression("^[A-Za-z0-9]+$", ErrorMessage = "LettersAndDigits_ValidationError")]
         public string? Code
         {
             get => _code;
-            set => _code = value?.Trim();
+            set => _code = string.IsNullOrWhiteSpace(value) ? null : value.Trim();
         }
 
         public LocationStatus? Status { get; set; }
@@ -116,7 +128,7 @@ namespace RestaurantManagement.Modules.Organization.Models
         public string State { get; set; } = string.Empty;
         public string PostalCode { get; set; } = string.Empty;
         public string Country { get; set; } = string.Empty;
-        public string PhoneNumber { get; set; } = string.Empty;
+        public string? PhoneNumber { get; set; }
         public LocationStatus Status { get; set; }
 
         public string TimeZone { get; set; } = string.Empty;

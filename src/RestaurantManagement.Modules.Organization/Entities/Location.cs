@@ -17,7 +17,7 @@ namespace RestaurantManagement.Modules.Organization.Entities
         public string State { get; set; } = null!;
         public string PostalCode { get; set; } = null!;
         public string Country { get; set; } = null!;
-        public string PhoneNumber { get; set; } = null!;
+        public string? PhoneNumber { get; set; }
         public LocationStatus Status { get; set; } = LocationStatus.Active;
 
         public string TimeZone { get; set; } = null!;
