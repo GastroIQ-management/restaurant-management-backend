@@ -41,6 +41,8 @@ namespace RestaurantManagement.Web.RateLimiting
                 AddIpPolicy(options, AuthRateLimitPolicies.ForgotPassword, limits => limits.ForgotPassword);
                 AddIpPolicy(options, AuthRateLimitPolicies.ResetPassword, limits => limits.ResetPassword);
                 AddIpPolicy(options, AuthRateLimitPolicies.ChangePassword, limits => limits.ChangePassword);
+                AddIpPolicy(options, AuthRateLimitPolicies.PostalCodeLookup, limits => limits.PostalCodeLookup);
+                AddIpPolicy(options, AuthRateLimitPolicies.PinSignIn, limits => limits.PinSignIn);
             });
 
             return services;

@@ -18,6 +18,7 @@ using RestaurantManagement.Shared.Middleware;
 using RestaurantManagement.Shared.Options;
 using RestaurantManagement.Shared.Services.AuditLog;
 using RestaurantManagement.Shared.Services.Email;
+using RestaurantManagement.Shared.Services.PostalCodes;
 using RestaurantManagement.Shared.Services.ClientTime;
 using RestaurantManagement.Shared.Services.Changes;
 using RestaurantManagement.Shared.Services.Idempotency;
@@ -173,6 +174,7 @@ if (builder.Configuration.GetValue("Idempotency:CleanupEnabled", true))
 builder.Services.Configure<EmailOptions>(builder.Configuration.GetSection("Email"));
 builder.Services.Configure<CorsOptions>(builder.Configuration.GetSection("Cors"));
 builder.Services.AddAuthRateLimiting(builder.Configuration);
+builder.Services.AddPostalCodeLookup(builder.Configuration);
 
 // ---------------------------------------------
 // Database Contexts (Per Module)

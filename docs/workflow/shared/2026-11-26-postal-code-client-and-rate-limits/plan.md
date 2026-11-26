@@ -25,14 +25,14 @@ precedent for an external service. Used by slices `2026-11-26-postal-code-lookup
 | T2 | — | — | New rate limits per IP (Internet Protocol) address |
 
 ## Overall Definition of Done
-- [ ] All tasks done; build passes; affected existing tests pass
-- [ ] All Outcomes met (the request items this plan covers, as foundations)
+- [x] All tasks done; build passes; affected existing tests pass
+- [x] All Outcomes met (the request items this plan covers, as foundations)
 - [ ] Affected tests green after the last batch; full suite green in CI (Continuous Integration)
-- [ ] No out-of-scope changes
+- [x] No out-of-scope changes
 
 ## Checklist
 - [x] T1 — Shared postal-code lookup contract and ViaCEP client
-- [ ] T2 — Register the client and the two rate-limit policies
+- [x] T2 — Register the client and the two rate-limit policies
 
 ## Assumptions
 - ViaCEP is called directly with a 3-second timeout and no retry — the lookup is a convenience; on failure the person types the address
