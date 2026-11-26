@@ -11,5 +11,6 @@ namespace RestaurantManagement.Modules.Organization.Services
         Task<LocationResponse> CreateLocationAsync(Guid userId, CreateLocationRequest request);
         Task<List<LocationResponse>> GetLocationsAsync(Guid userId);
         Task<ChangesPageResponse<LocationResponse>> GetLocationChangesAsync(Guid userId, ChangesQuery query);
+        Task<PostalCodeResponse> GetPostalCodeAsync(string country, string code, CancellationToken cancellationToken = default);
     }
 }

@@ -150,6 +150,23 @@ Other modules ask Organization for the business day of a location; an Organizati
 | OR77 | The business day of another organization's location | Null, as if it did not exist | ✅ | `LocationBusinessDayTests.GetBusinessDayAsync_LocationOfAnotherOrganization_ReturnsNullAsIfItDidNotExist` |
 | OR78 | An organization edit with a device time 2 hours old | The organization row stores the corrected action time, the clock error and the received time | ✅ | `OrganizationClientTimeEndpointTests.EditOrganization_SignedInWriteTwoHoursOld_StoresTheTimesOnTheChangedRow` |
 
+## 9. Postal-code lookup (Brazil)
+`GET api/v1/postal-codes/{country}/{code}` fills an address from a Brazilian CEP through `IPostalCodeLookup` (plan
+`docs/workflow/organization/2026-11-26-postal-code-lookup-endpoint/plan.md`, task T2). It reads no organization data, so there is no
+cross-tenant case: the answer is the same for every organization. The client rows are in the Shared matrix (SH153 to SH158).
+
+| ID | Case | Expected | Status | Test |
+|---|---|---|---|---|
+| OR93 | A pass with no organization selected | 403 `organization.required`; nothing is looked up | ❌ | `PostalCodeLookupEndpointTests.GetPostalCode_TokenWithNoOrganization_Returns403OrganizationRequired` |
+| OR94 | A member who has been given nothing yet | 403; nothing is looked up | ❌ | `PostalCodeLookupEndpointTests.GetPostalCode_MemberWithNothingGranted_Returns403AndLooksNothingUp` |
+| OR95 | The Owner, or a member with any one grant (even Menus Read only) | The address is returned: any access is enough, nothing of the organization is read | ❌ | `PostalCodeLookupServiceTests.GetPostalCodeAsync_OwnerOrMemberWithAnyAccess_ReturnsTheAddress` |
+| OR96 | No token (Guard: the global sign-in rule already holds) | 401; nothing is looked up, so the server is no open proxy | ✅ | `PostalCodeLookupEndpointTests.GetPostalCode_NoToken_Returns401AndLooksNothingUp` |
+| OR97 | Invalid CEP, unknown CEP, country other than BR, ViaCEP down or slow | 400 `postal_code.invalid`, 404 `postal_code.not_found`, 400 `postal_code.country_not_supported`, 503 `postal_code.lookup_unavailable` | ❌ | `PostalCodeLookupEndpointTests.GetPostalCode_LookupCannotAnswer_ReturnsTheStatusAndCodeOfThatCase` |
+| OR98 | The four refusals of OR97 asked in English, Portuguese and French | Real text in each language, different between languages; codes never translated | ❌ | `PostalCodeLookupEndpointTests.GetPostalCode_LookupCannotAnswer_MessageIsTranslatedToPortugueseAndFrench` |
+| OR99 | More lookups from one address than the `PostalCodeLookup` limit allows in its window | 429 with `Retry-After`; the lookup is not called for the refused request | ❌ | `PostalCodeLookupEndpointTests.GetPostalCode_OverTheLimitFromOneAddress_Returns429WithRetryAfterAndLooksNothingUp` |
+| OR100 | Country and code sent in any casing, with or without the hyphen | Handed to the lookup exactly as sent; the client decides what is valid | ❌ | `PostalCodeLookupServiceTests.GetPostalCodeAsync_CountryAndCodeAsSent_AreHandedToTheLookupUnchanged` |
+| OR101 | A CEP found | 200 with `postalCode` written `80010-000`, `street`, `district`, `city`, `state` and `country` (`BR`) | ❌ | `PostalCodeLookupEndpointTests.GetPostalCode_CepFound_Returns200WithTheAddress` |
+
 ## Open questions (no row until decided)
 - **Trial limits are stored but never enforced:** a TRIAL organization gets "1 location" and a
   30-day end date, but nothing stops it creating more locations or keeps it from working after

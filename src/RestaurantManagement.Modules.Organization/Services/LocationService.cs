@@ -14,6 +14,7 @@ using RestaurantManagement.Shared.Data.Versioning;
 using RestaurantManagement.Shared.Models;
 using RestaurantManagement.Shared.Services.AuditLog;
 using RestaurantManagement.Shared.Services.Changes;
+using RestaurantManagement.Shared.Services.PostalCodes;
 
 namespace RestaurantManagement.Modules.Organization.Services
 {
@@ -26,6 +27,7 @@ namespace RestaurantManagement.Modules.Organization.Services
         private readonly IAuditLog _auditLog;
         private readonly ILogger<LocationService> _logger;
         private readonly ChangeReader? _changeReader;
+        private readonly IPostalCodeLookup? _postalCodeLookup;
         private readonly LocationCodeGenerator _codeGenerator;
         private const int MaxCodeGenerationTries = 10;
 
@@ -36,7 +38,8 @@ namespace RestaurantManagement.Modules.Organization.Services
             IStringLocalizer<SharedResource> localizer,
             IAuditLog auditLog,
             ILogger<LocationService> logger,
-            ChangeReader? changeReader = null)
+            ChangeReader? changeReader = null,
+            IPostalCodeLookup? postalCodeLookup = null)
         {
             _orgDb = orgDb;
             _accessGuard = accessGuard;
@@ -45,6 +48,7 @@ namespace RestaurantManagement.Modules.Organization.Services
             _auditLog = auditLog;
             _logger = logger;
             _changeReader = changeReader;
+            _postalCodeLookup = postalCodeLookup;
             _codeGenerator = new LocationCodeGenerator(orgDb, localizer);
         }
 
@@ -222,6 +226,9 @@ namespace RestaurantManagement.Modules.Organization.Services
 
             return locations.Select(MapToResponse).ToList();
         }
+
+        public Task<PostalCodeResponse> GetPostalCodeAsync(string country, string code, CancellationToken cancellationToken = default)
+            => throw new NotImplementedException();
 
         private Task RequireOwnerAsync() => _accessGuard.RequireOwnerAsync();
 

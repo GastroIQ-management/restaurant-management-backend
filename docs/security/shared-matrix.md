@@ -243,3 +243,17 @@ Offline devices read "what changed since my last sync": changed records, IDs of 
 | SH150 | A feed called with a cursor older than 14 days | 410 `changes.cursor_expired`; the device reloads in full | ✅ | `MenuChangesAccessEndpointTests.GetChanges_CursorOlderThanFourteenDays_Returns410CursorExpired` |
 | SH151 | Two overlapping writes commit in reverse order | Neither is missed: the write that commits last still comes back on the next read (it may come back twice) | ✅ | `MenuChangesEndpointTests.GetMenuChanges_TwoOverlappingWritesCommitInReverseOrder_NeitherIsMissed` |
 | SH152 | A page ends before a tombstone that was never read, while later records reuse the IDs of earlier tombstones | The unread tombstone is still handed out on a later page: a page never passes a row that was not read | ✅ | `ChangeReaderPagingPostgresTests.ReadAsync_PageEndsBeforeAnUnreadTombstoneWhoseNeighboursWereReattached_NeverSkipsThatTombstone` |
+
+## 13. Postal-code lookup client (ViaCEP)
+The client behind `IPostalCodeLookup` answers a Brazilian postal code (CEP) with the street, district, city and state; it never
+calls ViaCEP for a code or country it cannot answer, and it never fails the request when ViaCEP does (spec
+`docs/workflow/organization/2026-11-26-postal-code-lookup-endpoint/plan.md`, task T1). The endpoint rows are in the Organization matrix.
+
+| ID | Case | Expected | Status | Test |
+|---|---|---|---|---|
+| SH153 | A CEP that is not 8 digits (7 digits, a letter, 9 digits, empty) | Invalid; ViaCEP is not called | ✅ | `ViaCepPostalCodeLookupTests.FindAsync_CepNotEightDigits_IsInvalidAndNothingIsSent` |
+| SH154 | A valid CEP with or without the hyphen, country BR in any casing | ViaCEP is called once with the 8 digits; street, district, city and state are mapped; country BR | ✅ | `ViaCepPostalCodeLookupTests.FindAsync_ValidCep_CallsViaCepOnceAndMapsTheAddress` |
+| SH155 | ViaCEP answers `erro` as a boolean or as the text "true" | NotFound, no address | ✅ | `ViaCepPostalCodeLookupTests.FindAsync_ViaCepSaysErro_IsNotFound` |
+| SH156 | ViaCEP times out, answers 500 or answers unreadable JSON | Unavailable, never an exception: the app lets the person type | ✅ | `ViaCepPostalCodeLookupTests.FindAsync_ViaCepTimesOut_IsUnavailable`, `ViaCepPostalCodeLookupTests.FindAsync_ViaCepErrorOrBadJson_IsUnavailable` |
+| SH157 | ViaCEP fails with an answer body | The log holds no part of the body | ✅ | `ViaCepPostalCodeLookupTests.FindAsync_ViaCepFails_LogsNoResponseBody` |
+| SH158 | Country other than Brazil (for example CA) | NotSupported; ViaCEP is not called | ✅ | `ViaCepPostalCodeLookupTests.FindAsync_CountryOtherThanBrazil_IsNotSupportedAndNothingIsSent` |
