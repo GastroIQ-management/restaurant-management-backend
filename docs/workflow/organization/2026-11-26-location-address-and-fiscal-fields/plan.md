@@ -30,7 +30,7 @@ None
 ## Checklist
 - [x] T1 — Street number, address line 2 and district
 - [x] T2 — CNPJ and legal name with check-digit validation
-- [ ] T3 — Make the new location fields offline-capable
+- [x] T3 — Make the new location fields offline-capable
 
 ## Assumptions
 - `district` (bairro) is added although the request does not list it — the CEP (Código de Endereçamento Postal: Brazilian postal code) lookup returns it and Brazilian invoices need it
