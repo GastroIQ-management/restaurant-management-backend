@@ -1,6 +1,6 @@
 # Plan: Postal-code lookup endpoint (Brazil)
 
-**Source:** Request: frontend onboarding gaps of 2026-11-26, item 3   **Date:** 2026-11-26   **Status:** Done
+**Source:** Request: frontend onboarding gaps of 2026-11-26, item 3   **Date:** 2026-11-26   **Status:** In progress
 **Risk:** Medium — new endpoint on a Shared contract and an external service; no data change
 **Kind:** Feature — the app fills a Brazilian address from its CEP
 
