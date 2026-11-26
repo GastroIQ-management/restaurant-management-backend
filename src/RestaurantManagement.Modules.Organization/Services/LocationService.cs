@@ -26,6 +26,7 @@ namespace RestaurantManagement.Modules.Organization.Services
         private readonly IAuditLog _auditLog;
         private readonly ILogger<LocationService> _logger;
         private readonly ChangeReader? _changeReader;
+        private readonly LocationCodeGenerator _codeGenerator;
         private const int MaxCodeGenerationTries = 10;
 
         public LocationService(
@@ -44,6 +45,7 @@ namespace RestaurantManagement.Modules.Organization.Services
             _auditLog = auditLog;
             _logger = logger;
             _changeReader = changeReader;
+            _codeGenerator = new LocationCodeGenerator(orgDb);
         }
 
         public async Task<LocationResponse> CreateLocationAsync(Guid userId, CreateLocationRequest request)
@@ -94,7 +96,7 @@ namespace RestaurantManagement.Modules.Organization.Services
         {
             for (var attempt = 1; ; attempt++)
             {
-                location.Code = await NextFreeCodeAsync();
+                location.Code = await _codeGenerator.NextFreeAsync();
                 _orgDb.Locations.Add(location);
                 try
                 {
@@ -108,16 +110,6 @@ namespace RestaurantManagement.Modules.Organization.Services
             }
         }
 
-        // The tenant query filter limits this to the token organization.
-        private async Task<string> NextFreeCodeAsync()
-        {
-            var taken = (await _orgDb.Locations.Select(l => l.Code).ToListAsync()).ToHashSet();
-            var number = 1;
-            while (taken.Contains($"LOC{number}"))
-                number++;
-            return $"LOC{number}";
-        }
-
         public async Task<LocationResponse> EditLocationAsync(Guid userId, Guid locationId, EditLocationRequest request)
         {
             var location = await _orgDb.Locations.FirstOrDefaultAsync(l => l.Id == locationId);
@@ -126,6 +118,7 @@ namespace RestaurantManagement.Modules.Organization.Services
 
             await RequireManageLocationAsync(location, request.Status);
             VersionCheck.Require(_orgDb, location, request.Version ?? 0, () => MapToResponse(location));
+
             var previousStatus = location.Status;
             location.Name = request.Name;
             location.Address = request.Address;
@@ -144,6 +137,7 @@ namespace RestaurantManagement.Modules.Organization.Services
             await EnsureCodeIsFreeAsync(location.Code, location.Id);
             await SaveAsync(location.Id);
             await RecordStatusChangeAsync(location, previousStatus);
+
             return MapToResponse(location);
         }
 
@@ -157,6 +151,7 @@ namespace RestaurantManagement.Modules.Organization.Services
             VersionCheck.Require(_orgDb, location, version, () => MapToResponse(location));
 
             // Delete closes the location instead of removing it, so its data is kept.
+
             var previousStatus = location.Status;
             location.Status = LocationStatus.Closed;
             location.UpdatedAt = DateTime.UtcNow;
@@ -193,6 +188,7 @@ namespace RestaurantManagement.Modules.Organization.Services
         {
             var organizationId = RequireOrganizationId();
             await RequireAnyAccessAsync();
+
             var records = _orgDb.Locations.Select(l => new ChangeRow { Id = l.Id, Stamp = l.ChangeStamp });
             // Locations are closed, never deleted, so the feed has no tombstones.
             var noTombstones = _orgDb.Locations.Where(_ => false).Select(l => new ChangeRow { Id = l.Id, Stamp = l.ChangeStamp });
@@ -218,6 +214,7 @@ namespace RestaurantManagement.Modules.Organization.Services
         }
 
         private Task RequireOwnerAsync() => _accessGuard.RequireOwnerAsync();
+
         private Task RequireAnyAccessAsync() => _accessGuard.RequireAnyAccessAsync();
 
         // Locations Manage at the location; an edit that sets the status Closed needs the Owner.
