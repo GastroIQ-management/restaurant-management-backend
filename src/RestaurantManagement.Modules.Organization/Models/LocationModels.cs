@@ -48,6 +48,13 @@ namespace RestaurantManagement.Modules.Organization.Models
         [Required(ErrorMessage = "RequiredAttribute_ValidationError"), IanaTimeZone]
         public string? TimeZone { get; set; }
 
+        // Stub: attributes, limits and blank-to-null handling are added when the task is built
+        public string? StreetNumber { get; set; }
+        public string? AddressLine2 { get; set; }
+        public string? District { get; set; }
+        public string? Cnpj { get; set; }
+        public string? LegalName { get; set; }
+
         [RegularExpression("^(Store|CentralKitchen)$", ErrorMessage = "LocationType_ValidationError")]
         public string? Type { get; set; }
 
@@ -102,6 +109,13 @@ namespace RestaurantManagement.Modules.Organization.Models
         [Required(ErrorMessage = "RequiredAttribute_ValidationError"), IanaTimeZone]
         public string? TimeZone { get; set; }
 
+        // Stub: attributes, limits and blank-to-null handling are added when the task is built
+        public string? StreetNumber { get; set; }
+        public string? AddressLine2 { get; set; }
+        public string? District { get; set; }
+        public string? Cnpj { get; set; }
+        public string? LegalName { get; set; }
+
         [RegularExpression("^(Store|CentralKitchen)$", ErrorMessage = "LocationType_ValidationError")]
         public string? Type { get; set; }
 
@@ -134,6 +148,12 @@ namespace RestaurantManagement.Modules.Organization.Models
         public string TimeZone { get; set; } = string.Empty;
         public LocationType Type { get; set; }
         public string Code { get; set; } = string.Empty;
+
+        public string? StreetNumber { get; set; }
+        public string? AddressLine2 { get; set; }
+        public string? District { get; set; }
+        public string? Cnpj { get; set; }
+        public string? LegalName { get; set; }
 
         public DateTime CreatedAt { get; set; }
         public DateTime UpdatedAt { get; set; }

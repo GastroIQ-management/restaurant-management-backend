@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations.Schema;
 using RestaurantManagement.Shared.Data.Changes;
 using RestaurantManagement.Shared.Data.Entities;
 using RestaurantManagement.Shared.Data.Versioning;
@@ -23,6 +24,13 @@ namespace RestaurantManagement.Modules.Organization.Entities
         public string TimeZone { get; set; } = null!;
         public LocationType Type { get; set; }
         public string Code { get; set; } = null!;
+
+        // Stub: NotMapped until the migration adds the columns; the implementer removes the attribute
+        [NotMapped] public string? StreetNumber { get; set; }
+        [NotMapped] public string? AddressLine2 { get; set; }
+        [NotMapped] public string? District { get; set; }
+        [NotMapped] public string? Cnpj { get; set; }
+        [NotMapped] public string? LegalName { get; set; }
 
 
         // Navigation
