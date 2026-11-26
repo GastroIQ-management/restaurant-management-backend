@@ -1,6 +1,6 @@
 # Plan: Location address details and Brazilian fiscal data
 
-**Source:** Request: frontend onboarding gaps of 2026-11-26, item 2   **Date:** 2026-11-26   **Status:** In progress
+**Source:** Request: frontend onboarding gaps of 2026-11-26, item 2   **Date:** 2026-11-26   **Status:** Done
 **Risk:** High — schema change: five new location columns
 **Kind:** Feature — locations gain new address and fiscal fields in requests and responses
 
@@ -22,10 +22,10 @@ address fields only. Depends on slice `2026-11-26-optional-location-phone-and-co
 None
 
 ## Overall Definition of Done
-- [ ] All tasks done, tests passing
-- [ ] All Outcomes met (the request items this plan covers)
-- [ ] Affected tests green after the last batch; full suite green in CI (Continuous Integration)
-- [ ] No out-of-scope changes
+- [x] All tasks done, tests passing
+- [x] All Outcomes met (the request items this plan covers)
+- [x] Affected tests green after the last batch; full suite green in CI (Continuous Integration)
+- [x] No out-of-scope changes
 
 ## Checklist
 - [x] T1 — Street number, address line 2 and district

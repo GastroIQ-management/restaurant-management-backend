@@ -219,12 +219,12 @@ public class LocationAddressEndpointTests : IClassFixture<PostgresDatabaseFixtur
 
         // Assert
         response.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
-        (await FieldErrorsAsync(response, "cnpj")).ShouldContain(expected, customMessage: "the CNPJ error is in English, Portuguese or French as asked");
+        (await FieldErrorsAsync(response, "Cnpj")).ShouldContain(expected, customMessage: "the CNPJ error is in English, Portuguese or French as asked");
     }
 
     [Theory]
-    [InlineData("district", 101, "district", "O campo District deve ter no máximo 100 caracteres.")]
-    [InlineData("legalName", 151, "legalname", "O campo LegalName deve ter no máximo 150 caracteres.")]
+    [InlineData("district", 101, "District", "O campo District deve ter no máximo 100 caracteres.")]
+    [InlineData("legalName", 151, "LegalName", "O campo LegalName deve ter no máximo 150 caracteres.")]
     [Trait("Rule", "OR87")]
     public async Task CreateLocation_DistrictOrLegalNameOverItsLimit_ReturnsTranslatedLimitErrorAndStoresNothing(string field, int length, string errorField, string expected)
     {
@@ -239,7 +239,7 @@ public class LocationAddressEndpointTests : IClassFixture<PostgresDatabaseFixtur
 
         // Assert
         response.StatusCode.ShouldBe(HttpStatusCode.BadRequest, "a value over its limit is refused");
-        (await FieldErrorsAsync(response, field)).ShouldContain(expected, "the limit error is translated");
+        (await FieldErrorsAsync(response, errorField)).ShouldContain(expected, "the limit error is translated");
         (await factory.InOrganizationAsync<OrganizationDbContext, int>(CantinaId, db => db.Locations.CountAsync()))
             .ShouldBe(1, "a refused create stores nothing");
     }

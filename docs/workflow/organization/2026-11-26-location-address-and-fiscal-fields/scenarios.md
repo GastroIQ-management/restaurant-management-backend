@@ -57,4 +57,5 @@ None. No existing test is forced to change.
 - New matrix rows OR86-OR92 are written as red (OR92 in section 7); no existing row is changed. No audit entry is expected for fiscal data (plan assumption); no test asserts the absence.
 - Dotnet is at /usr/local/share/dotnet, which is not on the PATH of this shell; the scripts need it added.
 - No 403 test for creating with the new fields: the create policy (Owner only) is unchanged and already tested (OR36, OR84).
-- Matrix rows OR88, OR90, OR91 stay red: their guard part passes now but they turn green only once the columns exist and the data checks mean something.
+- Mechanical fix after Gate 2: tests for scenarios 11 and 22 read field errors under the property names (`Cnpj`, `District`, `LegalName`), as the API reports them; assertions unchanged.
+- (Superseded) Matrix rows OR88, OR90, OR91 stay red: their guard part passes now but they turn green only once the columns exist and the data checks mean something.
