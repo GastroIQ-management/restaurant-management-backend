@@ -48,10 +48,34 @@ namespace RestaurantManagement.Modules.Organization.Models
         [Required(ErrorMessage = "RequiredAttribute_ValidationError"), IanaTimeZone]
         public string? TimeZone { get; set; }
 
-        // Stub: attributes, limits and blank-to-null handling are added when the task is built
-        public string? StreetNumber { get; set; }
-        public string? AddressLine2 { get; set; }
-        public string? District { get; set; }
+        private string? _streetNumber;
+
+        [MaxLength(20, ErrorMessage = "MaxLengthAttribute_ValidationError")]
+        public string? StreetNumber
+        {
+            get => _streetNumber;
+            set => _streetNumber = string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+        }
+
+        private string? _addressLine2;
+
+        [MaxLength(100, ErrorMessage = "MaxLengthAttribute_ValidationError")]
+        public string? AddressLine2
+        {
+            get => _addressLine2;
+            set => _addressLine2 = string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+        }
+
+        private string? _district;
+
+        [MaxLength(100, ErrorMessage = "MaxLengthAttribute_ValidationError")]
+        public string? District
+        {
+            get => _district;
+            set => _district = string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+        }
+
+        // T2 adds validation and blank-to-null handling
         public string? Cnpj { get; set; }
         public string? LegalName { get; set; }
 
@@ -109,12 +133,50 @@ namespace RestaurantManagement.Modules.Organization.Models
         [Required(ErrorMessage = "RequiredAttribute_ValidationError"), IanaTimeZone]
         public string? TimeZone { get; set; }
 
-        // Stub: attributes, limits and blank-to-null handling are added when the task is built
-        public string? StreetNumber { get; set; }
-        public string? AddressLine2 { get; set; }
-        public string? District { get; set; }
-        public string? Cnpj { get; set; }
-        public string? LegalName { get; set; }
+        private string? _streetNumber;
+
+        [MaxLength(20, ErrorMessage = "MaxLengthAttribute_ValidationError")]
+        public string? StreetNumber
+        {
+            get => _streetNumber;
+            set => _streetNumber = string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+        }
+
+        private string? _addressLine2;
+
+        [MaxLength(100, ErrorMessage = "MaxLengthAttribute_ValidationError")]
+        public string? AddressLine2
+        {
+            get => _addressLine2;
+            set => _addressLine2 = string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+        }
+
+        private string? _district;
+
+        [MaxLength(100, ErrorMessage = "MaxLengthAttribute_ValidationError")]
+        public string? District
+        {
+            get => _district;
+            set => _district = string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+        }
+
+        private string? _cnpj;
+
+        [Cnpj]
+        public string? Cnpj
+        {
+            get => _cnpj;
+            set => _cnpj = string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+        }
+
+        private string? _legalName;
+
+        [MaxLength(150, ErrorMessage = "MaxLengthAttribute_ValidationError")]
+        public string? LegalName
+        {
+            get => _legalName;
+            set => _legalName = string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+        }
 
         [RegularExpression("^(Store|CentralKitchen)$", ErrorMessage = "LocationType_ValidationError")]
         public string? Type { get; set; }

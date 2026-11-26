@@ -67,6 +67,9 @@ namespace RestaurantManagement.Modules.Organization.Services
                 PostalCode = request.PostalCode,
                 Country = request.Country,
                 PhoneNumber = request.PhoneNumber,
+                StreetNumber = request.StreetNumber,
+                AddressLine2 = request.AddressLine2,
+                District = request.District,
                 Status = LocationStatus.Active,
                 TimeZone = request.TimeZone!,
                 Type = ParseType(request.Type) ?? LocationType.Store,
@@ -127,6 +130,9 @@ namespace RestaurantManagement.Modules.Organization.Services
             location.PostalCode = request.PostalCode;
             location.Country = request.Country;
             location.PhoneNumber = request.PhoneNumber;
+            location.StreetNumber = request.StreetNumber;
+            location.AddressLine2 = request.AddressLine2;
+            location.District = request.District;
             location.Status = request.Status ?? location.Status;
             location.TimeZone = request.TimeZone!;
             location.Type = ParseType(request.Type) ?? location.Type;
@@ -283,6 +289,11 @@ namespace RestaurantManagement.Modules.Organization.Services
                 PostalCode = location.PostalCode,
                 Country = location.Country,
                 PhoneNumber = location.PhoneNumber,
+                StreetNumber = location.StreetNumber,
+                AddressLine2 = location.AddressLine2,
+                District = location.District,
+                Cnpj = location.Cnpj,
+                LegalName = location.LegalName,
                 Status = location.Status,
                 TimeZone = location.TimeZone,
                 Type = location.Type,

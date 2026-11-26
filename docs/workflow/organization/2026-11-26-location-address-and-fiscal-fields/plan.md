@@ -1,6 +1,6 @@
 # Plan: Location address details and Brazilian fiscal data
 
-**Source:** Request: frontend onboarding gaps of 2026-11-26, item 2   **Date:** 2026-11-26   **Status:** Approved
+**Source:** Request: frontend onboarding gaps of 2026-11-26, item 2   **Date:** 2026-11-26   **Status:** In progress
 **Risk:** High — schema change: five new location columns
 **Kind:** Feature — locations gain new address and fiscal fields in requests and responses
 
@@ -28,7 +28,7 @@ None
 - [ ] No out-of-scope changes
 
 ## Checklist
-- [ ] T1 — Street number, address line 2 and district
+- [x] T1 — Street number, address line 2 and district
 - [ ] T2 — CNPJ and legal name with check-digit validation
 - [ ] T3 — Make the new location fields offline-capable
 
