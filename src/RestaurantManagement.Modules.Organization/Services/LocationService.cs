@@ -45,7 +45,7 @@ namespace RestaurantManagement.Modules.Organization.Services
             _auditLog = auditLog;
             _logger = logger;
             _changeReader = changeReader;
-            _codeGenerator = new LocationCodeGenerator(orgDb);
+            _codeGenerator = new LocationCodeGenerator(orgDb, localizer);
         }
 
         public async Task<LocationResponse> CreateLocationAsync(Guid userId, CreateLocationRequest request)
@@ -75,7 +75,7 @@ namespace RestaurantManagement.Modules.Organization.Services
                 Status = LocationStatus.Active,
                 TimeZone = request.TimeZone!,
                 Type = ParseType(request.Type) ?? LocationType.Store,
-                Code = request.Code is null ? string.Empty : NormalizeCode(request.Code),
+                Code = request.Code is null ? string.Empty : _codeGenerator.Normalize(request.Code),
                 CreatedAt = DateTime.UtcNow,
                 UpdatedAt = DateTime.UtcNow
             };
@@ -88,7 +88,7 @@ namespace RestaurantManagement.Modules.Organization.Services
                 await SaveWithGeneratedCodeAsync(location);
             else
             {
-                await EnsureCodeIsFreeAsync(location.Code, null);
+                await _codeGenerator.EnsureFreeAsync(location.Code, null);
                 _orgDb.Locations.Add(location);
                 await SaveAsync();
             }
@@ -141,10 +141,10 @@ namespace RestaurantManagement.Modules.Organization.Services
             location.TimeZone = request.TimeZone!;
             location.Type = ParseType(request.Type) ?? location.Type;
             if (request.Code is not null)
-                location.Code = NormalizeCode(request.Code);
+                location.Code = _codeGenerator.Normalize(request.Code);
             location.UpdatedAt = DateTime.UtcNow;
 
-            await EnsureCodeIsFreeAsync(location.Code, location.Id);
+            await _codeGenerator.EnsureFreeAsync(location.Code, location.Id);
             await SaveAsync(location.Id);
             await RecordStatusChangeAsync(location, previousStatus);
 
@@ -235,16 +235,6 @@ namespace RestaurantManagement.Modules.Organization.Services
 
         private static LocationType? ParseType(string? type)
             => type is null ? null : Enum.Parse<LocationType>(type);
-
-        private static string NormalizeCode(string? code) => code!.Trim().ToUpperInvariant();
-
-        // The tenant query filter limits this check to the token organization.
-        private async Task EnsureCodeIsFreeAsync(string code, Guid? ignoredLocationId)
-        {
-            var taken = await _orgDb.Locations.AnyAsync(l => l.Code == code && l.Id != ignoredLocationId);
-            if (taken)
-                throw new BusinessException(OrganizationErrorCodes.LocationCodeAlreadyUsed, _localizer["LocationCodeAlreadyUsed"].Value);
-        }
 
         // A concurrent request can pass the check above; the unique index then rejects the second one.
         private async Task SaveAsync(Guid? locationId = null)
