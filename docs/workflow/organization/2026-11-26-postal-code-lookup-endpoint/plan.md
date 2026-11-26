@@ -1,6 +1,6 @@
 # Plan: Postal-code lookup endpoint (Brazil)
 
-**Source:** Request: frontend onboarding gaps of 2026-11-26, item 3   **Date:** 2026-11-26   **Status:** In progress
+**Source:** Request: frontend onboarding gaps of 2026-11-26, item 3   **Date:** 2026-11-26   **Status:** Done
 **Risk:** Medium — new endpoint on a Shared contract and an external service; no data change
 **Kind:** Feature — the app fills a Brazilian address from its CEP
 
@@ -23,14 +23,14 @@ Postal-code answers are not offline data (online lookup only): no offline task.
 | T2 | ViaCEP, through `IPostalCodeLookup` | — | Signed-in only, rate-limited per IP (Internet Protocol) address, so the server is no open proxy |
 
 ## Overall Definition of Done
-- [ ] All tasks done, tests passing
-- [ ] All Outcomes met (the request items this plan covers)
+- [x] All tasks done, tests passing
+- [x] All Outcomes met (the request items this plan covers)
 - [ ] Affected tests green after the last batch; full suite green in CI (Continuous Integration)
-- [ ] No out-of-scope changes
+- [x] No out-of-scope changes
 
 ## Checklist
 - [x] T1 — Tests for the ViaCEP client answers
-- [ ] T2 — Postal-code lookup endpoint
+- [x] T2 — Postal-code lookup endpoint
 
 ## Assumptions
 - Any signed-in member with an organization in the token and any access may look up (the Owner during onboarding included) — it reads no organization data

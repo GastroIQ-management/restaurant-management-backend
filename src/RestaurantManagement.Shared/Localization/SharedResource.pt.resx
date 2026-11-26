@@ -111,6 +111,18 @@
   <data name="LocationCodeAlreadyUsed" xml:space="preserve">
     <value>Outra localização desta organização já usa este código.</value>
   </data>
+  <data name="PostalCodeInvalid" xml:space="preserve">
+    <value>O CEP não é válido.</value>
+  </data>
+  <data name="PostalCodeNotFound" xml:space="preserve">
+    <value>Nenhum endereço foi encontrado para este CEP.</value>
+  </data>
+  <data name="PostalCodeCountryNotSupported" xml:space="preserve">
+    <value>A busca de CEP não está disponível para este país.</value>
+  </data>
+  <data name="PostalCodeLookupUnavailable" xml:space="preserve">
+    <value>A busca de CEP não está disponível agora. Digite o endereço manualmente.</value>
+  </data>
   <data name="UserNotMemberOfOrganization" xml:space="preserve">
     <value>Usuário não é membro desta organização.</value>
   </data>

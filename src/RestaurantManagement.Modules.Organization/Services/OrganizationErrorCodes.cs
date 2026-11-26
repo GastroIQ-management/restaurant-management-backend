@@ -14,5 +14,17 @@ namespace RestaurantManagement.Modules.Organization.Services
 
         // "location.code_already_used", 400
         public static ErrorCode LocationCodeAlreadyUsed { get; } = new("location.code_already_used", 400);
+
+        // "postal_code.invalid", 400
+        public static ErrorCode PostalCodeInvalid { get; } = new("postal_code.invalid", 400);
+
+        // "postal_code.not_found", 404
+        public static ErrorCode PostalCodeNotFound { get; } = new("postal_code.not_found", 404);
+
+        // "postal_code.country_not_supported", 400
+        public static ErrorCode PostalCodeCountryNotSupported { get; } = new("postal_code.country_not_supported", 400);
+
+        // "postal_code.lookup_unavailable", 503
+        public static ErrorCode PostalCodeLookupUnavailable { get; } = new("postal_code.lookup_unavailable", 503);
     }
 }

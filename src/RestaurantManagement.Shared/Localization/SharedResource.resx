@@ -111,6 +111,18 @@
   <data name="LocationCodeAlreadyUsed" xml:space="preserve">
     <value>Another location of this organization already uses this code.</value>
   </data>
+  <data name="PostalCodeInvalid" xml:space="preserve">
+    <value>The postal code is not valid.</value>
+  </data>
+  <data name="PostalCodeNotFound" xml:space="preserve">
+    <value>No address was found for this postal code.</value>
+  </data>
+  <data name="PostalCodeCountryNotSupported" xml:space="preserve">
+    <value>Postal code lookup is not available for this country.</value>
+  </data>
+  <data name="PostalCodeLookupUnavailable" xml:space="preserve">
+    <value>The postal code lookup is not available right now. Enter the address by hand.</value>
+  </data>
   <data name="UserNotMemberOfOrganization" xml:space="preserve">
     <value>User is not a member of this organization.</value>
   </data>

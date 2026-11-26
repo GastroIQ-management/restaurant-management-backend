@@ -111,6 +111,18 @@
   <data name="LocationCodeAlreadyUsed" xml:space="preserve">
     <value>Un autre établissement de cette organisation utilise déjà ce code.</value>
   </data>
+  <data name="PostalCodeInvalid" xml:space="preserve">
+    <value>Le code postal n'est pas valide.</value>
+  </data>
+  <data name="PostalCodeNotFound" xml:space="preserve">
+    <value>Aucune adresse trouvée pour ce code postal.</value>
+  </data>
+  <data name="PostalCodeCountryNotSupported" xml:space="preserve">
+    <value>La recherche de code postal n'est pas disponible pour ce pays.</value>
+  </data>
+  <data name="PostalCodeLookupUnavailable" xml:space="preserve">
+    <value>La recherche de code postal n'est pas disponible pour le moment. Saisissez l'adresse manuellement.</value>
+  </data>
   <data name="UserNotMemberOfOrganization" xml:space="preserve">
     <value>L'utilisateur n'est pas membre de cette organisation.</value>
   </data>

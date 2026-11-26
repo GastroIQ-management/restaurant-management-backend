@@ -227,8 +227,40 @@ namespace RestaurantManagement.Modules.Organization.Services
             return locations.Select(MapToResponse).ToList();
         }
 
-        public Task<PostalCodeResponse> GetPostalCodeAsync(string country, string code, CancellationToken cancellationToken = default)
-            => throw new NotImplementedException();
+        public async Task<PostalCodeResponse> GetPostalCodeAsync(string country, string code, CancellationToken cancellationToken = default)
+        {
+            RequireOrganizationId();
+
+            // The access check comes first so no lookup is sent for a caller who may not use it
+            await RequireAnyAccessAsync();
+
+            var result = await _postalCodeLookup!.FindAsync(country, code, cancellationToken);
+            return result.Status switch
+            {
+                PostalCodeLookupStatus.Found => MapPostalCode(result.Address!),
+                PostalCodeLookupStatus.Invalid => throw PostalCodeError(OrganizationErrorCodes.PostalCodeInvalid, "PostalCodeInvalid"),
+                PostalCodeLookupStatus.NotFound => throw PostalCodeError(OrganizationErrorCodes.PostalCodeNotFound, "PostalCodeNotFound"),
+                PostalCodeLookupStatus.NotSupported => throw PostalCodeError(OrganizationErrorCodes.PostalCodeCountryNotSupported, "PostalCodeCountryNotSupported"),
+                _ => throw PostalCodeError(OrganizationErrorCodes.PostalCodeLookupUnavailable, "PostalCodeLookupUnavailable")
+            };
+        }
+
+        private BusinessException PostalCodeError(ErrorCode code, string messageKey)
+            => new(code, _localizer[messageKey].Value);
+
+        private static PostalCodeResponse MapPostalCode(PostalCodeAddressDto address)
+        {
+            var digits = new string(address.PostalCode.Where(char.IsDigit).ToArray());
+            return new PostalCodeResponse
+            {
+                PostalCode = digits.Length == 8 ? $"{digits[..5]}-{digits[5..]}" : address.PostalCode,
+                Street = address.Street,
+                District = address.District,
+                City = address.City,
+                State = address.State,
+                Country = address.Country
+            };
+        }
 
         private Task RequireOwnerAsync() => _accessGuard.RequireOwnerAsync();
 
