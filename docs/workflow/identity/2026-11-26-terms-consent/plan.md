@@ -24,10 +24,10 @@ is account data, never offline: no offline task.
 | T1 | — | — | Stores personal data (IP address) as proof of consent |
 
 ## Overall Definition of Done
-- [ ] All tasks done, tests passing
-- [ ] All Outcomes met (the request items this plan covers)
+- [x] All tasks done, tests passing
+- [x] All Outcomes met (the request items this plan covers)
 - [ ] Affected tests green after the last batch; full suite green in CI (Continuous Integration)
-- [ ] No out-of-scope changes
+- [x] No out-of-scope changes
 
 ## Checklist
 - [x] T1 — Consent table and consent at registration
