@@ -101,9 +101,48 @@ namespace RestaurantManagement.Modules.Identity.Services.Devices
             return devices.Where(d => readable.Contains(d.LocationId)).Select(MapToResponse).ToList();
         }
 
-        public Task<DeviceResponse> MoveAsync(Guid deviceId, MoveDeviceRequest request) => throw new NotImplementedException();
+        public async Task<DeviceResponse> MoveAsync(Guid deviceId, MoveDeviceRequest request)
+        {
+            var organizationId = RequirePasswordSession();
+            var device = await RequireDeviceAsync(deviceId, organizationId);
+            await RequireUsableLocationAsync(request.LocationId, organizationId);
+            var previousLocationId = device.LocationId;
+            await _accessGuard.RequireAtLocationsAsync(AccessModule.Locations, AccessLevel.Manage, new[] { previousLocationId, request.LocationId });
 
-        public Task RevokeAsync(Guid deviceId) => throw new NotImplementedException();
+            device.LocationId = request.LocationId;
+            Stamp(device);
+            await _db.SaveChangesAsync();
+
+            await RecordAsync(AuditActions.DeviceLocationChanged, device, previousLocationId.ToString(), device.LocationId.ToString());
+            return MapToResponse(device);
+        }
+
+        public async Task RevokeAsync(Guid deviceId)
+        {
+            var organizationId = RequirePasswordSession();
+            var device = await RequireDeviceAsync(deviceId, organizationId);
+            await _accessGuard.RequireAtLocationAsync(AccessModule.Locations, AccessLevel.Manage, device.LocationId);
+
+            // The row is kept: its revoked time is what stops the token from working.
+            device.RevokedAt = _timeProvider.GetUtcNow().UtcDateTime;
+            Stamp(device);
+            await _db.SaveChangesAsync();
+
+            await RecordAsync(AuditActions.DeviceRevoked, device, device.LocationId.ToString(), null);
+        }
+
+        // Missing, revoked and another organization's device answer alike, before any access check.
+        private async Task<Device> RequireDeviceAsync(Guid deviceId, Guid organizationId)
+        {
+            return await _db.Devices.FirstOrDefaultAsync(d => d.Id == deviceId && d.OrganizationId == organizationId && d.RevokedAt == null)
+                ?? throw new BusinessException(DeviceErrorCodes.NotFound, _localizer["DeviceNotFound"].Value);
+        }
+
+        private void Stamp(Device device)
+        {
+            device.UpdatedAt = _timeProvider.GetUtcNow().UtcDateTime;
+            device.UpdatedByUserId = _currentUser.UserId;
+        }
 
         // A staff member signed in on the tablet (location-bound pass) must not manage tablets.
         private Guid RequirePasswordSession()

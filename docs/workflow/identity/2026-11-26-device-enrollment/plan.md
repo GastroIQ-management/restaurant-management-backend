@@ -32,7 +32,7 @@ never offline: no offline task.
 
 ## Checklist
 - [x] T1 — Enroll and list devices
-- [ ] T2 — Switch a device's location and revoke a device
+- [x] T2 — Switch a device's location and revoke a device
 
 ## Assumptions
 - Who may enroll, move or revoke: Locations Manage at the location involved (both locations for a move); the Owner always — a tablet is equipment of the location
