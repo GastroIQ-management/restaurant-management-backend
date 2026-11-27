@@ -35,6 +35,7 @@ are never offline data: no offline task.
 - [x] T2 — A manager sets or clears a staff member's PIN
 
 ## Assumptions
+- Decision (review fix round): only the Owner may set or clear the PIN of a member who works at no location; anyone else gets 403 `access.denied`, PIN unchanged — the delegation rules have no location to check for such a member
 - PIN per membership (per organization), never per account — a person working for two restaurants has two PINs
 - The Owner cannot hold a PIN — a 4-digit code must never unlock unrestricted access; the request names Waiter and Kitchen, and no code checks a role name
 - Who may set another member's PIN: whoever may change that member's access (Members Manage at every location the member works at, never the Owner as target, never oneself), the existing delegation rules (T-rows for access edits)

@@ -20,9 +20,7 @@ namespace RestaurantManagement.Modules.Identity.Models.Pins
                 return ValidationResult.Success;
 
             var localizer = (IStringLocalizer<SharedResource>?)validationContext.GetService(typeof(IStringLocalizer<SharedResource>));
-            var message = localizer is null
-                ? "The PIN must be exactly 4 digits, not all the same and not a straight run."
-                : localizer[ErrorMessage!].Value;
+            var message = localizer is null ? ErrorMessage! : localizer[ErrorMessage!].Value;
             return new ValidationResult(message, validationContext.MemberName is null ? null : new[] { validationContext.MemberName });
         }
 

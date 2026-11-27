@@ -1,7 +1,7 @@
 # Scenarios: Member PIN for shared tablets
 
 **Plan:** docs/workflow/identity/2026-11-26-member-pin/plan.md (from a request: no spec.md; the plan's Expected result and DoD (Definition of Done: the checks a task must pass to count as finished) are the source)
-**Coverage:** 25 scenarios — 7 happy · 1 edge · 7 failure · 9 security · 1 guard
+**Coverage:** 29 scenarios (26-29 added by the review fix round) — 7 happy · 1 edge · 7 failure · 9 security · 1 guard
 
 Tests marked "unit" run on SQLite in `tests/RestaurantManagement.Modules.Identity.Tests/`; "endpoint" tests run on PostgreSQL in `tests/RestaurantManagement.Web.Tests/Identity/`. Matrix rows are in `docs/security/identity-matrix.md` (T194-T196 and T198-T215) and `docs/security/shared-matrix.md` (SH160), all ❌ except T205.
 
@@ -32,6 +32,10 @@ Tests marked "unit" run on SQLite in `tests/RestaurantManagement.Modules.Identit
 | 23 | T2 | Security | Targeting the Owner (set or clear) is refused 403 | `Pin_TargetIsTheOwner_ReturnsForbiddenAndStoresNothing` | `MemberPinManageEndpointTests.cs` |
 | 24 | T2 | Security | A manager targeting herself through the manager route is refused 403 (use `/me`) | `Pin_ManagerTargetsHerself_ReturnsForbiddenAndKeepsThePin` | `MemberPinManageEndpointTests.cs` |
 | 25 | T2 | Security | A member of another organization answers 404 with the same code as a missing user; their PIN is kept | `Pin_MemberOfAnotherOrganization_AnswersLikeAMissingUserAndKeepsTheirPin` | `MemberPinManageEndpointTests.cs` |
+| 26 | T2 | Security | A caller who is not the Owner cannot set or clear the PIN of a member who works at no location: 403 `access.denied`, PIN unchanged (Waiter and Admin with Members Manage, set and clear) | `Pin_MemberWorksAtNoLocationAndCallerIsNotTheOwner_ReturnsForbiddenAndKeepsThePin` | `MemberPinHardeningEndpointTests.cs` |
+| 27 | T2 | Happy | The Owner may clear the PIN of a member who works at no location | `Pin_MemberWorksAtNoLocationAndCallerIsTheOwner_ClearsThePin` | `MemberPinHardeningEndpointTests.cs` |
+| 28 | T1 | Security | `PUT me/pin` carries the same per-IP rate limit as change-password | `SetOwnPin_CheckingThePassword_SharesTheChangePasswordRateLimit` | `MemberPinHardeningEndpointTests.cs` |
+| 29 | T1, T2 | Security | A PIN request sent with an `Idempotency-Key` stores no idempotency row (own PIN, set, clear) | `Pin_RequestWithAnIdempotencyKey_StoresNoIdempotencyRow` | `MemberPinHardeningEndpointTests.cs` |
 
 Scenarios 1, 2, 10, 14 and 21-25 each run several parameterized cases; a case is not a separate scenario.
 

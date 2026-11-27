@@ -104,9 +104,22 @@ namespace RestaurantManagement.Modules.Identity.Services.Pins
                 .Select(l => l.LocationId);
             var locationIds = await levelLocations.Union(labelLocations).ToListAsync();
 
+            if (locationIds.Count == 0)
+                await RequireCallerIsOwnerAsync(organizationId);
+
             var noLevels = new Dictionary<AccessModule, AccessLevel>();
             await _rules.RequireAsync(userId, locationIds.Select(id => new LocationGrant(id, noLevels)).ToList());
             return member;
+        }
+
+        // A member who works at no location has no Members grant to check, so the delegation rules would pass anyone.
+        private async Task RequireCallerIsOwnerAsync(Guid organizationId)
+        {
+            var callerId = _currentUser.UserId;
+            var isOwner = callerId is not null
+                && await _db.OrganizationMembers.AnyAsync(m => m.UserId == callerId && m.OrganizationId == organizationId && m.IsOwner);
+            if (!isOwner)
+                throw new BusinessException(ErrorCodes.AccessDenied, _localizer["AccessDenied"].Value);
         }
 
         // A null PIN clears it. The salt is the membership, so the same digits differ between organizations.
@@ -118,8 +131,11 @@ namespace RestaurantManagement.Modules.Identity.Services.Pins
             member.UpdatedAt = now;
             await _db.SaveChangesAsync();
             await RecordChangeAsync(member.UserId, pin is null ? "cleared" : "set");
-            return new MemberPinResponse { UserId = member.UserId, HasPin = member.PinHash is not null, PinSetAt = member.PinSetAt };
+            return MapToResponse(member);
         }
+
+        private static MemberPinResponse MapToResponse(OrganizationMember member)
+            => new() { UserId = member.UserId, HasPin = member.PinHash is not null, PinSetAt = member.PinSetAt };
 
         // The change is already saved; a failed audit write must not undo it or fail the request.
         private async Task RecordChangeAsync(Guid userId, string change)
