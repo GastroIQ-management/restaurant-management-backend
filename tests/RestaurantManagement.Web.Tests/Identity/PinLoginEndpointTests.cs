@@ -61,6 +61,27 @@ public class PinLoginEndpointTests : IClassFixture<PostgresDatabaseFixture>
     }
 
     [Fact]
+    [Trait("Rule", "T297")]
+    public async Task Login_PinOverFourCharacters_Returns400AndIsNotCounted()
+    {
+        // Arrange
+        var (factory, app, tablet, _) = await CreatePinSignInFactoryAsync(_postgres);
+        await using var _ = factory;
+        var longPin = $$"""{"userId":"{{DaviId}}","pin":"48211"}""";
+        var first = await RawLoginAsync(app, tablet.Token, longPin);
+        for (var attempt = 0; attempt < 5; attempt++)
+            (await RawLoginAsync(app, tablet.Token, longPin)).Dispose();
+
+        // Act
+        var response = await LoginAsync(app, tablet.Token, DaviId, Pin);
+
+        // Assert
+        first.StatusCode.ShouldBe(HttpStatusCode.BadRequest, "a PIN over 4 characters is invalid input, not a wrong PIN");
+        (await FieldErrorsAsync(first)).ShouldContain(m => m.Contains("maximum of 4 characters"), "the message is the translated length message, not a raw key");
+        response.StatusCode.ShouldBe(HttpStatusCode.OK, "six over-long PINs are never counted, so the right PIN still signs in");
+    }
+
+    [Fact]
     [Trait("Rule", "T291")]
     public async Task Login_UnknownMemberAndWrongPinOfARealMember_Answer401WithTheSameBody()
     {

@@ -1,9 +1,9 @@
 # Scenarios: PIN sign-in on an enrolled tablet
 
 **Plan:** docs/workflow/identity/2026-11-26-pin-sign-in/plan.md
-**Coverage:** 29 scenarios (28 for the plan, 1 extra) — 5 happy · 7 edge · 10 failure · 6 security · 1 guard
+**Coverage:** 30 scenarios (29 for the plan, 1 extra) — 5 happy · 7 edge · 11 failure · 6 security · 1 guard
 
-Row IDs are in `docs/security/identity-matrix.md` (T273-T296, F34) and `docs/security/web-matrix.md` (W4). The plan is size M (25 scenarios or fewer); scenarios 27-29 close gaps the test-reviewer found, and 26 is the extra scope below.
+Row IDs are in `docs/security/identity-matrix.md` (T273-T297, F34) and `docs/security/web-matrix.md` (W4). The plan is size M (25 scenarios or fewer); scenarios 27-29 close gaps the test-reviewer found, and 26 is the extra scope below.
 
 | # | Task | Type | Scenario (plain words) | Test name | Test file |
 |---|---|---|---|---|---|
@@ -36,6 +36,7 @@ Row IDs are in `docs/security/identity-matrix.md` (T273-T296, F34) and `docs/sec
 | 27 | T2 | Failure | An empty member ID, an empty PIN or a missing PIN is refused with 400 and starts no session (three cases) | `Login_EmptyUserIdOrEmptyOrMissingPin_Returns400` | `tests/RestaurantManagement.Web.Tests/Identity/PinLoginEndpointTests.cs` |
 | 28 | T2 | Edge | Five requests with an empty PIN are not counted as wrong PINs: the right PIN still signs in | `Login_FiveRequestsWithAnEmptyPin_AreNotCountedSoTheRightPinStillSignsIn` | `tests/RestaurantManagement.Web.Tests/Identity/PinLoginEndpointTests.cs` |
 | 29 | T2 | Edge | A tablet's lock is over after 15 minutes and the right PIN signs in | `LoginAsync_TabletLockExpiredAfterFifteenMinutes_SignsIn` | `tests/RestaurantManagement.Modules.Identity.Tests/PinSignInServiceLockoutTests.cs` |
+| 30 | T2 | Failure | A PIN over 4 characters is refused with 400 and a translated message, and six such requests are not counted as wrong PINs (added in fix round 2) | `Login_PinOverFourCharacters_Returns400AndIsNotCounted` | `tests/RestaurantManagement.Web.Tests/Identity/PinLoginEndpointTests.cs` |
 
 Scenario 26 is the extra scope from the pin-session-tokens review (matrix row F34). The code already exists, so it is a Guard: it passes now and its row is already ✅. Scenarios 2, 8, 9 and 10 are one test method each, run with several inputs.
 
@@ -45,7 +46,7 @@ There is no `spec.md`; the Outcome is request item 7 (part 5 of 5), named #7 in 
 | Outcome | Scenarios |
 |---|---|
 | #7 (T1) The tablet shows who can sign in: only qualifying members, first name and last initial, device token only, 401 `device.invalid`, last seen updated, 429 over the limit | 1-8 |
-| #7 (T2) PIN sign-in with a short location session and lockout: right PIN signs in with `loc_id`; one `auth.invalid_pin` for every PIN refusal; member lock after 5 wrong PINs for 15 minutes on every tablet; tablet lock after 20 wrong PINs within 60 minutes; nothing stored when refused; another organization's member refused | 8-25, 27-29 |
+| #7 (T2) PIN sign-in with a short location session and lockout: right PIN signs in with `loc_id`; one `auth.invalid_pin` for every PIN refusal; member lock after 5 wrong PINs for 15 minutes on every tablet; tablet lock after 20 wrong PINs within 60 minutes; nothing stored when refused; another organization's member refused | 8-25, 27-30 |
 | Extra: a PIN session refresh checks the tablet belongs to the session's organization | 26 |
 
 The DoD item "the session is refused at another location" belongs to slice `2026-11-26-location-scoped-sessions` and the existing PIN session tests (T269); it is not repeated here.

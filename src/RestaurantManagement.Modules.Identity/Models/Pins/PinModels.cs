@@ -55,7 +55,7 @@ namespace RestaurantManagement.Modules.Identity.Models.Pins
         public Guid UserId { get; set; }
 
         [Required(ErrorMessage = "RequiredAttribute_ValidationError")]
-        [StringLength(PinRulesAttribute.Length)]
+        [MaxLength(PinRulesAttribute.Length, ErrorMessage = "MaxLengthAttribute_ValidationError")]
         public string Pin { get; set; } = string.Empty;
     }
 }
