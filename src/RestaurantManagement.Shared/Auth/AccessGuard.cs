@@ -74,9 +74,17 @@ namespace RestaurantManagement.Shared.Auth
             var userId = _currentUser.UserId
                 ?? throw new BusinessException(ErrorCodes.AccessDenied, _localizer["AccessDenied"]);
 
-            _grid = await _memberAccessLookup.GetAccessGridAsync(userId, organizationId);
+            var grid = await _memberAccessLookup.GetAccessGridAsync(userId, organizationId);
+            _grid = _currentUser.LocationId is { } boundLocationId ? NarrowTo(grid, boundLocationId) : grid;
             return _grid;
         }
+
+        // A location-bound pass never counts as the Owner and keeps only the cells of its own location.
+        private static AccessGridDto NarrowTo(AccessGridDto grid, Guid locationId) => new()
+        {
+            IsOwner = false,
+            Cells = grid.Cells.Where(cell => cell.LocationId == locationId).ToList()
+        };
 
         private void Ensure(bool allowed)
         {

@@ -1,6 +1,6 @@
 # Plan: Sessions limited to one location
 
-**Source:** Request: frontend onboarding gaps of 2026-11-26, item 7 (part 2 of 5)   **Date:** 2026-11-26   **Status:** Approved
+**Source:** Request: frontend onboarding gaps of 2026-11-26, item 7 (part 2 of 5)   **Date:** 2026-11-26   **Status:** In progress
 **Risk:** High — auth change in the Shared access guard used by every module
 **Kind:** Feature — adds an access rule: a location-bound token acts at its location only
 
@@ -30,7 +30,7 @@ tokens yet: PIN (Personal Identification Number) sessions come in slice
 - [ ] No out-of-scope changes
 
 ## Checklist
-- [ ] T1 — Location claim narrows the access guard and the location header
+- [x] T1 — Location claim narrows the access guard and the location header
 - [ ] T2 — The host reads the location claim
 
 ## Assumptions
