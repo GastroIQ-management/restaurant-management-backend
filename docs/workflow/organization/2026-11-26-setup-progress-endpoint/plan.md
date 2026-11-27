@@ -32,7 +32,7 @@ slice adds the contract, the endpoint and the `menu` step; `tables`, `paymentMet
 
 ## Checklist
 - [x] T1 — Setup step contract and the progress endpoint
-- [ ] T2 — Menu step
+- [x] T2 — Menu step
 
 ## Assumptions
 - Only the Owner reads setup progress — the checklist guides the person who set the business up

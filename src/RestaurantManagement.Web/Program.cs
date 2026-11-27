@@ -332,6 +332,7 @@ builder.Services.AddScoped<IPostalCodeService, PostalCodeService>();
 builder.Services.AddScoped<RestaurantManagement.Modules.Menu.Services.IMenuService, RestaurantManagement.Modules.Menu.Services.MenuService>();
 builder.Services.AddScoped<RestaurantManagement.Modules.Menu.Services.IMenuCategoryService, RestaurantManagement.Modules.Menu.Services.MenuCategoryService>();
 builder.Services.AddScoped<RestaurantManagement.Modules.Menu.Services.IMenuChangesService, RestaurantManagement.Modules.Menu.Services.MenuChangesService>();
+builder.Services.AddScoped<RestaurantManagement.Shared.Services.Setup.ISetupStepSource, RestaurantManagement.Modules.Menu.Services.MenuSetupStep>();
 
 // Cross-Module Contracts (Shared interface, implemented by the owning module)
 builder.Services.AddScoped<IOrganizationLookup, RestaurantManagement.Modules.Organization.Services.Organizations.OrganizationLookup>();
