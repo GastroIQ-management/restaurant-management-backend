@@ -1,6 +1,6 @@
 # Plan: Record when the Owner finishes onboarding
 
-**Source:** Request: frontend onboarding gaps of 2026-11-26, item 6b   **Date:** 2026-11-26   **Status:** Approved
+**Source:** Request: frontend onboarding gaps of 2026-11-26, item 6b   **Date:** 2026-11-26   **Status:** In progress
 **Risk:** High — schema change on organizations
 **Kind:** Feature — the app resumes onboarding at the right step after sign-in
 
@@ -21,13 +21,13 @@ other slice. The wizard runs online and the flag is not offline data: no offline
 None
 
 ## Overall Definition of Done
-- [ ] All tasks done, tests passing
-- [ ] All Outcomes met (the request items this plan covers)
+- [x] All tasks done, tests passing
+- [x] All Outcomes met (the request items this plan covers)
 - [ ] Affected tests green after the last batch; full suite green in CI (Continuous Integration)
-- [ ] No out-of-scope changes
+- [x] No out-of-scope changes
 
 ## Checklist
-- [ ] T1 — Onboarding completion on the organization
+- [x] T1 — Onboarding completion on the organization
 
 ## Assumptions
 - Stored on the organization, not the user — onboarding sets up the business; invited members never see the wizard

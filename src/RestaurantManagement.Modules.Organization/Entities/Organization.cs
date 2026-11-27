@@ -17,8 +17,6 @@ namespace RestaurantManagement.Modules.Organization.Entities
 
         public Currency Currency { get; set; }
 
-        // Stub: the implementer removes [NotMapped] and generates the migration (no column exists yet).
-        [System.ComponentModel.DataAnnotations.Schema.NotMapped]
         public DateTime? OnboardingCompletedAt { get; set; }
 
         // Navigation Properties

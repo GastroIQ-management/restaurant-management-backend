@@ -158,7 +158,7 @@ namespace RestaurantManagement.Modules.Organization.Services.Organizations
                 throw;
             }
 
-            return ToResponse(org, settings);
+            return OrganizationMapper.ToResponse(org, settings);
         }
 
         // The Owner role was written to Identity's database, so a transaction that never commits leaves a
@@ -205,7 +205,7 @@ namespace RestaurantManagement.Modules.Organization.Services.Organizations
 
             // 3. Only the Owner may edit the organization and its settings
             await _accessGuard.RequireOwnerAsync();
-            VersionCheck.Require(_orgDb, organization, request.Version ?? 0, () => ToResponse(organization, organizationSettings));
+            VersionCheck.Require(_orgDb, organization, request.Version ?? 0, () => OrganizationMapper.ToResponse(organization, organizationSettings));
 
             var before = (organizationSettings.ServiceChargeRate, organizationSettings.DiscountApprovalLimit, organizationSettings.BusinessDayCutoff);
 
@@ -226,7 +226,7 @@ namespace RestaurantManagement.Modules.Organization.Services.Organizations
             await RecordSettingsChangeAsync(organizationSettings, before);
 
             // 4. Return sanitized response
-            return ToResponse(organization, organizationSettings);
+            return OrganizationMapper.ToResponse(organization, organizationSettings);
         }
 
         // The edit is already saved; a failed audit write must not undo it or fail the request.
@@ -273,7 +273,7 @@ namespace RestaurantManagement.Modules.Organization.Services.Organizations
                 .Include(o => o.Settings)
                 .ToListAsync();
 
-            return organizations.Select(o => ToResponse(o, o.Settings)).ToList();
+            return organizations.Select(o => OrganizationMapper.ToResponse(o, o.Settings)).ToList();
         }
 
         // The tracked rows may be stale after a lost race, so read the stored ones again.
@@ -281,27 +281,7 @@ namespace RestaurantManagement.Modules.Organization.Services.Organizations
         {
             _orgDb.ChangeTracker.Clear();
             var org = await _orgDb.Organizations.Include(o => o.Settings).FirstAsync(o => o.Id == organizationId);
-            return ToResponse(org, org.Settings);
+            return OrganizationMapper.ToResponse(org, org.Settings);
         }
-
-        private static OrganizationResponse ToResponse(Entities.Organization org, OrganizationSettings? settings) => new()
-        {
-            Version = org.Version,
-            Id = org.Id,
-            Name = org.Name,
-            Description = org.Description,
-            LogoUrl = org.LogoUrl,
-            PrimaryColor = org.PrimaryColor,
-            SecondaryColor = org.SecondaryColor,
-            AccentColor = org.AccentColor,
-            Currency = org.Currency,
-            PlanType = settings?.PlanType ?? "UNKNOWN",
-            MaxLocations = settings?.MaxLocations ?? 0,
-            TrialEndDate = settings?.TrialEndDate,
-            IsTrialActive = settings?.IsTrialActive ?? false,
-            ServiceChargeRate = settings?.ServiceChargeRate ?? 0,
-            DiscountApprovalLimit = settings?.DiscountApprovalLimit ?? 0,
-            BusinessDayCutoff = (settings?.BusinessDayCutoff ?? default).ToString("HH:mm", CultureInfo.InvariantCulture)
-        };
     }
 }
