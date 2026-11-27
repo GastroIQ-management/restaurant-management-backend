@@ -1,3 +1,4 @@
+using RestaurantManagement.Modules.Identity.Entities.Sessions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Logging;
@@ -135,6 +136,7 @@ namespace RestaurantManagement.Modules.Identity.Services.Pins
             member.PinSetAt = pin is null ? null : now;
             member.UpdatedAt = now;
             await _db.SaveChangesAsync();
+            await _refreshTokens.RevokePinSessionsAsync(member.UserId, member.OrganizationId, RefreshToken.ReasonPinChanged);
             await RecordChangeAsync(member.UserId, pin is null ? "cleared" : "set");
             return MapToResponse(member);
         }

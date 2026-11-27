@@ -1,3 +1,4 @@
+using RestaurantManagement.Modules.Identity.Entities.Sessions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Logging;
@@ -124,6 +125,7 @@ namespace RestaurantManagement.Modules.Identity.Services.Devices
             device.LocationId = request.LocationId;
             Stamp(device);
             await _db.SaveChangesAsync();
+            await _refreshTokens.RevokeForDeviceAsync(device.Id, RefreshToken.ReasonDeviceChanged);
 
             await RecordAsync(AuditActions.DeviceLocationChanged, device, previousLocationId.ToString(), device.LocationId.ToString());
             return MapToResponse(device);
@@ -139,6 +141,7 @@ namespace RestaurantManagement.Modules.Identity.Services.Devices
             device.RevokedAt = _timeProvider.GetUtcNow().UtcDateTime;
             Stamp(device);
             await _db.SaveChangesAsync();
+            await _refreshTokens.RevokeForDeviceAsync(device.Id, RefreshToken.ReasonDeviceChanged);
 
             await RecordAsync(AuditActions.DeviceRevoked, device, device.LocationId.ToString(), null);
         }

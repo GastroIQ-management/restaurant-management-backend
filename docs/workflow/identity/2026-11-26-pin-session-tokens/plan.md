@@ -34,7 +34,7 @@ offline data: no offline task.
 
 ## Checklist
 - [x] T1 — Issue and refresh a location-bound PIN session
-- [ ] T2 — End PIN sessions when the device or the PIN changes
+- [x] T2 — End PIN sessions when the device or the PIN changes
 
 ## Assumptions
 - PIN session: access token 15 minutes (as today), refresh ends after 30 minutes without use and 12 hours after sign-in — one shift on a shared tablet, versus 7 and 30 days for password sessions
