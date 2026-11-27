@@ -29,4 +29,32 @@ namespace RestaurantManagement.Modules.Identity.Models.Pins
 
         public DateTime? PinSetAt { get; set; }
     }
+
+    // Stub (tester): the tablet's list of who may sign in (plan 2026-11-26-pin-sign-in, T1).
+    public class PinSignInMembersResponse
+    {
+        public Guid LocationId { get; set; }
+
+        public string LocationName { get; set; } = string.Empty;
+
+        public List<PinSignInMember> Members { get; set; } = new();
+    }
+
+    // First name and last-name initial only ("Ana S."), with the ID needed to sign in.
+    public class PinSignInMember
+    {
+        public Guid UserId { get; set; }
+
+        public string DisplayName { get; set; } = string.Empty;
+    }
+
+    // Stub (tester): the sign-in body (T2). The device comes from the X-Device-Token header, never from the body.
+    public class PinLoginRequest
+    {
+        [Required(ErrorMessage = "RequiredAttribute_ValidationError")]
+        public Guid UserId { get; set; }
+
+        [Required(ErrorMessage = "RequiredAttribute_ValidationError")]
+        public string Pin { get; set; } = string.Empty;
+    }
 }

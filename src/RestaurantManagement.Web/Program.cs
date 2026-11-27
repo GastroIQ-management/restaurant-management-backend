@@ -343,6 +343,7 @@ builder.Services.AddScoped<RestaurantManagement.Modules.Identity.Services.Member
 builder.Services.AddScoped<RestaurantManagement.Modules.Identity.Services.Members.IMemberDelegationRules, RestaurantManagement.Modules.Identity.Services.Members.MemberDelegationRules>();
 builder.Services.AddScoped<RestaurantManagement.Modules.Identity.Services.Pins.IMemberPinService, RestaurantManagement.Modules.Identity.Services.Pins.MemberPinService>();
 builder.Services.AddScoped<RestaurantManagement.Modules.Identity.Services.Devices.IDeviceService, RestaurantManagement.Modules.Identity.Services.Devices.DeviceService>();
+builder.Services.AddScoped<RestaurantManagement.Modules.Identity.Services.Pins.IPinSignInService, RestaurantManagement.Modules.Identity.Services.Pins.PinSignInService>();
 builder.Services.AddScoped<RestaurantManagement.Modules.Identity.Services.Roles.IRoleManagementRules, RestaurantManagement.Modules.Identity.Services.Roles.RoleManagementRules>();
 builder.Services.AddScoped<RestaurantManagement.Modules.Identity.Services.Roles.IRoleService, RestaurantManagement.Modules.Identity.Services.Roles.RoleService>();
 builder.Services.AddScoped<RestaurantManagement.Modules.Identity.Services.Invitations.IInvitationService, RestaurantManagement.Modules.Identity.Services.Invitations.InvitationService>();

@@ -86,4 +86,22 @@ public class PinSessionRevocationEndpointTests : IClassFixture<PostgresDatabaseF
         (await CodeAsync(pinRefresh)).ShouldBe("session.invalid_or_expired", "the refusal is the same as for any invalid session");
         passwordRefresh.StatusCode.ShouldBe(HttpStatusCode.OK, "the member's password session stays");
     }
+
+    [Fact]
+    [Trait("Rule", "F34")]
+    public async Task Refresh_PinSessionWhoseTabletBelongsToAnotherOrganization_Returns401()
+    {
+        // Arrange
+        var (factory, app) = await CreatePinSessionFactoryAsync(_postgres);
+        await using var _ = factory;
+        var foreignTablet = await EnrolledAsync(factory.ClientFor(TerezaId, TrattoriaId), CentroId);
+        var session = await StartPinSessionAsync(app, foreignTablet, CentroId);
+
+        // Act
+        var response = await RefreshAsync(app, session.RefreshToken);
+
+        // Assert
+        response.StatusCode.ShouldBe(HttpStatusCode.Unauthorized, "a session of Cantina whose tablet belongs to Trattoria do Sol is not renewed, though the tablet is active at that location");
+        (await CodeAsync(response)).ShouldBe("session.invalid_or_expired", "the refusal is the same as for any invalid session");
+    }
 }
