@@ -213,15 +213,14 @@ namespace RestaurantManagement.Modules.Identity.Services.Invitations
         {
             try
             {
-                var inviter = await _db.Users.Where(u => u.Id == invitation.InvitedByUserId)
-                    .Select(u => u.FirstName + " " + u.LastName).FirstOrDefaultAsync() ?? string.Empty;
+                var inviter = await ReadInviterNameAsync(invitation.InvitedByUserId);
                 var organization = (await _organizationLookup.GetOrganizationsAsync(new[] { invitation.OrganizationId })).FirstOrDefault();
                 var organizationName = organization?.Name ?? string.Empty;
                 var productName = _emailOptions.Value.FromName;
                 var roles = grids.SelectMany(g => g.Grid.Roles.OrderBy(r => r.Name).Select(r => (r.Name, g.LocationName)));
 
                 var html = InvitationEmailTemplate.Build(
-                    invitation.Language, inviter.Trim(), organizationName, productName, roles,
+                    invitation.Language, inviter, organizationName, productName, roles,
                     _invitationOptions.Value.AcceptPageUrl, token, invitation.ExpiresAt);
                 var subject = InvitationEmailTemplate.Subject(invitation.Language, organizationName, productName);
                 await _emailService.SendEmailAsync(invitation.Email, subject, html);
