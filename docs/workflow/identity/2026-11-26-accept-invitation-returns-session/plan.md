@@ -1,6 +1,6 @@
 # Plan: Accepting an invitation signs the person in
 
-**Source:** Request: frontend onboarding gaps of 2026-11-26, item 5   **Date:** 2026-11-26   **Status:** Approved
+**Source:** Request: frontend onboarding gaps of 2026-11-26, item 5   **Date:** 2026-11-26   **Status:** In progress
 **Risk:** High — auth change: a public endpoint starts sessions
 **Kind:** Feature — the new member is signed in after accepting, and gives a phone number
 
@@ -31,7 +31,7 @@ no offline task.
 - [ ] No out-of-scope changes
 
 ## Checklist
-- [ ] T1 — Session start shared by sign-in flows
+- [x] T1 — Session start shared by sign-in flows
 - [ ] T2 — Accept with a new account: phone number and session
 
 ## Assumptions

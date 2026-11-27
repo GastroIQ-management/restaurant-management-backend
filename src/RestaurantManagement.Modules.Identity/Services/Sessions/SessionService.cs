@@ -109,19 +109,31 @@ namespace RestaurantManagement.Modules.Identity.Services.Sessions
                 await _refreshTokens.RevokeAsync(previousRefreshToken);
 
             // Issued only after every check passed, so a refused login leaves no token behind.
-            var issued = await _refreshTokens.IssueAsync(user.Id, null, client.DeviceDescription, client.IpAddress);
+            return await BuildSessionAsync(user, null, client);
+        }
+
+        public async Task<SessionResult> StartSessionAsync(Guid userId, Guid organizationId, ClientInfo client)
+        {
+            var user = await _db.Users.FirstOrDefaultAsync(u => u.Id == userId);
+            if (user == null || !user.IsActive || !user.IsVerified)
+                throw InvalidSession();
+
+            // The organization is set explicitly, so the token never depends on how many memberships exist.
+            return await BuildSessionAsync(user, organizationId, client);
+        }
+
+        private async Task<SessionResult> BuildSessionAsync(User user, Guid? organizationId, ClientInfo client)
+        {
+            var issued = await _refreshTokens.IssueAsync(user.Id, organizationId, client.DeviceDescription, client.IpAddress);
             var memberOrganizationIds = await _organizations.GetOrganizationIdsAsync(user.Id);
             var organizations = await _organizations.GetActiveChoicesAsync(memberOrganizationIds);
 
-            var auth = SessionResults.BuildAuth(user, _accessTokens.Create(user, memberOrganizationIds, null));
+            var auth = SessionResults.BuildAuth(user, _accessTokens.Create(user, memberOrganizationIds, organizationId));
             auth.PhoneNumber = null;
             auth.Organizations = organizations;
 
             return SessionResults.Build(auth, issued);
         }
-
-        public Task<SessionResult> StartSessionAsync(Guid userId, Guid organizationId, ClientInfo client)
-            => throw new NotImplementedException();
 
         public async Task<SessionResult> RefreshTokenAsync(string? refreshToken)
         {
