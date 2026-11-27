@@ -17,12 +17,14 @@ namespace RestaurantManagement.Modules.Organization.Controllers
     {
         private readonly IOrganizationService _organizationService;
         private readonly IOnboardingService _onboardingService;
+        private readonly ISetupProgressService _setupProgressService;
         private readonly IStringLocalizer<SharedResource> _localizer;
 
-        public OrganizationController(IOrganizationService organizationService, IOnboardingService onboardingService, IStringLocalizer<SharedResource> localizer)
+        public OrganizationController(IOrganizationService organizationService, IOnboardingService onboardingService, ISetupProgressService setupProgressService, IStringLocalizer<SharedResource> localizer)
         {
             _organizationService = organizationService;
             _onboardingService = onboardingService;
+            _setupProgressService = setupProgressService;
             _localizer = localizer;
         }
 
@@ -61,6 +63,15 @@ namespace RestaurantManagement.Modules.Organization.Controllers
         public async Task<ActionResult<OrganizationResponse>> CompleteOnboarding()
         {
             var response = await _onboardingService.CompleteOnboardingAsync(GetCurrentUserId());
+            return Ok(response);
+        }
+
+        // GET api/v1/organizations/setup-progress
+        [HttpGet("setup-progress")]
+        [Authorize]
+        public async Task<ActionResult<SetupProgressResponse>> GetSetupProgress()
+        {
+            var response = await _setupProgressService.GetSetupProgressAsync(HttpContext.RequestAborted);
             return Ok(response);
         }
 

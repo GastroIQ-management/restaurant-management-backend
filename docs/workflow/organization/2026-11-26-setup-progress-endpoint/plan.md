@@ -1,6 +1,6 @@
 # Plan: Setup progress for the Done-screen checklist
 
-**Source:** Request: frontend onboarding gaps of 2026-11-26, item 8   **Date:** 2026-11-26   **Status:** Approved
+**Source:** Request: frontend onboarding gaps of 2026-11-26, item 8   **Date:** 2026-11-26   **Status:** In progress
 **Risk:** High — new Shared contract read across modules
 **Kind:** Feature — the dashboard shows which next steps are done
 
@@ -31,7 +31,7 @@ slice adds the contract, the endpoint and the `menu` step; `tables`, `paymentMet
 - [ ] No out-of-scope changes
 
 ## Checklist
-- [ ] T1 — Setup step contract and the progress endpoint
+- [x] T1 — Setup step contract and the progress endpoint
 - [ ] T2 — Menu step
 
 ## Assumptions

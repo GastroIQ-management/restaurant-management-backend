@@ -324,6 +324,7 @@ builder.Services.AddSingleton<IPasswordHasher, BcryptPasswordHasher>();
 // Organization Module Services
 builder.Services.AddScoped<IOrganizationService, OrganizationService>();
 builder.Services.AddScoped<IOnboardingService, OnboardingService>();
+builder.Services.AddScoped<ISetupProgressService, SetupProgressService>();
 builder.Services.AddScoped<ILocationService, LocationService>();
 builder.Services.AddScoped<IPostalCodeService, PostalCodeService>();
 
