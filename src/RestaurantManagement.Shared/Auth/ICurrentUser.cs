@@ -4,5 +4,6 @@ namespace RestaurantManagement.Shared.Auth
     {
         Guid? UserId { get; }
         Guid? OrganizationId { get; }
+        Guid? LocationId { get; }
     }
 }
