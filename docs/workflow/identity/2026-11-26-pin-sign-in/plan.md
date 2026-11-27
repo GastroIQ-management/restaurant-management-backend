@@ -1,6 +1,6 @@
 # Plan: PIN sign-in on an enrolled tablet
 
-**Source:** Request: frontend onboarding gaps of 2026-11-26, item 7 (part 5 of 5)   **Date:** 2026-11-26   **Status:** Approved
+**Source:** Request: frontend onboarding gaps of 2026-11-26, item 7 (part 5 of 5)   **Date:** 2026-11-26   **Status:** In progress
 **Risk:** High — new public sign-in endpoints with a 4-digit secret
 **Kind:** Feature — staff pick their name on the tablet and sign in with their PIN
 
@@ -31,8 +31,8 @@ PINs lock the member after 5 tries and the device after 20 within an hour. Depen
 - [ ] No out-of-scope changes
 
 ## Checklist
-- [ ] T1 — Members who may sign in on this device
-- [ ] T2 — PIN sign-in with lockout
+- [x] T1 — Members who may sign in on this device
+- [x] T2 — PIN sign-in with lockout
 
 ## Assumptions
 - Listed and allowed: active, verified, non-Owner members with a PIN and any level at the device's location — no role name is checked; Waiter and Kitchen presets qualify

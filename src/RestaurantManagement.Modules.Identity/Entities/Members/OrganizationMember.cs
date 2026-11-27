@@ -16,5 +16,11 @@ namespace RestaurantManagement.Modules.Identity.Entities.Members
         public string? PinHash { get; set; }
 
         public DateTime? PinSetAt { get; set; }
+
+        /// <summary>Wrong PINs since the last right one or the last lock.</summary>
+        public int FailedPinCount { get; set; }
+
+        /// <summary>PIN sign-in is refused on every tablet until this time.</summary>
+        public DateTime? PinLockedUntil { get; set; }
     }
 }

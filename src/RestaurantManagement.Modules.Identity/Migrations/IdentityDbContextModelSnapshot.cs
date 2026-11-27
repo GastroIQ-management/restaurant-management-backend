@@ -79,6 +79,18 @@ namespace RestaurantManagement.Modules.Identity.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("organization_id");
 
+                    b.Property<int>("PinFailureCount")
+                        .HasColumnType("integer")
+                        .HasColumnName("pin_failure_count");
+
+                    b.Property<DateTime?>("PinFailureWindowStart")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("pin_failure_window_start");
+
+                    b.Property<DateTime?>("PinLockedUntil")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("pin_locked_until");
+
                     b.Property<DateTime?>("ReceivedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("received_at");
@@ -595,6 +607,10 @@ namespace RestaurantManagement.Modules.Identity.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("created_by_user_id");
 
+                    b.Property<int>("FailedPinCount")
+                        .HasColumnType("integer")
+                        .HasColumnName("failed_pin_count");
+
                     b.Property<bool>("IsOwner")
                         .HasColumnType("boolean")
                         .HasColumnName("is_owner");
@@ -607,6 +623,10 @@ namespace RestaurantManagement.Modules.Identity.Migrations
                         .HasMaxLength(64)
                         .HasColumnType("character varying(64)")
                         .HasColumnName("pin_hash");
+
+                    b.Property<DateTime?>("PinLockedUntil")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("pin_locked_until");
 
                     b.Property<DateTime?>("PinSetAt")
                         .HasColumnType("timestamp with time zone")

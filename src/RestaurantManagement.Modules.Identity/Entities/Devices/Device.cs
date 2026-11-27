@@ -23,5 +23,13 @@ namespace RestaurantManagement.Modules.Identity.Entities.Devices
         public DateTime? LastSeenAt { get; set; }
 
         public DateTime? RevokedAt { get; set; }
+
+        /// <summary>Start of the current window of wrong PINs typed on this tablet.</summary>
+        public DateTime? PinFailureWindowStart { get; set; }
+
+        public int PinFailureCount { get; set; }
+
+        /// <summary>PIN sign-in is refused on this tablet until this time.</summary>
+        public DateTime? PinLockedUntil { get; set; }
     }
 }

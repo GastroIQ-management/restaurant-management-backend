@@ -6,6 +6,9 @@ namespace RestaurantManagement.Modules.Identity.Services.Pins
     [ErrorCodeCatalog]
     public static class PinErrorCodes
     {
+        // "auth.invalid_pin", 401
+        public static ErrorCode InvalidPin { get; } = new("auth.invalid_pin", 401);
+
         // "pin.not_allowed_for_owner", 403
         public static ErrorCode NotAllowedForOwner { get; } = new("pin.not_allowed_for_owner", 403);
     }

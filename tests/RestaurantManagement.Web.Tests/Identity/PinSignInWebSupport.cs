@@ -80,9 +80,9 @@ internal static class PinSignInWebSupport
     public static async Task<JsonObject> BodyOfAsync(HttpResponseMessage response)
         => (await response.Content.ReadFromJsonAsync<JsonObject>())!;
 
-    public static Task<int> StoredRefreshTokenCountAsync(TenantApiFactory factory)
+    public static async Task<int> StoredRefreshTokenCountAsync(TenantApiFactory factory)
     {
         using var scope = factory.Services.CreateScope();
-        return scope.ServiceProvider.GetRequiredService<IdentityDbContext>().RefreshTokens.CountAsync();
+        return await scope.ServiceProvider.GetRequiredService<IdentityDbContext>().RefreshTokens.CountAsync();
     }
 }

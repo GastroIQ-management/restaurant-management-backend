@@ -6,6 +6,9 @@ namespace RestaurantManagement.Modules.Identity.Services.Devices
     [ErrorCodeCatalog]
     public static class DeviceErrorCodes
     {
+        // "device.invalid", 401
+        public static ErrorCode Invalid { get; } = new("device.invalid", 401);
+
         // "device.location_closed", 400
         public static ErrorCode LocationClosed { get; } = new("device.location_closed", 400);
 

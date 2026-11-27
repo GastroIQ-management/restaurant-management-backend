@@ -327,6 +327,12 @@
   <data name="DeviceNotFound" xml:space="preserve">
     <value>Appareil introuvable.</value>
   </data>
+  <data name="DeviceInvalid" xml:space="preserve">
+    <value>Le jeton de l'appareil n'est pas valide.</value>
+  </data>
+  <data name="InvalidPin" xml:space="preserve">
+    <value>PIN incorrect.</value>
+  </data>
   <data name="DeviceLocationClosed" xml:space="preserve">
     <value>Impossible de configurer des appareils dans un établissement fermé.</value>
   </data>
