@@ -174,6 +174,16 @@ namespace RestaurantManagement.Modules.Identity.Controllers
             return Ok(await resetService.ResetPasswordAsync(request));
         }
 
+        // POST api/v1/auth/reset-password/check
+        [HttpPost("reset-password/check")]
+        [AllowAnonymous]
+        [EnableRateLimiting(AuthRateLimitPolicies.ResetPassword)]
+        public async Task<ActionResult<MessageResponse>> CheckResetCode(
+            [FromBody] CheckResetCodeRequest request, [FromServices] IPasswordResetService resetService)
+        {
+            return Ok(await resetService.CheckResetCodeAsync(request));
+        }
+
         // POST api/v1/auth/change-password
         [HttpPost("change-password")]
         [Authorize]

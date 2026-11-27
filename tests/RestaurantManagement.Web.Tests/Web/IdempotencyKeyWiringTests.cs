@@ -24,7 +24,7 @@ public class IdempotencyKeyWiringTests : IDisposable
     private static readonly string[] PublicWrites =
     {
         "/api/v1/auth/register", "/api/v1/auth/login", "/api/v1/auth/refresh", "/api/v1/auth/accept-invitation", "/api/v1/auth/pin/login", "/api/v1/auth/logout", "/api/v1/invitations/preview",
-        "/api/v1/auth/verify", "/api/v1/auth/resend-verification", "/api/v1/auth/forgot-password", "/api/v1/auth/reset-password"
+        "/api/v1/auth/verify", "/api/v1/auth/resend-verification", "/api/v1/auth/forgot-password", "/api/v1/auth/reset-password", "/api/v1/auth/reset-password/check"
     };
 
     // Signed-in writes marked to ignore the key because the request or the answer carries a secret (PIN, device token).

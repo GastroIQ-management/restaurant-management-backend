@@ -110,6 +110,7 @@ public class PrivateByDefaultTests : IDisposable
     [InlineData("/api/v1/auth/logout", "")]
     [InlineData("/api/v1/auth/verify", """{"email":"maria.souza@cantina.com.br","code":"482913"}""")]
     [InlineData("/api/v1/auth/resend-verification", """{"email":"maria.souza@cantina.com.br"}""")]
+    [InlineData("/api/v1/auth/reset-password/check", """{"email":"maria.souza@cantina.com.br","code":"482913"}""")]
     [Trait("Rule", "T3")]
     [Trait("Rule", "W4")]
     public async Task PublicAuthEndpoint_NoAccessToken_IsNotRefusedAsUnauthorized(string url, string jsonBody)

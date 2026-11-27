@@ -292,15 +292,18 @@ public class AuthRateLimitingTests : IDisposable
     [Theory]
     [InlineData("/api/v1/auth/forgot-password", "ForgotPassword")]
     [InlineData("/api/v1/auth/reset-password", "ResetPassword")]
+    [InlineData("/api/v1/auth/reset-password/check", "ResetPassword")]
     [InlineData("/api/v1/auth/change-password", "ChangePassword")]
     [Trait("Rule", "C10")]
     [Trait("Rule", "P13")]
+    [Trait("Rule", "P36")]
     public async Task PasswordEndpoint_LimitExceeded_ReturnsTooManyRequests(string url, string policy)
     {
         // Arrange: one request per 10 minutes; the password services are substituted
         var resetService = Substitute.For<IPasswordResetService>();
         resetService.RequestResetCodeAsync(Arg.Any<ForgotPasswordRequest>()).Returns(new MessageResponse { Message = "PasswordResetRequested" });
         resetService.ResetPasswordAsync(Arg.Any<ResetPasswordRequest>()).Returns(new MessageResponse { Message = "PasswordReset" });
+        resetService.CheckResetCodeAsync(Arg.Any<CheckResetCodeRequest>()).Returns(new MessageResponse { Message = "ResetCodeValid" });
         var changeService = Substitute.For<IPasswordChangeService>();
         changeService.ChangePasswordAsync(Arg.Any<Guid>(), Arg.Any<ChangePasswordRequest>()).Returns(new MessageResponse { Message = "PasswordChanged" });
         var factory = _factory.WithWebHostBuilder(builder =>

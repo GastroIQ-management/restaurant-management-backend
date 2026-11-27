@@ -90,6 +90,9 @@ namespace RestaurantManagement.Modules.Identity.Services.Passwords
             return new MessageResponse { Message = _localizer["PasswordResetSucceeded"].Value };
         }
 
+        public Task<MessageResponse> CheckResetCodeAsync(CheckResetCodeRequest request)
+            => throw new NotImplementedException();
+
         // The password is already saved; a failed audit write must not fail the request.
         private async Task RecordAuditAsync(Guid userId)
         {
