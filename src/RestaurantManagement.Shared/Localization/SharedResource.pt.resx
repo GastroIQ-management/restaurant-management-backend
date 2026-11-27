@@ -27,6 +27,9 @@
   <data name="RequiredAttribute_ValidationError" xml:space="preserve">
     <value>O campo {0} é obrigatório.</value>
   </data>
+  <data name="PinRules_ValidationError" xml:space="preserve">
+    <value>O PIN deve ter exatamente 4 dígitos, que não sejam todos iguais nem uma sequência como 1234 ou 4321.</value>
+  </data>
   <data name="MaxLengthAttribute_ValidationError" xml:space="preserve">
     <value>O campo {0} deve ter no máximo {1} caracteres.</value>
   </data>

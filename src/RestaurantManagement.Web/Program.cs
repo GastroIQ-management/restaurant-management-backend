@@ -340,6 +340,7 @@ builder.Services.AddScoped<IOrganizationAccessSetup, RestaurantManagement.Module
 builder.Services.AddScoped<RestaurantManagement.Modules.Identity.Services.Members.IMemberAccessService, RestaurantManagement.Modules.Identity.Services.Members.MemberAccessService>();
 builder.Services.AddScoped<RestaurantManagement.Modules.Identity.Services.Members.IMemberGridBuilder, RestaurantManagement.Modules.Identity.Services.Members.MemberGridBuilder>();
 builder.Services.AddScoped<RestaurantManagement.Modules.Identity.Services.Members.IMemberDelegationRules, RestaurantManagement.Modules.Identity.Services.Members.MemberDelegationRules>();
+builder.Services.AddScoped<RestaurantManagement.Modules.Identity.Services.Pins.IMemberPinService, RestaurantManagement.Modules.Identity.Services.Pins.MemberPinService>();
 builder.Services.AddScoped<RestaurantManagement.Modules.Identity.Services.Roles.IRoleManagementRules, RestaurantManagement.Modules.Identity.Services.Roles.RoleManagementRules>();
 builder.Services.AddScoped<RestaurantManagement.Modules.Identity.Services.Roles.IRoleService, RestaurantManagement.Modules.Identity.Services.Roles.RoleService>();
 builder.Services.AddScoped<RestaurantManagement.Modules.Identity.Services.Invitations.IInvitationService, RestaurantManagement.Modules.Identity.Services.Invitations.InvitationService>();
