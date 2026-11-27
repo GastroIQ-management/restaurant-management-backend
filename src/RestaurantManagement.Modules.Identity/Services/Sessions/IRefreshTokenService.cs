@@ -27,6 +27,9 @@ namespace RestaurantManagement.Modules.Identity.Services.Sessions
         /// </summary>
         Task<IssuedRefreshToken> IssuePinSessionAsync(Guid userId, Guid organizationId, Guid locationId, Guid deviceId, string? deviceDescription, string? ipAddress);
 
+        /// <summary>True when the stored token belongs to a PIN session; false for password sessions and unknown tokens. Changes nothing.</summary>
+        Task<bool> IsPinSessionAsync(string rawToken);
+
         /// <summary>Revokes every active token of one device, whoever signed in on it, and returns how many were revoked.</summary>
         Task<int> RevokeForDeviceAsync(Guid deviceId, string reason = RefreshToken.ReasonDeviceChanged);
 

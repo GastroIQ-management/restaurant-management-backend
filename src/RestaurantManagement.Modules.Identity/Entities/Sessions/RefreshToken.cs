@@ -1,4 +1,3 @@
-using System.ComponentModel.DataAnnotations.Schema;
 using RestaurantManagement.Modules.Identity.Entities.Users;
 
 namespace RestaurantManagement.Modules.Identity.Entities.Sessions
@@ -23,12 +22,8 @@ namespace RestaurantManagement.Modules.Identity.Entities.Sessions
         public Guid? OrganizationId { get; set; }
 
         // Set only on a PIN session: the device it started on and that device's location.
-        // Stub (tester): [NotMapped] keeps the model equal to the database until the implementer
-        // removes it and generates the migration (task T1).
-        [NotMapped]
         public Guid? LocationId { get; set; }
 
-        [NotMapped]
         public Guid? DeviceId { get; set; }
 
         public Guid FamilyId { get; set; }

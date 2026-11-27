@@ -1,6 +1,6 @@
 # Plan: Short sessions bound to a device's location
 
-**Source:** Request: frontend onboarding gaps of 2026-11-26, item 7 (part 4 of 5)   **Date:** 2026-11-26   **Status:** Approved
+**Source:** Request: frontend onboarding gaps of 2026-11-26, item 7 (part 4 of 5)   **Date:** 2026-11-26   **Status:** In progress
 **Risk:** High — auth change: new session kind, schema change on refresh tokens
 **Kind:** Feature — PIN (Personal Identification Number) sessions are short, location-bound and end when their device or PIN changes
 
@@ -33,7 +33,7 @@ offline data: no offline task.
 - [ ] No out-of-scope changes
 
 ## Checklist
-- [ ] T1 — Issue and refresh a location-bound PIN session
+- [x] T1 — Issue and refresh a location-bound PIN session
 - [ ] T2 — End PIN sessions when the device or the PIN changes
 
 ## Assumptions

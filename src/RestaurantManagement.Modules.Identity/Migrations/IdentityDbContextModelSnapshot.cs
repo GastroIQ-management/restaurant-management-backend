@@ -935,6 +935,10 @@ namespace RestaurantManagement.Modules.Identity.Migrations
                         .HasColumnType("character varying(512)")
                         .HasColumnName("device_description");
 
+                    b.Property<Guid?>("DeviceId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("device_id");
+
                     b.Property<DateTime>("ExpiresAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("expires_at");
@@ -947,6 +951,10 @@ namespace RestaurantManagement.Modules.Identity.Migrations
                         .HasMaxLength(45)
                         .HasColumnType("character varying(45)")
                         .HasColumnName("ip_address");
+
+                    b.Property<Guid?>("LocationId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("location_id");
 
                     b.Property<Guid?>("OrganizationId")
                         .HasColumnType("uuid")
