@@ -84,6 +84,9 @@
   <data name="VerificationCodeRecentlySent" xml:space="preserve">
     <value>Un code de vérification a été envoyé récemment. Veuillez patienter un moment avant d'en demander un autre.</value>
   </data>
+  <data name="EmailNotVerified" xml:space="preserve">
+    <value>Vérifiez votre courriel pour vous connecter.</value>
+  </data>
   <data name="InvalidEmailOrPassword" xml:space="preserve">
     <value>Courriel ou mot de passe invalide.</value>
   </data>

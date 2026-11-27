@@ -90,10 +90,18 @@ namespace RestaurantManagement.Modules.Identity.Services.Sessions
             if (user == null || isLocked)
                 await SimulateFailedAttemptAsync(user == null, client.IpAddress);
 
-            // Unknown email, wrong password, locked, unverified and deactivated accounts all collapse into the
+            // Unknown email, wrong password, locked and deactivated accounts all collapse into the
             // same response so none of them can be told apart from the outside.
-            if (user == null || isLocked || !isPasswordValid || !user.IsVerified || !user.IsActive)
+            if (user == null || isLocked || !isPasswordValid || !user.IsActive)
                 throw new BusinessException(SessionErrorCodes.InvalidCredentials, _localizer["InvalidEmailOrPassword"].Value);
+
+            // Only someone who proved the password learns the account is unverified. Nothing is stored or
+            // cleared; the simulated failure keeps the database work equal to a wrong password.
+            if (!user.IsVerified)
+            {
+                await SimulateFailedAttemptAsync(false, client.IpAddress);
+                throw new BusinessException(SessionErrorCodes.EmailNotVerified, _localizer["EmailNotVerified"].Value);
+            }
 
             // A correct password restarts this address's count; the account's count ages out of its window.
             await _lockout.ClearAddressAsync(user, client.IpAddress);

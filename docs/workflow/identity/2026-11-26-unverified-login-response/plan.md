@@ -1,6 +1,6 @@
 # Plan: Tell an unverified account to verify, once its password is proven
 
-**Source:** Request: frontend onboarding gaps of 2026-11-26, item 6a   **Date:** 2026-11-26   **Status:** Approved
+**Source:** Request: frontend onboarding gaps of 2026-11-26, item 6a   **Date:** 2026-11-26   **Status:** In progress
 **Risk:** High — reverses a security rule (L5, L38: unverified folded into the generic 401)
 **Kind:** Feature — an unverified owner who signs in is sent back to the verify step
 
@@ -28,7 +28,7 @@ data: no offline task.
 - [ ] No out-of-scope changes
 
 ## Checklist
-- [ ] T1 — Distinct answer for an unverified account with the right password
+- [x] T1 — Distinct answer for an unverified account with the right password
 
 ## Assumptions
 - 403 with code `auth.email_not_verified` and a translated message — the request is understood but not allowed yet, distinct from bad credentials
