@@ -76,7 +76,7 @@ database tests in `tests/RestaurantManagement.Web.Tests/Shared/`.
 | SH175 | A pass whose location claim is not an ID (text or empty) | 401: the token is rejected, it never widens into an unrestricted pass | ✅ | `LocationBoundSessionEndpointTests.GetMenus_OwnerWithLocationClaimThatIsNotAnId_IsRejectedAsUnauthorized` |
 | SH176 | A pass bound to another organization's location, a location that does not exist, or the empty ID | 403 on every request, no data of any organization returned: the narrowed grid holds nothing there | ✅ | `LocationBoundSessionEndpointTests.GetMenusByLocation_PassBoundToAnotherOrganizationsOrUnknownLocation_ReturnsForbiddenAndNoData` |
 | SH177 | A token whose location claim is not an ID, next to a forged token | Both answer 401 with the same code `auth.invalid_token`: the body never says why | ✅ | `LocationBoundTokenAnswerTests.GetMenus_LocationClaimThatIsNotAnId_AnswersLikeAForgedToken` |
-| SH178 | Enrolling, moving and removing a tablet are audited | `device.enrolled`, `device.location_changed` and `device.revoked` are fixed audited actions, so they can be filtered in the audit log | ❌ | `AuditActionsDeviceTests.All_FixedListOfAuditedActions_ContainsTheDeviceActions` |
+| SH178 | Enrolling, moving and removing a tablet are audited | `device.enrolled`, `device.location_changed` and `device.revoked` are fixed audited actions, so they can be filtered in the audit log | ✅ | `AuditActionsDeviceTests.All_FixedListOfAuditedActions_ContainsTheDeviceActions` |
 
 ## 4. Audit log
 | ID | Case | Expected | Status | Test |
