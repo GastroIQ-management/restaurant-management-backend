@@ -179,6 +179,17 @@ The Owner records that the setup wizard is finished (`POST api/v1/organizations/
 | OR106 | An Owner of two organizations completes onboarding in one | Only the token organization is completed; the other keeps null and gets no audit entry | ✅ | `OrganizationOnboardingEndpointTests.CompleteOnboarding_OwnerOfTwoOrganizations_CompletesOnlyTheTokenOrganization` |
 | OR107 | Organization list, create and edit answers | Carry `onboardingCompletedAt`: null for a new organization, the stored time after completion (an edit never erases or moves it) | ✅ | `OrganizationOnboardingEndpointTests.OrganizationResponses_ListAndCreate_CarryOnboardingCompletedAtAsNull`, `OrganizationOnboardingEndpointTests.EditOrganization_AfterOnboardingCompleted_AnswerKeepsTheCompletionTime` |
 
+## 11. Setup progress
+`GET api/v1/organizations/setup-progress` answers the Owner's checklist: the onboarding completion time and one step per module that reports one, in order
+(plan `docs/workflow/organization/2026-11-26-setup-progress-endpoint/plan.md`). Organization never reads another module's data: each module answers its own step for the token organization.
+
+| ID | Case | Expected | Status | Test |
+|---|---|---|---|---|
+| OR108 | Anyone but the Owner (an Admin with Manage everywhere included) reads the setup progress, the token has no organization, or its organization no longer exists | 403 (`organization.required` when no organization), 404 when the organization is missing; no step source is asked | ❌ | `SetupProgressServiceTests.GetSetupProgressAsync_NotTheOwnerOrNoOrganizationInToken_IsRefusedAndAsksNoSource`, `SetupProgressServiceTests.GetSetupProgressAsync_TokenOrganizationHasNoRow_ThrowsNotFoundAndAsksNoSource`, `OrganizationSetupProgressEndpointTests.GetSetupProgress_AdminWithManageAtEveryLocation_Returns403`, `OrganizationSetupProgressEndpointTests.GetSetupProgress_TokenWithNoOrganization_Returns403OrganizationRequired` |
+| OR109 | The Owner reads the setup progress | 200 with `onboardingCompletedAt` (null before onboarding is completed) and `steps` as `{ key, done }`, one per registered source, sorted by the source's order; no source gives an empty list | ❌ | `SetupProgressServiceTests.GetSetupProgressAsync_SourcesRegisteredOutOfOrder_ReturnsOneStepPerSourceSortedByOrder`, `SetupProgressServiceTests.GetSetupProgressAsync_NoSourceRegistered_ReturnsEmptyStepsAndTheCompletionTime`, `OrganizationSetupProgressEndpointTests.GetSetupProgress_OwnerBeforeOnboardingCompleted_Returns200WithNullTimeAndAStepList` |
+| OR110 | An Owner of two organizations reads the progress of one | The completion time and every step are the token organization's; sources are asked about it only | ❌ | `SetupProgressServiceTests.GetSetupProgressAsync_OwnerOfTwoOrganizations_AsksSourcesAboutAndReturnsTheTokenOrganizationOnly`, `OrganizationSetupProgressEndpointTests.GetSetupProgress_OwnerOfTwoOrganizationsOneCompleted_ReturnsTheTokenOrganizationsTimeOnly` |
+| OR111 | An organization that has not finished onboarding | `onboardingCompletedAt` is null | ❌ | `SetupProgressServiceTests.GetSetupProgressAsync_OnboardingNotCompleted_ReturnsNullCompletionTime` |
+
 ## Open questions (no row until decided)
 - **Trial limits are stored but never enforced:** a TRIAL organization gets "1 location" and a
   30-day end date, but nothing stops it creating more locations or keeps it from working after
