@@ -1,6 +1,6 @@
 # Plan: Public invitation preview
 
-**Source:** Request: frontend onboarding gaps of 2026-11-26, item 4   **Date:** 2026-11-26   **Status:** Approved
+**Source:** Request: frontend onboarding gaps of 2026-11-26, item 4   **Date:** 2026-11-26   **Status:** In progress
 **Risk:** High — new public endpoint that shows invitation data
 **Kind:** Feature — the accept-invitation screen shows who invites whom, where and until when
 
@@ -22,13 +22,13 @@ slice. Invitations are not offline data (online sign-up flow): no offline task.
 | T1 | — | — | New public endpoint; reads an invitation across organizations by token fingerprint |
 
 ## Overall Definition of Done
-- [ ] All tasks done, tests passing
-- [ ] All Outcomes met (the request items this plan covers)
+- [x] All tasks done, tests passing
+- [x] All Outcomes met (the request items this plan covers)
 - [ ] Affected tests green after the last batch; full suite green in CI (Continuous Integration)
-- [ ] No out-of-scope changes
+- [x] No out-of-scope changes
 
 ## Checklist
-- [ ] T1 — Invitation preview by token
+- [x] T1 — Invitation preview by token
 
 ## Assumptions
 - POST with the token in the body instead of the suggested `GET ?token=` — keeps the one-time token out of addresses, server logs and browser history

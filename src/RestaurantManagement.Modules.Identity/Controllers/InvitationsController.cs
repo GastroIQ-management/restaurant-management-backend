@@ -1,8 +1,10 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using RestaurantManagement.Modules.Identity.Models.Invitations;
 using RestaurantManagement.Modules.Identity.Services.Invitations;
 using RestaurantManagement.Modules.Identity.Services.Languages;
+using RestaurantManagement.Shared.RateLimiting;
 
 namespace RestaurantManagement.Modules.Identity.Controllers
 {
@@ -34,8 +36,10 @@ namespace RestaurantManagement.Modules.Identity.Controllers
 
         // POST api/v1/invitations/preview
         [HttpPost("preview")]
-        public Task<ActionResult<InvitationPreviewResponse>> Preview([FromBody] InvitationPreviewRequest request)
-            => throw new NotImplementedException();
+        [AllowAnonymous]
+        [EnableRateLimiting(AuthRateLimitPolicies.Verify)]
+        public async Task<ActionResult<InvitationPreviewResponse>> Preview([FromBody] InvitationPreviewRequest request)
+            => Ok(await _invitationService.PreviewAsync(request));
 
         // POST api/v1/invitations/accept
         [HttpPost("accept")]

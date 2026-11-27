@@ -44,6 +44,8 @@ namespace RestaurantManagement.Modules.Identity.Models.Invitations
 
     public class InvitationPreviewRequest
     {
+        [Required(ErrorMessage = "RequiredAttribute_ValidationError")]
+        [MaxLength(200, ErrorMessage = "MaxLengthAttribute_ValidationError")]
         public string Token { get; set; } = string.Empty;
     }
 
