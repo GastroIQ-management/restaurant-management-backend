@@ -6,6 +6,7 @@ using RestaurantManagement.Modules.Identity.Entities.Invitations;
 using RestaurantManagement.Modules.Identity.Entities.Members;
 using RestaurantManagement.Modules.Identity.Entities.Users;
 using RestaurantManagement.Modules.Identity.Models.Invitations;
+using RestaurantManagement.Modules.Identity.Models.Sessions;
 using RestaurantManagement.Shared.Data.Idempotency;
 using RestaurantManagement.Shared.Utils.Exceptions;
 
@@ -27,7 +28,7 @@ namespace RestaurantManagement.Modules.Identity.Services.Invitations
             await JoinAsync(invitation, user.Id, newUser: null);
         }
 
-        public async Task<AcceptedInvitation> AcceptWithNewAccountAsync(AcceptInvitationWithAccountRequest request)
+        public async Task<AcceptedInvitation> AcceptWithNewAccountAsync(AcceptInvitationWithAccountRequest request, ClientInfo client)
         {
             var invitation = await FindOpenAsync(request.Token);
             if (await _db.Users.AnyAsync(u => u.Email.ToLower() == invitation.Email))

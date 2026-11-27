@@ -5,6 +5,6 @@ namespace RestaurantManagement.Modules.Identity.Services.Registration
 {
     public interface IRegistrationService
     {
-        Task<AuthResponse> RegisterAsync(RegisterRequest request);
+        Task<AuthResponse> RegisterAsync(RegisterRequest request, ClientInfo client);
     }
 }

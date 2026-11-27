@@ -40,6 +40,10 @@ namespace RestaurantManagement.Modules.Identity.Models.Registration
             set => _firstName = value?.Trim() ?? string.Empty;
         }
 
+        public string TermsVersion { get; set; } = string.Empty;
+
+        public string PrivacyPolicyVersion { get; set; } = string.Empty;
+
         [Required(ErrorMessage = "RequiredAttribute_ValidationError")]
         [MaxLength(100, ErrorMessage = "MaxLengthAttribute_ValidationError")]
         public string LastName

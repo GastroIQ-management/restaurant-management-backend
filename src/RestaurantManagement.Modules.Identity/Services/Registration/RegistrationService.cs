@@ -46,7 +46,7 @@ namespace RestaurantManagement.Modules.Identity.Services.Registration
             _passwordHasher = passwordHasher;
         }
 
-        public async Task<AuthResponse> RegisterAsync(RegisterRequest request)
+        public async Task<AuthResponse> RegisterAsync(RegisterRequest request, ClientInfo client)
         {
             // 1. Check if user already exits
             if (await _db.Users.AnyAsync(u => u.Email == request.Email))

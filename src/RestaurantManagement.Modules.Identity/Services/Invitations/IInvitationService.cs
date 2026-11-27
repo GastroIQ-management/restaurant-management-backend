@@ -1,4 +1,5 @@
 using RestaurantManagement.Modules.Identity.Models.Invitations;
+using RestaurantManagement.Modules.Identity.Models.Sessions;
 
 namespace RestaurantManagement.Modules.Identity.Services.Invitations
 {
@@ -17,6 +18,6 @@ namespace RestaurantManagement.Modules.Identity.Services.Invitations
         Task AcceptAsync(AcceptInvitationRequest request);
 
         /// <summary>Public: creates a verified account for the invited email and joins.</summary>
-        Task<AcceptedInvitation> AcceptWithNewAccountAsync(AcceptInvitationWithAccountRequest request);
+        Task<AcceptedInvitation> AcceptWithNewAccountAsync(AcceptInvitationWithAccountRequest request, ClientInfo client);
     }
 }

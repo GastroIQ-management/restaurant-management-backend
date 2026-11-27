@@ -104,7 +104,7 @@ public class PrivateByDefaultTests : IDisposable
 
     // Scenario 30
     [Theory]
-    [InlineData("/api/v1/auth/register", """{"email":"maria.souza@cantina.com.br","password":"Feijoada#2026","firstName":"Maria","lastName":"Souza"}""")]
+    [InlineData("/api/v1/auth/register", """{"email":"maria.souza@cantina.com.br","password":"Feijoada#2026","firstName":"Maria","lastName":"Souza","termsVersion":"2026-11-01","privacyPolicyVersion":"2026-11-01"}""")]
     [InlineData("/api/v1/auth/login", """{"email":"maria.souza@cantina.com.br","password":"Feijoada#2026"}""")]
     [InlineData("/api/v1/auth/refresh", "")]
     [InlineData("/api/v1/auth/logout", "")]

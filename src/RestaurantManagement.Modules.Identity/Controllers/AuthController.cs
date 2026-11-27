@@ -45,7 +45,7 @@ namespace RestaurantManagement.Modules.Identity.Controllers
         [EnableRateLimiting(AuthRateLimitPolicies.Register)]
         public async Task<ActionResult<AuthResponse>> Register([FromBody] RegisterRequest request)
         {
-            var response = await _registrationService.RegisterAsync(request);
+            var response = await _registrationService.RegisterAsync(request, RefreshTokenCookie.ClientOf(HttpContext));
             return Ok(response);
         }
 
@@ -80,7 +80,7 @@ namespace RestaurantManagement.Modules.Identity.Controllers
         public async Task<ActionResult<AuthResponse>> AcceptInvitation(
             [FromBody] AcceptInvitationWithAccountRequest request, [FromServices] IOptions<NativeAppOptions> native)
         {
-            var accepted = await _invitationService.AcceptWithNewAccountAsync(request);
+            var accepted = await _invitationService.AcceptWithNewAccountAsync(request, RefreshTokenCookie.ClientOf(HttpContext));
             var transport = new RefreshTokenTransport(HttpContext, native.Value);
             var result = await _sessionService.StartSessionAsync(
                 accepted.UserId, accepted.OrganizationId, RefreshTokenCookie.ClientOf(HttpContext));

@@ -1,4 +1,5 @@
 using RestaurantManagement.Modules.Identity.Models.Invitations;
+using RestaurantManagement.Modules.Identity.Models.Sessions;
 using RestaurantManagement.Shared.Utils.Exceptions;
 using Shouldly;
 using static RestaurantManagement.Modules.Identity.Tests.InvitationHarness;
@@ -95,7 +96,7 @@ namespace RestaurantManagement.Modules.Identity.Tests
 
             // Act
             var exception = await Should.ThrowAsync<BusinessException>(() => harness.Anonymous().AcceptWithNewAccountAsync(
-                new AcceptInvitationWithAccountRequest { Token = token, FirstName = "Rita", LastName = "Souza", Password = "Senha@Segura9" }));
+                new AcceptInvitationWithAccountRequest { Token = token, FirstName = "Rita", LastName = "Souza", Password = "Senha@Segura9" }, new ClientInfo()));
 
             // Assert
             exception.StatusCode.ShouldBe(400, "a person with an account accepts while signed in, not by creating a second account");
@@ -124,7 +125,7 @@ namespace RestaurantManagement.Modules.Identity.Tests
                 LastName = "Souza",
                 Password = "Senha@Segura9",
                 PhoneNumber = phone
-            });
+            }, new ClientInfo());
 
             // Assert
             using var context = harness.Database.CreateContext();
@@ -143,7 +144,7 @@ namespace RestaurantManagement.Modules.Identity.Tests
 
             // Act
             var accepted = await harness.Anonymous().AcceptWithNewAccountAsync(
-                new AcceptInvitationWithAccountRequest { Token = token, FirstName = "Bruno", LastName = "Souza", Password = "Senha@Segura9" });
+                new AcceptInvitationWithAccountRequest { Token = token, FirstName = "Bruno", LastName = "Souza", Password = "Senha@Segura9" }, new ClientInfo());
 
             // Assert
             accepted.OrganizationId.ShouldBe(CantinaId, "the session that follows is for the organization that invited, set explicitly");

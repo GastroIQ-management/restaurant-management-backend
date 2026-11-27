@@ -108,5 +108,9 @@ namespace RestaurantManagement.Modules.Identity.Models.Invitations
         [PasswordRules]
         [DataType(DataType.Password)]
         public string Password { get; set; } = string.Empty;
+
+        public string TermsVersion { get; set; } = string.Empty;
+
+        public string PrivacyPolicyVersion { get; set; } = string.Empty;
     }
 }

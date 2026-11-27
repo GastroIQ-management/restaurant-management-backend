@@ -28,6 +28,7 @@ namespace RestaurantManagement.Modules.Identity.Data
             : base(options) { }
 
         public DbSet<User> Users { get; set; }
+        public DbSet<UserConsent> UserConsents { get; set; }
         public DbSet<OrganizationMember> OrganizationMembers { get; set; }
         public DbSet<UserVerificationCode> UserVerificationCodes { get; set; }
         public DbSet<RefreshToken> RefreshTokens { get; set; }
@@ -57,6 +58,19 @@ namespace RestaurantManagement.Modules.Identity.Data
                 entity.HasIndex("EmailNormalized")
                     .IsUnique()
                     .HasDatabaseName(UniqueEmailIndexName);
+            });
+
+            // Consent proof is account data (no organization) and is never updated; a user with consent rows cannot be deleted.
+            modelBuilder.Entity<UserConsent>(entity =>
+            {
+                entity.Property(c => c.Document).IsRequired().HasMaxLength(UserConsent.DocumentMaxLength);
+                entity.Property(c => c.Version).IsRequired().HasMaxLength(UserConsent.VersionMaxLength);
+                entity.Property(c => c.IpAddress).HasMaxLength(UserConsent.IpAddressMaxLength);
+                entity.HasOne<User>()
+                    .WithMany()
+                    .HasForeignKey(c => c.UserId)
+                    .OnDelete(DeleteBehavior.Restrict);
+                entity.HasIndex(c => c.UserId);
             });
 
             // A membership blocks deleting its user. Identity has no query filter: login reads every

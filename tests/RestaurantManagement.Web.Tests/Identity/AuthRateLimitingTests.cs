@@ -41,7 +41,7 @@ public class AuthRateLimitingTests : IDisposable
                 RefreshToken = "cmF0ZS1saW1pdC10ZXN0LXJlZnJlc2gtdG9rZW4=",
                 RefreshTokenExpiresAt = DateTime.UtcNow.AddDays(30)
             });
-        _factory.RegistrationService.RegisterAsync(Arg.Any<RegisterRequest>())
+        _factory.RegistrationService.RegisterAsync(Arg.Any<RegisterRequest>(), Arg.Any<ClientInfo>())
             .Returns(new AuthResponse { Email = "user@example.com", FirstName = "A", LastName = "B" });
     }
 
@@ -146,7 +146,9 @@ public class AuthRateLimitingTests : IDisposable
                 email = "new@example.com",
                 password = "Sup3r$ecret!",
                 firstName = "New",
-                lastName = "User"
+                lastName = "User",
+                termsVersion = "2026-11-01",
+                privacyPolicyVersion = "2026-11-01"
             })
         };
         request.Headers.Add(TestRemoteIpStartupFilter.RemoteIpHeader, IpA);

@@ -1,3 +1,4 @@
+using RestaurantManagement.Modules.Identity.Models.Sessions;
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
@@ -52,7 +53,7 @@ namespace RestaurantManagement.Modules.Identity.Tests
             };
 
             // Act
-            var act = () => sut.RegisterAsync(request);
+            var act = () => sut.RegisterAsync(request, new ClientInfo());
 
             // Assert
             var thrown = await act.Should().ThrowAsync<BusinessException>("registering an email that already exists is refused");
@@ -84,7 +85,7 @@ namespace RestaurantManagement.Modules.Identity.Tests
             var beforeRegistration = DateTime.UtcNow;
 
             // Act
-            await sut.RegisterAsync(request);
+            await sut.RegisterAsync(request, new ClientInfo());
 
             // Assert
             using var verifyContext = database.CreateContext();
@@ -121,7 +122,7 @@ namespace RestaurantManagement.Modules.Identity.Tests
             };
 
             // Act
-            var act = () => sut.RegisterAsync(request);
+            var act = () => sut.RegisterAsync(request, new ClientInfo());
 
             // Assert
             await act.Should().NotThrowAsync("registration still succeeds when the verification email cannot be sent");
@@ -165,7 +166,7 @@ namespace RestaurantManagement.Modules.Identity.Tests
             };
 
             // Act
-            var act = () => sut.RegisterAsync(request);
+            var act = () => sut.RegisterAsync(request, new ClientInfo());
 
             // Assert
             await act.Should().ThrowAsync<BusinessException>("the same email in another casing counts as a duplicate");
@@ -206,7 +207,7 @@ namespace RestaurantManagement.Modules.Identity.Tests
             };
 
             // Act
-            var act = () => sut.RegisterAsync(request);
+            var act = () => sut.RegisterAsync(request, new ClientInfo());
 
             // Assert
             var thrown = await act.Should().ThrowAsync<BusinessException>();
@@ -239,7 +240,7 @@ namespace RestaurantManagement.Modules.Identity.Tests
             };
 
             // Act
-            await sut.RegisterAsync(request);
+            await sut.RegisterAsync(request, new ClientInfo());
 
             // Assert
             using var verifyContext = database.CreateContext();
@@ -265,7 +266,7 @@ namespace RestaurantManagement.Modules.Identity.Tests
             var request = new RegisterRequest { Email = "existing@test.com", Password = "Password1!", FirstName = "New", LastName = "Attempt" };
 
             // Act
-            var act = () => sut.RegisterAsync(request);
+            var act = () => sut.RegisterAsync(request, new ClientInfo());
 
             // Assert
             var thrown = await act.Should().ThrowAsync<BusinessException>();

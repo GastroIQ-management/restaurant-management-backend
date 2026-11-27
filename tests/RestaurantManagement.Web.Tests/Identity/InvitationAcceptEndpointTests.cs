@@ -83,7 +83,7 @@ public class InvitationAcceptEndpointTests : IClassFixture<PostgresDatabaseFixtu
 
         // Act
         var response = await app.CreateClient().PostAsJsonAsync(AcceptWithAccountUrl,
-            new { token, firstName = "Bruno", lastName = "Souza", password = "Senha@Segura9" });
+            new { token, firstName = "Bruno", lastName = "Souza", password = "Senha@Segura9", termsVersion = "2026-11-01", privacyPolicyVersion = "2026-11-01" });
 
         // Assert
         response.IsSuccessStatusCode.ShouldBeTrue("the invitee creates an account while accepting");

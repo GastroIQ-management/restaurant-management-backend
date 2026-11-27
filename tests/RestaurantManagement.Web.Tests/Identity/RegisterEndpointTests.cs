@@ -48,7 +48,9 @@ public class RegisterEndpointTests : IClassFixture<PostgresDatabaseFixture>
             email = "ana@cantinadanonna.com.br",
             password,
             firstName = "Ana",
-            lastName = "Souza"
+            lastName = "Souza",
+            termsVersion = "2026-11-01",
+            privacyPolicyVersion = "2026-11-01"
         });
 
         // Assert
@@ -84,6 +86,8 @@ public class RegisterEndpointTests : IClassFixture<PostgresDatabaseFixture>
             password = "Massa@Fresca2026",
             firstName = "Bruno",
             lastName = "Lima",
+            termsVersion = "2026-11-01",
+            privacyPolicyVersion = "2026-11-01",
             id = forgedId,
             isVerified = true,
             isActive = false,

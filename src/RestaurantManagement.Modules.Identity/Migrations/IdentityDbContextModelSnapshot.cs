@@ -985,6 +985,47 @@ namespace RestaurantManagement.Modules.Identity.Migrations
                     b.ToTable("users", (string)null);
                 });
 
+            modelBuilder.Entity("RestaurantManagement.Modules.Identity.Entities.Users.UserConsent", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTime>("AcceptedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("accepted_at");
+
+                    b.Property<string>("Document")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("document");
+
+                    b.Property<string>("IpAddress")
+                        .HasMaxLength(45)
+                        .HasColumnType("character varying(45)")
+                        .HasColumnName("ip_address");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("user_id");
+
+                    b.Property<string>("Version")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasColumnName("version");
+
+                    b.HasKey("Id")
+                        .HasName("pk_user_consents");
+
+                    b.HasIndex("UserId")
+                        .HasDatabaseName("ix_user_consents_user_id");
+
+                    b.ToTable("user_consents", (string)null);
+                });
+
             modelBuilder.Entity("RestaurantManagement.Shared.Data.Idempotency.IdempotencyKey", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1168,6 +1209,16 @@ namespace RestaurantManagement.Modules.Identity.Migrations
                         .HasConstraintName("fk_refresh_tokens_users_user_id");
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("RestaurantManagement.Modules.Identity.Entities.Users.UserConsent", b =>
+                {
+                    b.HasOne("RestaurantManagement.Modules.Identity.Entities.Users.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_user_consents_users_user_id");
                 });
 #pragma warning restore 612, 618
         }

@@ -29,7 +29,9 @@ public class IdentityMessagesEndpointTests : IDisposable
             password = "Pao@Queijo2026",
             firstName = "Joana",
             lastName = "Pereira",
-            phoneNumber = "+55 41 ABCD-EFGH"
+            phoneNumber = "+55 41 ABCD-EFGH",
+            termsVersion = "2026-11-01",
+            privacyPolicyVersion = "2026-11-01"
         });
 
         // Act
@@ -53,7 +55,9 @@ public class IdentityMessagesEndpointTests : IDisposable
             email = "joana@padariasaojorge.com.br",
             password = "Massa@Fresca26" + new string('é', 29) + "x",
             firstName = "Joana",
-            lastName = "Pereira"
+            lastName = "Pereira",
+            termsVersion = "2026-11-01",
+            privacyPolicyVersion = "2026-11-01"
         });
 
         // Act
@@ -143,7 +147,9 @@ public class IdentityMessagesEndpointTests : IDisposable
             email = "joana@padariasaojorge.com.br",
             password,
             firstName = "Joana",
-            lastName = "Pereira"
+            lastName = "Pereira",
+            termsVersion = "2026-11-01",
+            privacyPolicyVersion = "2026-11-01"
         });
 
         // Act

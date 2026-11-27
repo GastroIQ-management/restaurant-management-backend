@@ -50,7 +50,7 @@ public class InvitationAcceptSessionEndpointTests : IClassFixture<PostgresDataba
     private static HttpRequestMessage Accept(string token, string? phone = null, string? origin = null, string language = "en")
     {
         var request = Request("POST", AcceptUrl, language,
-            new { token, firstName = "Bruno", lastName = "Souza", password = "Senha@Segura9", phoneNumber = phone });
+            new { token, firstName = "Bruno", lastName = "Souza", password = "Senha@Segura9", phoneNumber = phone, termsVersion = "2026-11-01", privacyPolicyVersion = "2026-11-01" });
         if (origin is not null)
             request.Headers.TryAddWithoutValidation("Origin", origin);
         return request;
