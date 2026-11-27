@@ -75,7 +75,7 @@ database tests in `tests/RestaurantManagement.Web.Tests/Shared/`.
 | SH174 | Guard: a pass bound to Batel sends another organization's location in the header | 403 `location.access_denied`, nothing of the other organization in the answer | ✅ | `LocationBoundSessionEndpointTests.GetMenusByLocation_PassBoundToBatelSendsAnotherOrganizationsLocationHeader_ReturnsForbiddenAndNothingOfIt` |
 | SH175 | A pass whose location claim is not an ID (text or empty) | 401: the token is rejected, it never widens into an unrestricted pass | ✅ | `LocationBoundSessionEndpointTests.GetMenus_OwnerWithLocationClaimThatIsNotAnId_IsRejectedAsUnauthorized` |
 | SH176 | A pass bound to another organization's location, a location that does not exist, or the empty ID | 403 on every request, no data of any organization returned: the narrowed grid holds nothing there | ✅ | `LocationBoundSessionEndpointTests.GetMenusByLocation_PassBoundToAnotherOrganizationsOrUnknownLocation_ReturnsForbiddenAndNoData` |
-| SH177 | A token whose location claim is not an ID, next to a forged token | Both answer 401 with the same code `auth.invalid_token`: the body never says why | ❌ | `LocationBoundTokenAnswerTests.GetMenus_LocationClaimThatIsNotAnId_AnswersLikeAForgedToken` |
+| SH177 | A token whose location claim is not an ID, next to a forged token | Both answer 401 with the same code `auth.invalid_token`: the body never says why | ✅ | `LocationBoundTokenAnswerTests.GetMenus_LocationClaimThatIsNotAnId_AnswersLikeAForgedToken` |
 
 ## 4. Audit log
 | ID | Case | Expected | Status | Test |

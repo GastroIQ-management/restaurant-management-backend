@@ -28,8 +28,8 @@ tokens yet: PIN (Personal Identification Number) sessions come in slice
 | T4 | — | — | Auth change: uniform 401 body for every rejected token |
 
 ## Overall Definition of Done
-- [ ] All tasks done, tests passing
-- [ ] All Outcomes met (the request items this plan covers)
+- [x] All tasks done, tests passing
+- [x] All Outcomes met (the request items this plan covers)
 - [ ] Affected tests green after the last batch; full suite green in CI (Continuous Integration)
 - [x] No out-of-scope changes
 
