@@ -1,9 +1,9 @@
-using RestaurantManagement.Modules.Identity.Entities.Sessions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Logging;
 using RestaurantManagement.Modules.Identity.Data;
 using RestaurantManagement.Modules.Identity.Entities.Members;
+using RestaurantManagement.Modules.Identity.Entities.Sessions;
 using RestaurantManagement.Modules.Identity.Models.Pins;
 using RestaurantManagement.Modules.Identity.Services.Members;
 using RestaurantManagement.Modules.Identity.Services.Passwords;

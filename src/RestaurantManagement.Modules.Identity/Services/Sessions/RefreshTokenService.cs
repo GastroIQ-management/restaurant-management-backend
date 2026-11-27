@@ -32,8 +32,8 @@ namespace RestaurantManagement.Modules.Identity.Services.Sessions
             Guid userId, Guid organizationId, Guid locationId, Guid deviceId, string? deviceDescription, string? ipAddress)
         {
             var now = Now();
-            var (row, issued) = BuildRow(
-                userId, organizationId, Guid.NewGuid(), deviceDescription, ipAddress, now, locationId, deviceId);
+            var (row, issued) = BuildRow(new RowSpec(
+                userId, organizationId, Guid.NewGuid(), deviceDescription, ipAddress, now, locationId, deviceId));
             _db.RefreshTokens.Add(row);
             await _db.SaveChangesAsync();
             return issued;
@@ -53,7 +53,8 @@ namespace RestaurantManagement.Modules.Identity.Services.Sessions
 
         public async Task<IssuedRefreshToken> IssueAsync(Guid userId, Guid? organizationId, string? deviceDescription, string? ipAddress)
         {
-            var (row, issued) = BuildRow(userId, organizationId, Guid.NewGuid(), deviceDescription, ipAddress, Now());
+            var (row, issued) = BuildRow(new RowSpec(
+                userId, organizationId, Guid.NewGuid(), deviceDescription, ipAddress, Now()));
             _db.RefreshTokens.Add(row);
             await _db.SaveChangesAsync();
             return issued;
@@ -136,10 +137,10 @@ namespace RestaurantManagement.Modules.Identity.Services.Sessions
 
         private async Task<IssuedRefreshToken?> ReplaceAsync(RefreshToken existing, Guid? organizationId, DateTime now)
         {
-            var (row, issued) = BuildRow(
+            var (row, issued) = BuildRow(new RowSpec(
                 existing.UserId, organizationId ?? existing.OrganizationId, existing.FamilyId,
                 existing.DeviceDescription, existing.IpAddress, existing.SessionStartedAt,
-                existing.LocationId, existing.DeviceId);
+                existing.LocationId, existing.DeviceId));
 
             await using var transaction = await _db.Database.BeginTransactionAsync();
             var changed = await _db.RefreshTokens
@@ -182,10 +183,13 @@ namespace RestaurantManagement.Modules.Identity.Services.Sessions
                     .SetProperty(t => t.RevocationReason, RefreshToken.ReasonReuseDetected));
         }
 
-        private (RefreshToken Row, IssuedRefreshToken Issued) BuildRow(
-            Guid userId, Guid? organizationId, Guid familyId, string? deviceDescription, string? ipAddress,
-            DateTime sessionStartedAt, Guid? locationId = null, Guid? deviceId = null)
+        private sealed record RowSpec(
+            Guid UserId, Guid? OrganizationId, Guid FamilyId, string? DeviceDescription, string? IpAddress,
+            DateTime SessionStartedAt, Guid? LocationId = null, Guid? DeviceId = null);
+
+        private (RefreshToken Row, IssuedRefreshToken Issued) BuildRow(RowSpec spec)
         {
+            var (userId, organizationId, familyId, deviceDescription, ipAddress, sessionStartedAt, locationId, deviceId) = spec;
             var rawToken = Convert.ToBase64String(RandomNumberGenerator.GetBytes(64));
             var now = Now();
             var isPinSession = deviceId.HasValue;

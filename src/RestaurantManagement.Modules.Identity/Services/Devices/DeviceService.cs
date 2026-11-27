@@ -1,10 +1,10 @@
-using RestaurantManagement.Modules.Identity.Entities.Sessions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using RestaurantManagement.Modules.Identity.Data;
 using RestaurantManagement.Modules.Identity.Entities.Devices;
+using RestaurantManagement.Modules.Identity.Entities.Sessions;
 using RestaurantManagement.Modules.Identity.Models.Devices;
 using RestaurantManagement.Modules.Identity.Services.Invitations;
 using RestaurantManagement.Modules.Identity.Services.Sessions;

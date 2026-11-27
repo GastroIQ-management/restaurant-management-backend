@@ -139,6 +139,18 @@ namespace RestaurantManagement.Modules.Identity.Services.Sessions
 
             var issued = await _refreshTokens.IssuePinSessionAsync(
                 userId, organizationId, locationId, deviceId, client.DeviceDescription, client.IpAddress);
+            return await BuildResultAsync(user, issued, organizationId, locationId);
+        }
+
+        private async Task<SessionResult> BuildSessionAsync(User user, Guid? organizationId, ClientInfo client)
+        {
+            var issued = await _refreshTokens.IssueAsync(user.Id, organizationId, client.DeviceDescription, client.IpAddress);
+            return await BuildResultAsync(user, issued, organizationId, null);
+        }
+
+        private async Task<SessionResult> BuildResultAsync(
+            User user, IssuedRefreshToken issued, Guid? organizationId, Guid? locationId)
+        {
             var memberOrganizationIds = await _organizations.GetOrganizationIdsAsync(user.Id);
             var organizations = await _organizations.GetActiveChoicesAsync(memberOrganizationIds);
 
@@ -146,19 +158,6 @@ namespace RestaurantManagement.Modules.Identity.Services.Sessions
             auth.PhoneNumber = null;
             auth.Organizations = organizations;
             auth.LocationId = locationId;
-
-            return SessionResults.Build(auth, issued);
-        }
-
-        private async Task<SessionResult> BuildSessionAsync(User user, Guid? organizationId, ClientInfo client)
-        {
-            var issued = await _refreshTokens.IssueAsync(user.Id, organizationId, client.DeviceDescription, client.IpAddress);
-            var memberOrganizationIds = await _organizations.GetOrganizationIdsAsync(user.Id);
-            var organizations = await _organizations.GetActiveChoicesAsync(memberOrganizationIds);
-
-            var auth = SessionResults.BuildAuth(user, _accessTokens.Create(user, memberOrganizationIds, organizationId));
-            auth.PhoneNumber = null;
-            auth.Organizations = organizations;
 
             return SessionResults.Build(auth, issued);
         }
@@ -196,7 +195,7 @@ namespace RestaurantManagement.Modules.Identity.Services.Sessions
         private async Task<bool> IsPinSessionStillValidAsync(IssuedRefreshToken token)
         {
             var deviceOk = await _db.Devices.AnyAsync(d =>
-                d.Id == token.DeviceId && d.RevokedAt == null && d.LocationId == token.LocationId);
+                d.Id == token.DeviceId && d.OrganizationId == token.OrganizationId && d.RevokedAt == null && d.LocationId == token.LocationId);
             return deviceOk && await _db.OrganizationMembers.AnyAsync(m =>
                 m.UserId == token.UserId && m.OrganizationId == token.OrganizationId && m.PinHash != null);
         }
