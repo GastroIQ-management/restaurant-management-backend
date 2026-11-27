@@ -87,12 +87,15 @@ namespace RestaurantManagement.Modules.Identity.Services.Pins
             if (PinLockRules.IsLocked(device, now) || (member != null && PinLockRules.IsLocked(member, now)))
                 throw InvalidPin();
 
+            await ReserveAttemptAsync(device, member, now);
+
             if (member == null || !IsRightPin(member, request.Pin))
             {
-                await RecordFailureAsync(device, member, now);
+                await LockWhenFullAsync(device, member, now);
                 throw InvalidPin();
             }
 
+            await _failures.ReleaseDeviceAttemptAsync(device.Id, device.OrganizationId);
             PinLockRules.RecordSuccess(member);
             await SaveMemberAsync(member);
             return await _sessions.StartPinSessionAsync(request.UserId, device.OrganizationId, device.LocationId, device.Id, client);
@@ -116,11 +119,25 @@ namespace RestaurantManagement.Modules.Identity.Services.Pins
         private bool IsRightPin(OrganizationMember member, string pin)
             => string.Equals(member.PinHash, _codeHasher.ComputeHash(member.Id, pin), StringComparison.Ordinal);
 
-        private async Task RecordFailureAsync(Device device, OrganizationMember? member, DateTime now)
+        // Reserved before the PIN is checked, so a burst of parallel wrong PINs gets at most the limit of checks. The member goes
+        // first: a refused member attempt then never takes one of the tablet's slots. A refusal answers like a wrong PIN.
+        private async Task ReserveAttemptAsync(Device device, OrganizationMember? member, DateTime now)
         {
-            await _failures.RecordDeviceFailureAsync(device.Id, device.OrganizationId, now);
+            if (member != null && !await _failures.ReserveMemberAttemptAsync(member.Id, member.OrganizationId, now))
+                throw InvalidPin();
+            if (!await _failures.ReserveDeviceAttemptAsync(device.Id, device.OrganizationId, now))
+            {
+                if (member != null)
+                    await _failures.ReleaseMemberAttemptAsync(member.Id, member.OrganizationId);
+                throw InvalidPin();
+            }
+        }
+
+        private async Task LockWhenFullAsync(Device device, OrganizationMember? member, DateTime now)
+        {
+            await _failures.LockDeviceIfFullAsync(device.Id, device.OrganizationId, now);
             if (member != null)
-                await _failures.RecordMemberFailureAsync(member.Id, member.OrganizationId, now);
+                await _failures.LockMemberIfFullAsync(member.Id, member.OrganizationId, now);
         }
 
         // Written directly: the caller has no token, so there is no organization for the tracked-save checks, and the
