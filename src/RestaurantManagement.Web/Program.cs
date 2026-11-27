@@ -100,6 +100,7 @@ builder.Services.AddAuthentication(options =>
 
     options.Events = new JwtBearerEvents
     {
+        OnTokenValidated = LocationClaimValidator.RejectMalformedAsync,
         // Forged and expired tokens answer alike, so the body never says why.
         OnAuthenticationFailed = async ctx =>
         {

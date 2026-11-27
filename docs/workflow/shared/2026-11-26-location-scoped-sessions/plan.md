@@ -24,14 +24,14 @@ tokens yet: PIN (Personal Identification Number) sessions come in slice
 | T2 | — | — | Auth change: claim read from the signed token only |
 
 ## Overall Definition of Done
-- [ ] All tasks done, tests passing
-- [ ] All Outcomes met (the request items this plan covers)
+- [x] All tasks done, tests passing
+- [x] All Outcomes met (the request items this plan covers)
 - [ ] Affected tests green after the last batch; full suite green in CI (Continuous Integration)
-- [ ] No out-of-scope changes
+- [x] No out-of-scope changes
 
 ## Checklist
 - [x] T1 — Location claim narrows the access guard and the location header
-- [ ] T2 — The host reads the location claim
+- [x] T2 — The host reads the location claim
 
 ## Assumptions
 - A location-bound token never counts as the Owner — Owner-only actions (organization edit, location create or close) stay on password sessions
