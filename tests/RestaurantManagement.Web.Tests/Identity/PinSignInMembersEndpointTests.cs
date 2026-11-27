@@ -8,7 +8,7 @@ using static RestaurantManagement.Web.Tests.PinSignInWebSupport;
 namespace RestaurantManagement.Web.Tests;
 
 /// <summary>
-/// <c>GET api/v1/auth/pin/members</c> on a real PostgreSQL database (plan 2026-11-26-pin-sign-in, T1), with the tablet's token and no
+/// <c>POST api/v1/auth/pin/members</c> on a real PostgreSQL database (plan 2026-11-26-pin-sign-in, T1), with the tablet's token and no
 /// sign-in. The rules of who is listed are proven in the module's unit tests; here only what HTTP adds. See <see cref="PinSignInWebSupport"/>.
 /// </summary>
 public class PinSignInMembersEndpointTests : IClassFixture<PostgresDatabaseFixture>

@@ -50,7 +50,7 @@ internal static class PinSignInWebSupport
 
     public static Task<HttpResponseMessage> MembersAsync(WebApplicationFactory<Program> app, string? deviceToken)
     {
-        var request = new HttpRequestMessage(HttpMethod.Get, MembersUrl);
+        var request = new HttpRequestMessage(HttpMethod.Post, MembersUrl);
         if (deviceToken is not null) request.Headers.Add(DeviceTokenHeader, deviceToken);
         return app.CreateClient().SendAsync(request);
     }

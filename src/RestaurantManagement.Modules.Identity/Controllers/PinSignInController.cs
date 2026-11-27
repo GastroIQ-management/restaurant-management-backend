@@ -22,10 +22,11 @@ namespace RestaurantManagement.Modules.Identity.Controllers
 
         public PinSignInController(IPinSignInService pinSignInService) => _pinSignInService = pinSignInService;
 
-        // GET api/v1/auth/pin/members
-        [HttpGet("members")]
+        // POST api/v1/auth/pin/members (POST like every auth endpoint, so nothing about the tablet travels in a link)
+        [HttpPost("members")]
         [AllowAnonymous]
         [EnableRateLimiting(AuthRateLimitPolicies.PinSignIn)]
+        [IgnoreIdempotencyKey]
         public async Task<ActionResult<PinSignInMembersResponse>> Members()
             => Ok(await _pinSignInService.ListMembersAsync(Request.Headers[DeviceTokenHeader].FirstOrDefault()));
 

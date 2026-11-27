@@ -51,7 +51,7 @@ public class PinSignInRateLimitTests : IDisposable
     }
 
     [Theory]
-    [InlineData("GET", "/api/v1/auth/pin/members")]
+    [InlineData("POST", "/api/v1/auth/pin/members")]
     [InlineData("POST", "/api/v1/auth/pin/login")]
     [Trait("Rule", "T279")]
     public async Task PinSignInEndpoint_RequestsOverTheLimit_Return429(string method, string url)
