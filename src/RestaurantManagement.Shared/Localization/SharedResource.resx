@@ -237,6 +237,9 @@
   <data name="InvalidEmailOrResetCode" xml:space="preserve">
     <value>Invalid email or reset code.</value>
   </data>
+  <data name="ResetCodeValid" xml:space="preserve">
+    <value>The code is valid.</value>
+  </data>
   <data name="PasswordResetSucceeded" xml:space="preserve">
     <value>Password reset. Sign in with your new password.</value>
   </data>

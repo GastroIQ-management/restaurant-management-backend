@@ -1,6 +1,6 @@
 # Plan: Check a password-reset code before the new password
 
-**Source:** Request: frontend onboarding gaps of 2026-11-26, nice to have 2 (numbered #11)   **Date:** 2026-11-26   **Status:** Approved
+**Source:** Request: frontend onboarding gaps of 2026-11-26, nice to have 2 (numbered #11)   **Date:** 2026-11-26   **Status:** In progress
 **Risk:** High — new public endpoint that tests a secret code
 **Kind:** Feature — the reset screen checks the code on its own step
 
@@ -27,7 +27,7 @@ guesses. Depends on no other slice. Not offline data: no offline task.
 - [ ] No out-of-scope changes
 
 ## Checklist
-- [ ] T1 — Reset-code check
+- [x] T1 — Reset-code check
 
 ## Assumptions
 - The check shares the reset failure counter and lock (5 wrong in total lock for 15 minutes) — two endpoints must not double the guesses

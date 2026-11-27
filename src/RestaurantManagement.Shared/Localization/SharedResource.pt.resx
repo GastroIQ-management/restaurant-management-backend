@@ -237,6 +237,9 @@
   <data name="InvalidEmailOrResetCode" xml:space="preserve">
     <value>E-mail ou código de redefinição inválidos.</value>
   </data>
+  <data name="ResetCodeValid" xml:space="preserve">
+    <value>O código é válido.</value>
+  </data>
   <data name="PasswordResetSucceeded" xml:space="preserve">
     <value>Senha redefinida. Entre com a nova senha.</value>
   </data>
