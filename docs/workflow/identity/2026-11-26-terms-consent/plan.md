@@ -1,6 +1,6 @@
 # Plan: Record consent to the Terms of use and Privacy policy
 
-**Source:** Request: frontend onboarding gaps of 2026-11-26, item 9   **Date:** 2026-11-26   **Status:** Approved
+**Source:** Request: frontend onboarding gaps of 2026-11-26, item 9   **Date:** 2026-11-26   **Status:** In progress
 **Risk:** High — new table holding personal data (consent proof with IP address)
 **Kind:** Feature — creating an account now requires accepting the current documents
 
@@ -30,7 +30,7 @@ is account data, never offline: no offline task.
 - [ ] No out-of-scope changes
 
 ## Checklist
-- [ ] T1 — Consent table and consent at registration
+- [x] T1 — Consent table and consent at registration
 - [ ] T2 — Consent when accepting with a new account
 
 ## Assumptions

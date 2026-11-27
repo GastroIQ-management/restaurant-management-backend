@@ -83,6 +83,10 @@ namespace RestaurantManagement.Modules.Identity.Services.Registration
             };
             _db.UserVerificationCodes.Add(verification);
 
+            // 5. Store the proof of consent in the same save as the user
+            _db.UserConsents.AddRange(UserConsent.ForNewAccount(
+                user.Id, request.TermsVersion, request.PrivacyPolicyVersion, DateTime.UtcNow, client.IpAddress));
+
             try
             {
                 await _db.SaveChangesAsync();

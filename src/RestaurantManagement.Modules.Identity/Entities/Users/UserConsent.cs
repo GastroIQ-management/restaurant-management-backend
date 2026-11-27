@@ -14,5 +14,26 @@ namespace RestaurantManagement.Modules.Identity.Entities.Users
         public string Version { get; set; } = null!;
         public DateTime AcceptedAt { get; set; }
         public string? IpAddress { get; set; }
+
+        public const string TermsDocument = "terms";
+        public const string PrivacyPolicyDocument = "privacy_policy";
+
+        // The two rows every new account stores: one per document, with the versions the person saw.
+        public static IEnumerable<UserConsent> ForNewAccount(
+            Guid userId, string termsVersion, string privacyPolicyVersion, DateTime acceptedAt, string? ipAddress)
+        {
+            yield return Create(userId, TermsDocument, termsVersion, acceptedAt, ipAddress);
+            yield return Create(userId, PrivacyPolicyDocument, privacyPolicyVersion, acceptedAt, ipAddress);
+        }
+
+        private static UserConsent Create(Guid userId, string document, string version, DateTime acceptedAt, string? ipAddress) => new()
+        {
+            Id = Guid.NewGuid(),
+            UserId = userId,
+            Document = document,
+            Version = version,
+            AcceptedAt = acceptedAt,
+            IpAddress = ipAddress
+        };
     }
 }
