@@ -93,50 +93,6 @@ namespace RestaurantManagement.Modules.Identity.Tests
             unknownEmailThrown.Which.Message.Should().Be(wrongPasswordThrown.Which.Message, "an unknown email gets the same message as a wrong password");
         }
 
-        [Fact]
-        [Trait("Rule", "L5")]
-        public async Task LoginAsync_UnverifiedCorrectPassword_MatchesGenericFailure()
-        {
-            // Arrange
-            using var database = new IdentityTestDatabase();
-            using var seedContext = database.CreateContext();
-            seedContext.Users.Add(new User
-            {
-                Email = "verified@test.com",
-                PasswordHash = BCrypt.Net.BCrypt.HashPassword(Password),
-                FirstName = "A",
-                LastName = "B",
-                IsVerified = true
-            });
-            seedContext.Users.Add(new User
-            {
-                Email = "unverified@test.com",
-                PasswordHash = BCrypt.Net.BCrypt.HashPassword(Password),
-                FirstName = "Un",
-                LastName = "Verified",
-                IsVerified = false
-            });
-            await seedContext.SaveChangesAsync();
-
-            using var wrongPasswordContext = database.CreateContext();
-            var wrongPasswordSut = CreateSut(wrongPasswordContext);
-
-            using var unverifiedContext = database.CreateContext();
-            var unverifiedSut = CreateSut(unverifiedContext);
-
-            // Act
-            var wrongPasswordAct = () => wrongPasswordSut.LoginAsync(new LoginRequest { Email = "verified@test.com", Password = "WrongPassword1!" }, TestClients.KitchenTablet, null);
-            var unverifiedAct = () => unverifiedSut.LoginAsync(new LoginRequest { Email = "unverified@test.com", Password = Password }, TestClients.KitchenTablet, null);
-
-            // Assert
-            var wrongPasswordThrown = await wrongPasswordAct.Should().ThrowAsync<BusinessException>();
-            var unverifiedThrown = await unverifiedAct.Should().ThrowAsync<BusinessException>();
-
-            unverifiedThrown.Which.StatusCode.Should().Be(401, "an unverified account is refused with a 401 even with the correct password");
-            unverifiedThrown.Which.StatusCode.Should().Be(wrongPasswordThrown.Which.StatusCode, "an unverified account gets the same status as a wrong password");
-            unverifiedThrown.Which.Message.Should().Be(wrongPasswordThrown.Which.Message, "an unverified account gets the same message as a wrong password");
-        }
-
         // Scenario 10
         [Fact]
         [Trait("Rule", "L5")]
@@ -648,10 +604,10 @@ namespace RestaurantManagement.Modules.Identity.Tests
         [Theory]
         [InlineData("nobody@test.com", Password, true, true)]
         [InlineData("verified@test.com", "WrongPassword1!", true, true)]
-        [InlineData("verified@test.com", Password, false, true)]
+        [InlineData("verified@test.com", "WrongPassword1!", false, true)]
         [InlineData("verified@test.com", Password, true, false)]
         [Trait("Rule", "L38")]
-        public async Task LoginAsync_UnknownEmailWrongPasswordUnverifiedOrDeactivatedAccount_ThrowTheSameInvalidCredentialsCode(
+        public async Task LoginAsync_UnknownEmailWrongPasswordUnverifiedWrongPasswordOrDeactivatedAccount_ThrowTheSameInvalidCredentialsCode(
             string email, string password, bool isVerified, bool isActive)
         {
             // Arrange

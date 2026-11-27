@@ -66,7 +66,7 @@ namespace RestaurantManagement.Modules.Identity.Tests
 
             // Assert
             var thrown = await act.Should().ThrowAsync<BusinessException>("an unverified account cannot log in");
-            thrown.Which.StatusCode.Should().Be(401, "an unverified account gets the generic 401 login failure");
+            thrown.Which.StatusCode.Should().Be(403, "an unverified account with the right password is told to verify its email");
 
             // refresh-tokens-own-table Scenario 41: a refused sign-in stores no refresh token
             using var verifyContext = database.CreateContext();
