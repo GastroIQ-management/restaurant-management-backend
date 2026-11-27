@@ -308,17 +308,43 @@ namespace RestaurantManagement.Modules.Identity.Tests
             var sut = CreateSut(context, Substitute.For<IEmailService>());
 
             // Act
-            var response = await sut.VerifyEmailAsync(new VerifyEmailRequest { Email = "user@test.com", Code = "123456" });
+            await sut.VerifyEmailAsync(new VerifyEmailRequest { Email = "user@test.com", Code = "123456" });
 
             // Assert
-            response.Message.Should().Be("UserVerified", "a correct code answers with the verified message");
-
             using var verifyContext = database.CreateContext();
             var reloadedUser = await verifyContext.Users.SingleAsync(u => u.Email == "user@test.com");
             reloadedUser.IsVerified.Should().BeTrue("a correct code verifies the account");
 
             var reloadedCode = await verifyContext.UserVerificationCodes.SingleAsync(v => v.UserId == user.Id);
             reloadedCode.IsUsed.Should().BeTrue("the code is marked used once it verifies the account");
+        }
+
+        [Fact]
+        [Trait("Rule", "V1")]
+        public async Task VerifyEmailAsync_ValidCode_ReturnsTheVerifiedUsersId()
+        {
+            // Arrange
+            using var database = new IdentityTestDatabase();
+            using var seedContext = database.CreateContext();
+            var user = new User { Email = "maria.souza@cantina.com.br", PasswordHash = "hash", FirstName = "Maria", LastName = "Souza", IsVerified = false };
+            seedContext.Users.Add(user);
+            seedContext.UserVerificationCodes.Add(new UserVerificationCode
+            {
+                UserId = user.Id,
+                CodeHash = Hasher.ComputeHash(user.Id, "482913"),
+                ExpiresAt = DateTime.UtcNow.AddMinutes(10),
+                IsUsed = false
+            });
+            await seedContext.SaveChangesAsync();
+
+            using var context = database.CreateContext();
+            var sut = CreateSut(context, Substitute.For<IEmailService>());
+
+            // Act
+            var verifiedUserId = await sut.VerifyEmailAsync(new VerifyEmailRequest { Email = "maria.souza@cantina.com.br", Code = "482913" });
+
+            // Assert
+            verifiedUserId.ShouldBe(user.Id, "a correct code hands back the verified user so the caller can start the session");
         }
 
         // Hash verification codes: Scenario 20

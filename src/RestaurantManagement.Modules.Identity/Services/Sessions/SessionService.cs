@@ -120,7 +120,7 @@ namespace RestaurantManagement.Modules.Identity.Services.Sessions
             return await BuildSessionAsync(user, null, client);
         }
 
-        public async Task<SessionResult> StartSessionAsync(Guid userId, Guid organizationId, ClientInfo client)
+        public async Task<SessionResult> StartSessionAsync(Guid userId, Guid? organizationId, ClientInfo client)
         {
             var user = await _db.Users.FirstOrDefaultAsync(u => u.Id == userId);
             if (user == null || !user.IsActive || !user.IsVerified)

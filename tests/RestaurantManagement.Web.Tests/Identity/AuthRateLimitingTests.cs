@@ -358,8 +358,16 @@ public class AuthRateLimitingTests : IDisposable
     public async Task PublicAuthEndpoint_LimitExceeded_ReturnsTooManyRequestsWithRetryAfter(string url, string policy)
     {
         // Arrange: one request per 10 minutes; the services are substituted
+        var verifiedSession = new SessionResult
+        {
+            Auth = new AuthResponse { Email = "user@example.com", FirstName = "A", LastName = "B" },
+            RefreshToken = "cmF0ZS1saW1pdC10ZXN0LXJlZnJlc2gtdG9rZW4=",
+            RefreshTokenExpiresAt = DateTime.UtcNow.AddDays(30)
+        };
         _factory.VerificationService.VerifyEmailAsync(Arg.Any<VerifyEmailRequest>())
-            .Returns(new MessageResponse { Message = "EmailVerified" });
+            .Returns(Guid.Parse("66666666-ffff-4fff-8fff-00000000000f"));
+        _factory.SessionService.StartSessionAsync(Arg.Any<Guid>(), Arg.Any<Guid?>(), Arg.Any<ClientInfo>())
+            .Returns(verifiedSession);
         _factory.VerificationService.ResendVerificationCodeAsync(Arg.Any<ResendVerificationRequest>())
             .Returns(new MessageResponse { Message = "VerificationCodeSent" });
         _factory.SessionService.RefreshTokenAsync(Arg.Any<string?>())

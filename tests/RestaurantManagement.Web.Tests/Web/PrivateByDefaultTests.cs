@@ -124,6 +124,7 @@ public class PrivateByDefaultTests : IDisposable
         };
         _factory.SessionService.LoginAsync(Arg.Any<LoginRequest>(), Arg.Any<ClientInfo>(), Arg.Any<string?>()).Returns(issuedSession);
         _factory.SessionService.RefreshTokenAsync(Arg.Any<string?>()).Returns(issuedSession);
+        _factory.SessionService.StartSessionAsync(Arg.Any<Guid>(), Arg.Any<Guid?>(), Arg.Any<ClientInfo>()).Returns(issuedSession);
         var request = new HttpRequestMessage(HttpMethod.Post, url)
         {
             Content = new StringContent(jsonBody, Encoding.UTF8, "application/json")
