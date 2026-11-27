@@ -25,7 +25,7 @@ namespace RestaurantManagement.Modules.Identity.Services.Pins
         private readonly IVerificationCodeHasher _codeHasher;
         private readonly ISessionService _sessions;
         private readonly IOrganizationLookup _organizations;
-        private readonly PinLockRules _locks;
+        private readonly PinFailureWriter _failures;
         private readonly TimeProvider _clock;
         private readonly IStringLocalizer<SharedResource> _localizer;
         private readonly ITenantScope _tenantScope;
@@ -44,7 +44,7 @@ namespace RestaurantManagement.Modules.Identity.Services.Pins
             _codeHasher = codeHasher;
             _sessions = sessions;
             _organizations = organizations;
-            _locks = new PinLockRules(security.Value);
+            _failures = new PinFailureWriter(db, security.Value);
             _clock = clock;
             _localizer = localizer;
             _tenantScope = tenantScope ?? new TenantScope();
@@ -118,17 +118,9 @@ namespace RestaurantManagement.Modules.Identity.Services.Pins
 
         private async Task RecordFailureAsync(Device device, OrganizationMember? member, DateTime now)
         {
-            _locks.RecordFailure(device, now);
-            await _db.Devices.Where(d => d.Id == device.Id && d.OrganizationId == device.OrganizationId)
-                .ExecuteUpdateAsync(s => s
-                    .SetProperty(d => d.PinFailureWindowStart, device.PinFailureWindowStart)
-                    .SetProperty(d => d.PinFailureCount, device.PinFailureCount)
-                    .SetProperty(d => d.PinLockedUntil, device.PinLockedUntil));
-            if (member == null)
-                return;
-
-            _locks.RecordFailure(member, now);
-            await SaveMemberAsync(member);
+            await _failures.RecordDeviceFailureAsync(device.Id, device.OrganizationId, now);
+            if (member != null)
+                await _failures.RecordMemberFailureAsync(member.Id, member.OrganizationId, now);
         }
 
         // Written directly: the caller has no token, so there is no organization for the tracked-save checks, and the
