@@ -120,6 +120,9 @@ namespace RestaurantManagement.Modules.Identity.Services.Sessions
             return SessionResults.Build(auth, issued);
         }
 
+        public Task<SessionResult> StartSessionAsync(Guid userId, Guid organizationId, ClientInfo client)
+            => throw new NotImplementedException();
+
         public async Task<SessionResult> RefreshTokenAsync(string? refreshToken)
         {
             if (string.IsNullOrWhiteSpace(refreshToken))

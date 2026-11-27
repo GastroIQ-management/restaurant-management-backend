@@ -27,7 +27,7 @@ namespace RestaurantManagement.Modules.Identity.Services.Invitations
             await JoinAsync(invitation, user.Id, newUser: null);
         }
 
-        public async Task AcceptWithNewAccountAsync(AcceptInvitationWithAccountRequest request)
+        public async Task<AcceptedInvitation> AcceptWithNewAccountAsync(AcceptInvitationWithAccountRequest request)
         {
             var invitation = await FindOpenAsync(request.Token);
             if (await _db.Users.AnyAsync(u => u.Email.ToLower() == invitation.Email))
@@ -49,6 +49,7 @@ namespace RestaurantManagement.Modules.Identity.Services.Invitations
             try
             {
                 await JoinAsync(invitation, user.Id, user);
+                return new AcceptedInvitation(Guid.Empty, Guid.Empty); // stub: the implementer returns user.Id and invitation.OrganizationId
             }
             catch (DbUpdateException ex) when (ex.InnerException is PostgresException { ConstraintName: IdentityDbContext.UniqueEmailIndexName })
             {

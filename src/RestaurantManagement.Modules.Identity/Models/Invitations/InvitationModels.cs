@@ -77,6 +77,9 @@ namespace RestaurantManagement.Modules.Identity.Models.Invitations
         public string Token { get; set; } = string.Empty;
     }
 
+    /// <summary>Who joined and where, so the caller can start that person's session.</summary>
+    public record AcceptedInvitation(Guid UserId, Guid OrganizationId);
+
     public class AcceptInvitationWithAccountRequest
     {
         [Required(ErrorMessage = "RequiredAttribute_ValidationError")]
@@ -90,6 +93,8 @@ namespace RestaurantManagement.Modules.Identity.Models.Invitations
         [Required(ErrorMessage = "RequiredAttribute_ValidationError")]
         [MaxLength(100, ErrorMessage = "MaxLengthAttribute_ValidationError")]
         public string LastName { get; set; } = string.Empty;
+
+        public string? PhoneNumber { get; set; }
 
         [Required(ErrorMessage = "RequiredAttribute_ValidationError")]
         [PasswordRules]
