@@ -25,7 +25,7 @@ namespace RestaurantManagement.Modules.Identity.Services.Invitations
             if (!string.Equals(user.Email, invitation.Email, StringComparison.OrdinalIgnoreCase))
                 throw new BusinessException(InvitationErrorCodes.ForAnotherAccount, _localizer["InvitationForAnotherAccount"].Value);
 
-            await JoinAsync(invitation, user.Id, newUser: null);
+            await JoinAsync(invitation, user.Id, newUser: null, consents: null);
         }
 
         public async Task<AcceptedInvitation> AcceptWithNewAccountAsync(AcceptInvitationWithAccountRequest request, ClientInfo client)
@@ -50,7 +50,8 @@ namespace RestaurantManagement.Modules.Identity.Services.Invitations
             };
             try
             {
-                await JoinAsync(invitation, user.Id, user);
+                var consents = UserConsent.ForNewAccount(user.Id, request.TermsVersion, request.PrivacyPolicyVersion, now, client.IpAddress);
+                await JoinAsync(invitation, user.Id, user, consents);
                 return new AcceptedInvitation(user.Id, invitation.OrganizationId);
             }
             catch (DbUpdateException ex) when (ex.InnerException is PostgresException { ConstraintName: IdentityDbContext.UniqueEmailIndexName })
@@ -69,7 +70,7 @@ namespace RestaurantManagement.Modules.Identity.Services.Invitations
                 ?? throw new BusinessException(InvitationErrorCodes.LinkInvalid, _localizer["InvitationLinkInvalid"].Value);
         }
 
-        private async Task JoinAsync(OrganizationInvitation invitation, Guid userId, User? newUser)
+        private async Task JoinAsync(OrganizationInvitation invitation, Guid userId, User? newUser, IEnumerable<UserConsent>? consents)
         {
             using var scope = _tenantScope.Begin(invitation.OrganizationId);
             await using var transaction = await JoinableTransaction.BeginOrJoinAsync(_db);
@@ -86,6 +87,8 @@ namespace RestaurantManagement.Modules.Identity.Services.Invitations
 
             if (newUser is not null)
                 _db.Users.Add(newUser);
+            if (consents is not null)
+                _db.UserConsents.AddRange(consents);
             await AddMembershipAsync(invitation, userId, now);
             await _db.SaveChangesAsync();
             await transaction.CommitAsync();

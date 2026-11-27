@@ -31,7 +31,7 @@ is account data, never offline: no offline task.
 
 ## Checklist
 - [x] T1 — Consent table and consent at registration
-- [ ] T2 — Consent when accepting with a new account
+- [x] T2 — Consent when accepting with a new account
 
 ## Assumptions
 - The client sends the versions it showed (free text, required, 20 characters max); the server does not keep a list of current versions — the documents are published by the app, and the proof records what the person saw
