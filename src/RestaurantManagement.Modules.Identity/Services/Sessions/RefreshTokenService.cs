@@ -14,11 +14,28 @@ namespace RestaurantManagement.Modules.Identity.Services.Sessions
         private readonly IdentityDbContext _db;
         private readonly JwtOptions _jwtOptions;
 
-        public RefreshTokenService(IdentityDbContext db, IOptions<JwtOptions> jwtOptions)
+        private readonly SecurityOptions _securityOptions;
+        private readonly TimeProvider _timeProvider;
+
+        public RefreshTokenService(
+            IdentityDbContext db, IOptions<JwtOptions> jwtOptions,
+            IOptions<SecurityOptions>? securityOptions = null, TimeProvider? timeProvider = null)
         {
             _db = db;
             _jwtOptions = jwtOptions.Value;
+            _securityOptions = securityOptions?.Value ?? new SecurityOptions();
+            _timeProvider = timeProvider ?? TimeProvider.System;
         }
+
+        public Task<IssuedRefreshToken> IssuePinSessionAsync(
+            Guid userId, Guid organizationId, Guid locationId, Guid deviceId, string? deviceDescription, string? ipAddress)
+            => throw new NotImplementedException();
+
+        public Task<int> RevokeForDeviceAsync(Guid deviceId, string reason = RefreshToken.ReasonDeviceChanged)
+            => throw new NotImplementedException();
+
+        public Task<int> RevokePinSessionsAsync(Guid userId, Guid organizationId, string reason = RefreshToken.ReasonPinChanged)
+            => throw new NotImplementedException();
 
         public async Task<IssuedRefreshToken> IssueAsync(Guid userId, Guid? organizationId, string? deviceDescription, string? ipAddress)
         {

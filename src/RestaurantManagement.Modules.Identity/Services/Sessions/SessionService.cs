@@ -130,6 +130,9 @@ namespace RestaurantManagement.Modules.Identity.Services.Sessions
             return await BuildSessionAsync(user, organizationId, client);
         }
 
+        public Task<SessionResult> StartPinSessionAsync(Guid userId, Guid organizationId, Guid locationId, Guid deviceId, ClientInfo client)
+            => throw new NotImplementedException();
+
         private async Task<SessionResult> BuildSessionAsync(User user, Guid? organizationId, ClientInfo client)
         {
             var issued = await _refreshTokens.IssueAsync(user.Id, organizationId, client.DeviceDescription, client.IpAddress);

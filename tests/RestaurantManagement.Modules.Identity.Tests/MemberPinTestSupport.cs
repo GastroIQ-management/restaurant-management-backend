@@ -3,6 +3,7 @@ using NSubstitute;
 using RestaurantManagement.Modules.Identity.Entities.Members;
 using RestaurantManagement.Modules.Identity.Services.Members;
 using RestaurantManagement.Modules.Identity.Services.Pins;
+using RestaurantManagement.Modules.Identity.Services.Sessions;
 using RestaurantManagement.Shared.Auth;
 using RestaurantManagement.Shared.Data.Tenancy;
 using RestaurantManagement.Shared.Services.AuditLog;
@@ -44,14 +45,15 @@ namespace RestaurantManagement.Modules.Identity.Tests
         }
 
         public static MemberPinService CreateService(
-            IdentityTestDatabase database, Guid callerId, Guid organizationId, IAuditLog? auditLog = null, IMemberDelegationRules? rules = null)
+            IdentityTestDatabase database, Guid callerId, Guid organizationId, IAuditLog? auditLog = null, IMemberDelegationRules? rules = null,
+            IRefreshTokenService? refreshTokens = null)
         {
             var currentUser = Substitute.For<ICurrentUser>();
             currentUser.UserId.Returns(callerId);
             currentUser.OrganizationId.Returns(organizationId);
             return new MemberPinService(database.CreateContext(), Tenant(organizationId), currentUser, TestPasswordHasher.Create(),
                 TestVerificationCodeHasher.Create(), rules ?? Substitute.For<IMemberDelegationRules>(), auditLog ?? Substitute.For<IAuditLog>(),
-                TestLocalizer.Create(), Substitute.For<ILogger<MemberPinService>>());
+                TestLocalizer.Create(), refreshTokens ?? Substitute.For<IRefreshTokenService>(), Substitute.For<ILogger<MemberPinService>>());
         }
 
         /// <summary>The membership as stored, read through a fresh context.</summary>

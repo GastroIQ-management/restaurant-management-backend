@@ -1,5 +1,6 @@
 using NSubstitute;
 using RestaurantManagement.Modules.Identity.Services.Devices;
+using RestaurantManagement.Modules.Identity.Services.Sessions;
 using RestaurantManagement.Shared.Auth;
 using RestaurantManagement.Shared.Services.AuditLog;
 using RestaurantManagement.Shared.Services.Organization;
@@ -22,7 +23,8 @@ namespace RestaurantManagement.Modules.Identity.Tests
             IAccessGuard? guard = null,
             IAuditLog? auditLog = null,
             Guid? boundLocationId = null,
-            Guid[]? nonClosedLocationIds = null)
+            Guid[]? nonClosedLocationIds = null,
+            IRefreshTokenService? refreshTokens = null)
         {
             var currentUser = Substitute.For<ICurrentUser>();
             currentUser.UserId.Returns(AnaId);
@@ -32,7 +34,8 @@ namespace RestaurantManagement.Modules.Identity.Tests
             locations.GetLocationAsync(UnknownLocationId).Returns((LocationSummaryDto?)null);
             locations.GetNonClosedLocationIdsAsync(CantinaId).Returns((nonClosedLocationIds ?? new[] { BatelId, MercadoId }).ToList());
             return new DeviceService(database.CreateContext(), Tenant(CantinaId), currentUser, guard ?? Substitute.For<IAccessGuard>(),
-                locations, auditLog ?? Substitute.For<IAuditLog>(), TimeProvider.System, TestLocalizer.Create());
+                locations, auditLog ?? Substitute.For<IAuditLog>(), TimeProvider.System, TestLocalizer.Create(),
+                refreshTokens ?? Substitute.For<IRefreshTokenService>());
         }
     }
 }

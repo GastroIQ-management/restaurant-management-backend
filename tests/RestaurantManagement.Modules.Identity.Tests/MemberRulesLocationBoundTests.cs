@@ -4,6 +4,7 @@ using RestaurantManagement.Modules.Identity.Entities.Members;
 using RestaurantManagement.Modules.Identity.Services.Members;
 using RestaurantManagement.Modules.Identity.Services.Pins;
 using RestaurantManagement.Modules.Identity.Services.Roles;
+using RestaurantManagement.Modules.Identity.Services.Sessions;
 using RestaurantManagement.Shared.Auth;
 using RestaurantManagement.Shared.Services.AuditLog;
 using RestaurantManagement.Shared.Services.Organization;
@@ -176,7 +177,7 @@ namespace RestaurantManagement.Modules.Identity.Tests
             var currentUser = BoundToBatel(AnaId);
             var sut = new MemberPinService(database.CreateContext(), Tenant(CantinaId), currentUser, TestPasswordHasher.Create(),
                 TestVerificationCodeHasher.Create(), Substitute.For<IMemberDelegationRules>(), Substitute.For<IAuditLog>(),
-                TestLocalizer.Create(), Substitute.For<ILogger<MemberPinService>>());
+                TestLocalizer.Create(), Substitute.For<IRefreshTokenService>(), Substitute.For<ILogger<MemberPinService>>());
 
             // Act
             var act = () => sut.SetAsync(MariaId, "4821");

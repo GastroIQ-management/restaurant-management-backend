@@ -21,6 +21,18 @@ namespace RestaurantManagement.Modules.Identity.Services.Sessions
         /// </summary>
         Task<bool> RevokeAsync(string rawToken);
 
+        /// <summary>
+        /// Starts a new family for a PIN session on a device: limited to 30 idle minutes and 12 hours from now,
+        /// and bound to the device and its location.
+        /// </summary>
+        Task<IssuedRefreshToken> IssuePinSessionAsync(Guid userId, Guid organizationId, Guid locationId, Guid deviceId, string? deviceDescription, string? ipAddress);
+
+        /// <summary>Revokes every active token of one device, whoever signed in on it, and returns how many were revoked.</summary>
+        Task<int> RevokeForDeviceAsync(Guid deviceId, string reason = RefreshToken.ReasonDeviceChanged);
+
+        /// <summary>Revokes the active PIN sessions of one user in one organization (password sessions stay) and returns how many.</summary>
+        Task<int> RevokePinSessionsAsync(Guid userId, Guid organizationId, string reason = RefreshToken.ReasonPinChanged);
+
         /// <summary>Revokes every active token of a user and returns how many were revoked.</summary>
         Task<int> RevokeAllForUserAsync(Guid userId, string reason = RefreshToken.ReasonLogoutEverywhere);
     }

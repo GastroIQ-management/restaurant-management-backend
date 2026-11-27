@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations.Schema;
 using RestaurantManagement.Modules.Identity.Entities.Users;
 
 namespace RestaurantManagement.Modules.Identity.Entities.Sessions
@@ -9,6 +10,8 @@ namespace RestaurantManagement.Modules.Identity.Entities.Sessions
         public const string ReasonLogoutEverywhere = "logout_everywhere";
         public const string ReasonReuseDetected = "reuse_detected";
         public const string ReasonPasswordChanged = "password_changed";
+        public const string ReasonDeviceChanged = "device_changed";
+        public const string ReasonPinChanged = "pin_changed";
 
         public const int DeviceDescriptionMaxLength = 512;
         public const int IpAddressMaxLength = 45;
@@ -18,6 +21,15 @@ namespace RestaurantManagement.Modules.Identity.Entities.Sessions
 
         // Cross-module reference: ID only, no foreign key to the Organization module.
         public Guid? OrganizationId { get; set; }
+
+        // Set only on a PIN session: the device it started on and that device's location.
+        // Stub (tester): [NotMapped] keeps the model equal to the database until the implementer
+        // removes it and generates the migration (task T1).
+        [NotMapped]
+        public Guid? LocationId { get; set; }
+
+        [NotMapped]
+        public Guid? DeviceId { get; set; }
 
         public Guid FamilyId { get; set; }
         public string TokenHash { get; set; } = string.Empty;

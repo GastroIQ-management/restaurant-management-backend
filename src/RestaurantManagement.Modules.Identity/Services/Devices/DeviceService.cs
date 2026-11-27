@@ -6,6 +6,7 @@ using RestaurantManagement.Modules.Identity.Data;
 using RestaurantManagement.Modules.Identity.Entities.Devices;
 using RestaurantManagement.Modules.Identity.Models.Devices;
 using RestaurantManagement.Modules.Identity.Services.Invitations;
+using RestaurantManagement.Modules.Identity.Services.Sessions;
 using RestaurantManagement.Shared;
 using RestaurantManagement.Shared.Auth;
 using RestaurantManagement.Shared.Data.Tenancy;
@@ -25,6 +26,7 @@ namespace RestaurantManagement.Modules.Identity.Services.Devices
         private readonly IAuditLog _auditLog;
         private readonly TimeProvider _timeProvider;
         private readonly IStringLocalizer<SharedResource> _localizer;
+        private readonly IRefreshTokenService _refreshTokens;
         private readonly ILogger<DeviceService> _logger;
 
         public DeviceService(
@@ -36,6 +38,7 @@ namespace RestaurantManagement.Modules.Identity.Services.Devices
             IAuditLog auditLog,
             TimeProvider timeProvider,
             IStringLocalizer<SharedResource> localizer,
+            IRefreshTokenService refreshTokens,
             ILogger<DeviceService>? logger = null)
         {
             _db = db;
@@ -46,6 +49,7 @@ namespace RestaurantManagement.Modules.Identity.Services.Devices
             _auditLog = auditLog;
             _timeProvider = timeProvider;
             _localizer = localizer;
+            _refreshTokens = refreshTokens;
             _logger = logger ?? NullLogger<DeviceService>.Instance;
         }
 

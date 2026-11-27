@@ -12,6 +12,10 @@ namespace RestaurantManagement.Modules.Identity.Models.Sessions
         public string? Token { get; set; }
         public List<OrganizationChoice>? Organizations { get; set; }
 
+        // Set only for a PIN session (the device's location); left out for password sessions.
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public Guid? LocationId { get; set; }
+
         // Set only for native apps; web responses leave both out entirely.
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public string? RefreshToken { get; set; }

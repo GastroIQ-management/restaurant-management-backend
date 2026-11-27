@@ -7,6 +7,7 @@ using RestaurantManagement.Modules.Identity.Models.Pins;
 using RestaurantManagement.Modules.Identity.Services.Members;
 using RestaurantManagement.Modules.Identity.Services.Passwords;
 using RestaurantManagement.Modules.Identity.Services.Registration;
+using RestaurantManagement.Modules.Identity.Services.Sessions;
 using RestaurantManagement.Shared;
 using RestaurantManagement.Shared.Auth;
 using RestaurantManagement.Shared.Data.Tenancy;
@@ -25,6 +26,7 @@ namespace RestaurantManagement.Modules.Identity.Services.Pins
         private readonly IMemberDelegationRules _rules;
         private readonly IAuditLog _auditLog;
         private readonly IStringLocalizer<SharedResource> _localizer;
+        private readonly IRefreshTokenService _refreshTokens;
         private readonly ILogger<MemberPinService> _logger;
 
         public MemberPinService(
@@ -36,6 +38,7 @@ namespace RestaurantManagement.Modules.Identity.Services.Pins
             IMemberDelegationRules rules,
             IAuditLog auditLog,
             IStringLocalizer<SharedResource> localizer,
+            IRefreshTokenService refreshTokens,
             ILogger<MemberPinService> logger)
         {
             _db = db;
@@ -46,6 +49,7 @@ namespace RestaurantManagement.Modules.Identity.Services.Pins
             _rules = rules;
             _auditLog = auditLog;
             _localizer = localizer;
+            _refreshTokens = refreshTokens;
             _logger = logger;
         }
 
