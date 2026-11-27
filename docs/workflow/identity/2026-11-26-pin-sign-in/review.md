@@ -51,3 +51,8 @@ Outcome delivered: request item 7 (part 5 of 5), PIN sign-in with a short locati
 Risk and flags (from plan.md): High. These are new public endpoints, protected only by a device token and a 4-digit secret. The members endpoint lists staff names. Sign-in is never offline.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+## Fix round 2
+Fixed after this review, with no new review run. Password login is unchanged.
+- Fix first 1 (PIN length): `PinLoginRequest.Pin` now uses `MaxLength` with the translated message; row T297 and scenario 30 added. Commit 84d9ab6.
+- Watch out 1 (burst of parallel wrong PINs): the attempt is now reserved with one conditional atomic update before the PIN is checked, for the member limit and the tablet limit. Row T298 and scenario 31 (`PinSignInBurstTests`, member limit) added. Watch out 2 (unused `using`) fixed in the same commit. Commit 80d1fa0.
