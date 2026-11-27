@@ -1,9 +1,13 @@
 using System.Net;
 using System.Net.Http.Json;
+using Microsoft.AspNetCore.TestHost;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using RestaurantManagement.Modules.Identity.Data;
 using RestaurantManagement.Modules.Identity.Entities.Members;
 using RestaurantManagement.Modules.Identity.Entities.Users;
+using RestaurantManagement.Modules.Identity.Services.Sessions;
 using RestaurantManagement.Shared.Auth;
 using Shouldly;
 using static RestaurantManagement.Web.Tests.InvitationWebSupport;
@@ -70,9 +74,15 @@ public class InvitationAcceptEndpointTests : IClassFixture<PostgresDatabaseFixtu
         await using var factory = await CreateFactoryAsync(_postgres);
         await InviteAsync(factory, AnaId, BrunoEmail, BatelId, new[] { "Waiter" });
         var token = LatestTokenSentTo(factory, BrunoEmail);
+        // Accepting now signs the person in, so this test needs the real session service, not the factory's stub
+        await using var app = factory.WithWebHostBuilder(builder => builder.ConfigureTestServices(services =>
+        {
+            services.RemoveAll<ISessionService>();
+            services.AddScoped<ISessionService, SessionService>();
+        }));
 
         // Act
-        var response = await factory.CreateClient().PostAsJsonAsync(AcceptWithAccountUrl,
+        var response = await app.CreateClient().PostAsJsonAsync(AcceptWithAccountUrl,
             new { token, firstName = "Bruno", lastName = "Souza", password = "Senha@Segura9" });
 
         // Assert
