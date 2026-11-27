@@ -31,10 +31,10 @@ keeps order 4 so the `tables` step (order 2) slots in before it later.
 | T3 | — | — | Reads PIN presence, never the PIN |
 
 ## Overall Definition of Done
-- [ ] All tasks done, tests passing
-- [ ] All Outcomes met (the request items this plan covers: the `staffPins` step only)
+- [x] All tasks done, tests passing
+- [x] All Outcomes met (the request items this plan covers: the `staffPins` step only)
 - [ ] Affected tests green after the last batch; full suite green in CI (Continuous Integration)
-- [ ] No out-of-scope changes
+- [x] No out-of-scope changes
 
 ## Checklist
 - T1 — Tables step: out of scope (Payments dropped by the user; the tables step moves to the Tables plan 2026-11-26-location-tables)
