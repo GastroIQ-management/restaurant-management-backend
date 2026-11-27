@@ -1,4 +1,6 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.Extensions.Localization;
+using RestaurantManagement.Shared;
 
 namespace RestaurantManagement.Modules.Identity.Models.Pins
 {
@@ -10,7 +12,21 @@ namespace RestaurantManagement.Modules.Identity.Models.Pins
 
         public PinRulesAttribute() => ErrorMessage = "PinRules_ValidationError";
 
-        public override bool IsValid(object? value)
+        // The platform only translates the messages of its own attributes, so the catalog text is read here.
+        // A missing value is left to [Required].
+        protected override ValidationResult? IsValid(object? value, ValidationContext validationContext)
+        {
+            if (value is null || IsAcceptable(value))
+                return ValidationResult.Success;
+
+            var localizer = (IStringLocalizer<SharedResource>?)validationContext.GetService(typeof(IStringLocalizer<SharedResource>));
+            var message = localizer is null
+                ? "The PIN must be exactly 4 digits, not all the same and not a straight run."
+                : localizer[ErrorMessage!].Value;
+            return new ValidationResult(message, validationContext.MemberName is null ? null : new[] { validationContext.MemberName });
+        }
+
+        private static bool IsAcceptable(object value)
         {
             if (value is not string pin || pin.Length != Length || !pin.All(c => c is >= '0' and <= '9'))
                 return false;

@@ -25,10 +25,10 @@ are never offline data: no offline task.
 | T2 | — | — | Someone sets another person's credential; delegation rules apply |
 
 ## Overall Definition of Done
-- [ ] All tasks done, tests passing
-- [ ] All Outcomes met (the request items this plan covers)
+- [x] All tasks done, tests passing
+- [x] All Outcomes met (the request items this plan covers)
 - [ ] Affected tests green after the last batch; full suite green in CI (Continuous Integration)
-- [ ] No out-of-scope changes
+- [x] No out-of-scope changes
 
 ## Checklist
 - [x] T1 — PIN on the membership and the member's own PIN
