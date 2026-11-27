@@ -324,6 +324,12 @@
   <data name="PinNotAllowedForOwner" xml:space="preserve">
     <value>This member cannot have a PIN.</value>
   </data>
+  <data name="DeviceNotFound" xml:space="preserve">
+    <value>Device not found.</value>
+  </data>
+  <data name="DeviceLocationClosed" xml:space="preserve">
+    <value>Devices cannot be set up at a closed location.</value>
+  </data>
 </root>
 
 

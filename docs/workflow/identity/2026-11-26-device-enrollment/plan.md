@@ -1,6 +1,6 @@
 # Plan: Enroll a shared tablet to one location
 
-**Source:** Request: frontend onboarding gaps of 2026-11-26, item 7 (part 3 of 5)   **Date:** 2026-11-26   **Status:** Approved
+**Source:** Request: frontend onboarding gaps of 2026-11-26, item 7 (part 3 of 5)   **Date:** 2026-11-26   **Status:** In progress
 **Risk:** High — new device credential and a new table
 **Kind:** Feature — a manager enrolls a tablet to a location, switches its location or removes it
 
@@ -31,7 +31,7 @@ never offline: no offline task.
 - [ ] No out-of-scope changes
 
 ## Checklist
-- [ ] T1 — Enroll and list devices
+- [x] T1 — Enroll and list devices
 - [ ] T2 — Switch a device's location and revoke a device
 
 ## Assumptions

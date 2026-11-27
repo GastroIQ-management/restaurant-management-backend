@@ -21,9 +21,13 @@ namespace RestaurantManagement.Shared.Services.AuditLog
         public const string PasswordReset = "password.reset";
         public const string PasswordChanged = "password.changed";
 
+        public const string DeviceEnrolled = "device.enrolled";
+        public const string DeviceLocationChanged = "device.location_changed";
+        public const string DeviceRevoked = "device.revoked";
+
         public static readonly IReadOnlySet<string> All = new HashSet<string>
         {
-            MemberRoleChanged, MemberAccessChanged, MemberInvited, MemberInvitationCancelled, SettingsChanged, LocationStatusChanged, RoleCreated, RoleLevelsChanged, RoleRenamed, PasswordReset, PasswordChanged, OrganizationOnboardingCompleted, MemberPinChanged
+            MemberRoleChanged, MemberAccessChanged, MemberInvited, MemberInvitationCancelled, SettingsChanged, LocationStatusChanged, RoleCreated, RoleLevelsChanged, RoleRenamed, PasswordReset, PasswordChanged, OrganizationOnboardingCompleted, MemberPinChanged, DeviceEnrolled, DeviceLocationChanged, DeviceRevoked
         };
     }
 }

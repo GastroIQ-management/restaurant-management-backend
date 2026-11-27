@@ -324,4 +324,10 @@
   <data name="PinNotAllowedForOwner" xml:space="preserve">
     <value>Ce membre ne peut pas avoir de code PIN.</value>
   </data>
+  <data name="DeviceNotFound" xml:space="preserve">
+    <value>Appareil introuvable.</value>
+  </data>
+  <data name="DeviceLocationClosed" xml:space="preserve">
+    <value>Impossible de configurer des appareils dans un établissement fermé.</value>
+  </data>
 </root>

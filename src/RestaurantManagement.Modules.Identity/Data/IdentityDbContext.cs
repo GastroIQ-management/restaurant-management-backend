@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using RestaurantManagement.Modules.Identity.Entities.Devices;
 using RestaurantManagement.Modules.Identity.Entities.Invitations;
 using RestaurantManagement.Modules.Identity.Entities.Members;
 using RestaurantManagement.Modules.Identity.Entities.Passwords;
@@ -42,6 +43,7 @@ namespace RestaurantManagement.Modules.Identity.Data
         public DbSet<OrganizationInvitation> OrganizationInvitations { get; set; }
         public DbSet<OrganizationInvitationRole> OrganizationInvitationRoles { get; set; }
         public DbSet<OrganizationInvitationLevel> OrganizationInvitationLevels { get; set; }
+        public DbSet<Device> Devices { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -156,6 +158,7 @@ namespace RestaurantManagement.Modules.Identity.Data
             });
 
             ConfigureInvitations(modelBuilder);
+            ConfigureDevices(modelBuilder);
 
             // Codes are owned by the user and useless without them, so they go with the user.
             modelBuilder.Entity<UserVerificationCode>()
@@ -217,6 +220,20 @@ namespace RestaurantManagement.Modules.Identity.Data
             modelBuilder.ApplyVersionTokens(Database);
 
             base.OnModelCreating(modelBuilder);
+        }
+
+        // A tablet's token is stored only as a fingerprint; the location belongs to another module, so it is an ID only.
+        private static void ConfigureDevices(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<Device>(entity =>
+            {
+                entity.ToTable("devices");
+                entity.Property(d => d.Name).IsRequired();
+                entity.Property(d => d.TokenHash).IsRequired();
+                entity.HasIndex(d => d.TokenHash).IsUnique();
+                entity.HasIndex(d => d.LocationId);
+                entity.HasIndex(d => d.OrganizationId);
+            });
         }
 
         // The token is stored only as a fingerprint. At most one open invitation exists per organization
