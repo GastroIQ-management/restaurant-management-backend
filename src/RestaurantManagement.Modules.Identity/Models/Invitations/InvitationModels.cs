@@ -42,6 +42,32 @@ namespace RestaurantManagement.Modules.Identity.Models.Invitations
         public DateTime ExpiresAt { get; set; }
     }
 
+    public class InvitationPreviewRequest
+    {
+        public string Token { get; set; } = string.Empty;
+    }
+
+    /// <summary>Names only: no ID and never the token.</summary>
+    public class InvitationPreviewLocation
+    {
+        public string Name { get; set; } = string.Empty;
+
+        public List<string> Roles { get; set; } = new();
+    }
+
+    public class InvitationPreviewResponse
+    {
+        public string OrganizationName { get; set; } = string.Empty;
+
+        public string InviterName { get; set; } = string.Empty;
+
+        public string Email { get; set; } = string.Empty;
+
+        public DateTime ExpiresAt { get; set; }
+
+        public List<InvitationPreviewLocation> Locations { get; set; } = new();
+    }
+
     public class AcceptInvitationRequest
     {
         [Required(ErrorMessage = "RequiredAttribute_ValidationError")]

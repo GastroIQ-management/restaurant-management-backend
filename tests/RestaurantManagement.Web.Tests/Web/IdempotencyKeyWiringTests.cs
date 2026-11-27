@@ -23,7 +23,7 @@ public class IdempotencyKeyWiringTests : IDisposable
     // Writes that need no sign-in, or that ignore the key because their answer carries a token or cookie.
     private static readonly string[] PublicWrites =
     {
-        "/api/v1/auth/register", "/api/v1/auth/login", "/api/v1/auth/refresh", "/api/v1/auth/accept-invitation", "/api/v1/auth/logout",
+        "/api/v1/auth/register", "/api/v1/auth/login", "/api/v1/auth/refresh", "/api/v1/auth/accept-invitation", "/api/v1/auth/logout", "/api/v1/invitations/preview",
         "/api/v1/auth/verify", "/api/v1/auth/resend-verification", "/api/v1/auth/forgot-password", "/api/v1/auth/reset-password"
     };
 

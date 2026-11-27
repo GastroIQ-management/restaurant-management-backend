@@ -32,6 +32,11 @@ namespace RestaurantManagement.Modules.Identity.Controllers
             return NoContent();
         }
 
+        // POST api/v1/invitations/preview
+        [HttpPost("preview")]
+        public Task<ActionResult<InvitationPreviewResponse>> Preview([FromBody] InvitationPreviewRequest request)
+            => throw new NotImplementedException();
+
         // POST api/v1/invitations/accept
         [HttpPost("accept")]
         [Authorize]
