@@ -188,8 +188,11 @@ namespace RestaurantManagement.Modules.Identity.Services.Sessions
         {
             var rawToken = Convert.ToBase64String(RandomNumberGenerator.GetBytes(64));
             var now = Now();
-            var inactivityEnd = now.AddDays(_jwtOptions.SessionInactivityDays);
-            var absoluteEnd = sessionStartedAt.AddDays(_jwtOptions.SessionAbsoluteDays);
+            var isPinSession = deviceId.HasValue;
+            var inactivityEnd = isPinSession
+                ? now.AddMinutes(_securityOptions.PinSessionInactivityMinutes)
+                : now.AddDays(_jwtOptions.SessionInactivityDays);
+            var absoluteEnd = AbsoluteEnd(sessionStartedAt, isPinSession);
             var expiresAt = inactivityEnd < absoluteEnd ? inactivityEnd : absoluteEnd;
             var row = new RefreshToken
             {

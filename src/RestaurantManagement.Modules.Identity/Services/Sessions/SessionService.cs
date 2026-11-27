@@ -187,7 +187,9 @@ namespace RestaurantManagement.Modules.Identity.Services.Sessions
             }
 
             var memberOrganizationIds = await _organizations.GetOrganizationIdsAsync(user.Id);
-            return SessionResults.Build(SessionResults.BuildAuth(user, _accessTokens.Create(user, memberOrganizationIds, rotated.OrganizationId, rotated.LocationId)), rotated);
+            var auth = SessionResults.BuildAuth(user, _accessTokens.Create(user, memberOrganizationIds, rotated.OrganizationId, rotated.LocationId));
+            auth.LocationId = rotated.LocationId;
+            return SessionResults.Build(auth, rotated);
         }
 
         // A PIN session ends with its device (revoked or moved) or with the member's PIN.
