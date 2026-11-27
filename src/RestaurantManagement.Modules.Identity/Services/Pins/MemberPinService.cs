@@ -116,7 +116,8 @@ namespace RestaurantManagement.Modules.Identity.Services.Pins
         private async Task RequireCallerIsOwnerAsync(Guid organizationId)
         {
             var callerId = _currentUser.UserId;
-            var isOwner = callerId is not null
+            // A location-bound pass never counts as the Owner.
+            var isOwner = callerId is not null && _currentUser.LocationId is null
                 && await _db.OrganizationMembers.AnyAsync(m => m.UserId == callerId && m.OrganizationId == organizationId && m.IsOwner);
             if (!isOwner)
                 throw new BusinessException(ErrorCodes.AccessDenied, _localizer["AccessDenied"].Value);

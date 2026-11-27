@@ -34,10 +34,12 @@ namespace RestaurantManagement.Modules.Identity.Services.Members
             var caller = await _db.OrganizationMembers
                 .FirstOrDefaultAsync(m => m.UserId == callerId && m.OrganizationId == organizationId)
                 ?? throw new BusinessException(ErrorCodes.AccessDenied, _localizer["AccessDenied"].Value);
-            var callerCells = caller.IsOwner ? new List<(Guid, AccessModule, AccessLevel)>() : await LoadCellsAsync(callerId, organizationId);
+            // A location-bound pass never counts as the Owner and sees only its own location, as in AccessGuard.
+            var callerIsOwner = caller.IsOwner && _currentUser.LocationId is null;
+            var callerCells = callerIsOwner ? new List<(Guid, AccessModule, AccessLevel)>() : await LoadCallerCellsAsync(callerId, organizationId);
 
             // A caller without Members Manage is refused as such, before any refusal that names the target.
-            if (!caller.IsOwner)
+            if (!callerIsOwner)
                 foreach (var grant in grants)
                 {
                     if (LevelOf(callerCells, grant.LocationId, AccessModule.Members) != AccessLevel.Manage)
@@ -48,7 +50,7 @@ namespace RestaurantManagement.Modules.Identity.Services.Members
                 throw new BusinessException(MemberErrorCodes.CannotChangeOwnAccess, _localizer["CannotChangeOwnAccess"].Value);
             if (targetUserId is not null && await IsOwnerAsync(targetUserId.Value, organizationId))
                 throw new BusinessException(ErrorCodes.AccessDenied, _localizer["AccessDenied"].Value);
-            if (caller.IsOwner)
+            if (callerIsOwner)
                 return;
 
             var targetCells = targetUserId is null ? new List<(Guid, AccessModule, AccessLevel)>() : await LoadCellsAsync(targetUserId.Value, organizationId);
@@ -60,6 +62,13 @@ namespace RestaurantManagement.Modules.Identity.Services.Members
                     if (isRaise && level > LevelOf(callerCells, grant.LocationId, module))
                         throw new BusinessException(MemberErrorCodes.LevelAboveOwn, _localizer["CannotGrantAboveOwnLevel"].Value);
                 }
+        }
+
+        private async Task<List<(Guid LocationId, AccessModule Module, AccessLevel Level)>> LoadCallerCellsAsync(Guid callerId, Guid organizationId)
+        {
+            var cells = await LoadCellsAsync(callerId, organizationId);
+            var boundLocationId = _currentUser.LocationId;
+            return boundLocationId is null ? cells : cells.Where(c => c.LocationId == boundLocationId).ToList();
         }
 
         private async Task<bool> IsOwnerAsync(Guid userId, Guid organizationId)

@@ -36,7 +36,7 @@ tokens yet: PIN (Personal Identification Number) sessions come in slice
 ## Checklist
 - [x] T1 — Location claim narrows the access guard and the location header
 - [x] T2 — The host reads the location claim
-- [ ] T3 — Identity's own access rules honour the bound location
+- [x] T3 — Identity's own access rules honour the bound location
 - [ ] T4 — A malformed location claim answers like a forged token
 
 ## Assumptions

@@ -45,7 +45,9 @@ namespace RestaurantManagement.Modules.Identity.Services.Roles
             var caller = await _db.OrganizationMembers
                 .FirstOrDefaultAsync(m => m.UserId == callerId && m.OrganizationId == organizationId)
                 ?? throw new BusinessException(ErrorCodes.AccessDenied, _localizer["AccessDenied"].Value);
-            if (caller.IsOwner)
+            // A location-bound pass never counts as the Owner and sees only its own location, as in AccessGuard.
+            var boundLocationId = _currentUser.LocationId;
+            if (caller.IsOwner && boundLocationId is null)
                 return;
 
             var locationIds = await _organizationLookup.GetNonClosedLocationIdsAsync(organizationId);
@@ -53,7 +55,8 @@ namespace RestaurantManagement.Modules.Identity.Services.Roles
                 throw new BusinessException(ErrorCodes.AccessDenied, _localizer["AccessDenied"].Value);
 
             var cells = await _db.MemberLocationLevels
-                .Where(l => l.UserId == callerId && l.OrganizationId == organizationId && locationIds.Contains(l.LocationId))
+                .Where(l => l.UserId == callerId && l.OrganizationId == organizationId && locationIds.Contains(l.LocationId)
+                    && (boundLocationId == null || l.LocationId == boundLocationId))
                 .ToListAsync();
 
             if (CapOf(cells, locationIds, AccessModule.Members) != AccessLevel.Manage)
