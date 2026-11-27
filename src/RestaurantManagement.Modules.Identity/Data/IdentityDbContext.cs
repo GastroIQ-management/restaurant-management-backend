@@ -89,6 +89,9 @@ namespace RestaurantManagement.Modules.Identity.Data
                 // The check below is raw SQL, so the column name is fixed to match it in every provider.
                 entity.Property(m => m.OrganizationId).HasColumnName("organization_id");
 
+                // A hex HMAC-SHA256 fingerprint is 64 characters.
+                entity.Property(m => m.PinHash).HasMaxLength(64);
+
                 // An unset Guid is all zeros, so reject it: a membership must belong to a real organization.
                 entity.ToTable(t => t.HasCheckConstraint(
                     "ck_organization_members_organization_id_not_empty",

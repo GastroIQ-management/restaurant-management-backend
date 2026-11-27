@@ -9,7 +9,7 @@ namespace RestaurantManagement.Shared.Services.AuditLog
         public const string MemberAccessChanged = "member.access_changed";
         public const string MemberInvited = "member.invited";
         public const string MemberInvitationCancelled = "member.invitation_cancelled";
-        public const string MemberPinChanged = "member.pin_changed"; // STUB: T1 also adds it to All
+        public const string MemberPinChanged = "member.pin_changed";
         public const string SettingsChanged = "settings.changed";
         public const string LocationStatusChanged = "location.status_changed";
         public const string OrganizationOnboardingCompleted = "organization.onboarding_completed";
@@ -23,7 +23,7 @@ namespace RestaurantManagement.Shared.Services.AuditLog
 
         public static readonly IReadOnlySet<string> All = new HashSet<string>
         {
-            MemberRoleChanged, MemberAccessChanged, MemberInvited, MemberInvitationCancelled, SettingsChanged, LocationStatusChanged, RoleCreated, RoleLevelsChanged, RoleRenamed, PasswordReset, PasswordChanged, OrganizationOnboardingCompleted
+            MemberRoleChanged, MemberAccessChanged, MemberInvited, MemberInvitationCancelled, SettingsChanged, LocationStatusChanged, RoleCreated, RoleLevelsChanged, RoleRenamed, PasswordReset, PasswordChanged, OrganizationOnboardingCompleted, MemberPinChanged
         };
     }
 }

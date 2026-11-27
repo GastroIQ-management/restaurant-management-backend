@@ -1,6 +1,6 @@
 # Plan: Member PIN for shared tablets
 
-**Source:** Request: frontend onboarding gaps of 2026-11-26, item 7 (part 1 of 5)   **Date:** 2026-11-26   **Status:** Approved
+**Source:** Request: frontend onboarding gaps of 2026-11-26, item 7 (part 1 of 5)   **Date:** 2026-11-26   **Status:** In progress
 **Risk:** High — new sign-in credential and schema change on memberships
 **Kind:** Feature — staff get a 4-digit PIN (Personal Identification Number) to sign in on a location's tablet
 
@@ -31,7 +31,7 @@ are never offline data: no offline task.
 - [ ] No out-of-scope changes
 
 ## Checklist
-- [ ] T1 — PIN on the membership and the member's own PIN
+- [x] T1 — PIN on the membership and the member's own PIN
 - [ ] T2 — A manager sets or clears a staff member's PIN
 
 ## Assumptions

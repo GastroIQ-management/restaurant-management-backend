@@ -321,6 +321,9 @@
   <data name="ClientTimeTooOld" xml:space="preserve">
     <value>The action time cannot be older than 7 days.</value>
   </data>
+  <data name="PinNotAllowedForOwner" xml:space="preserve">
+    <value>This member cannot have a PIN.</value>
+  </data>
 </root>
 
 
