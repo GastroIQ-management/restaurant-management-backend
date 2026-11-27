@@ -68,8 +68,7 @@ namespace RestaurantManagement.Modules.Identity.Services.Registration
             verification.IsUsed = true;
 
             await _db.SaveChangesAsync();
-            // Stub: the implementer returns user.Id (batch B1, T1).
-            return Guid.Empty;
+            return user.Id;
         }
 
         // The request only queues the email, whatever it is: it never reads accounts and never sends,

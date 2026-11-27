@@ -1,6 +1,6 @@
 # Plan: Verifying the email signs the owner in
 
-**Source:** Request: frontend onboarding gaps of 2026-11-26, nice to have 1 (numbered #10)   **Date:** 2026-11-26   **Status:** Approved
+**Source:** Request: frontend onboarding gaps of 2026-11-26, nice to have 1 (numbered #10)   **Date:** 2026-11-26   **Status:** In progress
 **Risk:** High — auth change: a public endpoint starts sessions
 **Kind:** Feature — after the code, the owner goes straight to creating the organization
 
@@ -30,8 +30,8 @@ offline data: no offline task.
 - [ ] No out-of-scope changes
 
 ## Checklist
-- [ ] T1 — Session on successful verification
-- [ ] T2 — Session start only for an organization the user belongs to
+- [x] T1 — Session on successful verification
+- [x] T2 — Session start only for an organization the user belongs to
 
 ## Assumptions
 - Safe enough: the code is single-use, 6 digits, expires in 10 minutes and locks after 5 wrong tries (V2–V6), and the password was set at registration minutes before

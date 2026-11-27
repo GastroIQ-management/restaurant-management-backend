@@ -126,6 +126,10 @@ namespace RestaurantManagement.Modules.Identity.Services.Sessions
             if (user == null || !user.IsActive || !user.IsVerified)
                 throw InvalidSession();
 
+            // Same generic refusal as any invalid session, so it never reveals whether the organization exists.
+            if (organizationId.HasValue && !await _organizations.IsMemberOfAsync(user.Id, organizationId.Value))
+                throw InvalidSession();
+
             // The organization is set explicitly, so the token never depends on how many memberships exist.
             return await BuildSessionAsync(user, organizationId, client);
         }

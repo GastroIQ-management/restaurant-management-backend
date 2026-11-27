@@ -135,10 +135,13 @@ namespace RestaurantManagement.Modules.Identity.Controllers
         [HttpPost("verify")]
         [AllowAnonymous]
         [EnableRateLimiting(AuthRateLimitPolicies.Verify)]
-        public async Task<ActionResult<MessageResponse>> VerifyEmail([FromBody] VerifyEmailRequest request)
+        public async Task<ActionResult<AuthResponse>> VerifyEmail(
+            [FromBody] VerifyEmailRequest request, [FromServices] IOptions<NativeAppOptions> native)
         {
-            var response = await _verificationService.VerifyEmailAsync(request);
-            return Ok(response);
+            var userId = await _verificationService.VerifyEmailAsync(request);
+            var transport = new RefreshTokenTransport(HttpContext, native.Value);
+            var result = await _sessionService.StartSessionAsync(userId, null, RefreshTokenCookie.ClientOf(HttpContext));
+            return Ok(transport.Write(result));
         }
 
         // POST api/v1/auth/resend-verification
