@@ -27,6 +27,9 @@ public class IdempotencyKeyWiringTests : IDisposable
         "/api/v1/auth/verify", "/api/v1/auth/resend-verification", "/api/v1/auth/forgot-password", "/api/v1/auth/reset-password"
     };
 
+    // Signed-in writes marked to ignore the key because the request or the answer carries a secret (PIN, device token).
+    private static readonly string[] SecretWrites = { "/api/v1/members/me/pin", "/api/v1/members/{userId}/pin", "/api/v1/devices" };
+
     private static readonly string[] SessionWrites = { "/api/v1/auth/select-organization", "/api/v1/auth/logout-all", "/api/v1/auth/change-password" };
 
     private readonly List<IDisposable> _disposables = new();
@@ -56,7 +59,7 @@ public class IdempotencyKeyWiringTests : IDisposable
         var operations = await ReadOperationsAsync();
 
         // Assert
-        var signedInWrites = operations.Where(o => WriteMethods.Contains(o.Method) && !PublicWrites.Concat(SessionWrites).Contains(o.Path)).ToList();
+        var signedInWrites = operations.Where(o => WriteMethods.Contains(o.Method) && !PublicWrites.Concat(SessionWrites).Concat(SecretWrites).Contains(o.Path)).ToList();
         signedInWrites.ShouldNotBeEmpty();
         signedInWrites.Where(o => HeaderOf(o.Operation) is not { } header
                 || header["required"]?.GetValue<bool>() == true
@@ -73,7 +76,7 @@ public class IdempotencyKeyWiringTests : IDisposable
         var operations = await ReadOperationsAsync();
 
         // Assert
-        var notCovered = operations.Where(o => !WriteMethods.Contains(o.Method) || PublicWrites.Concat(SessionWrites).Contains(o.Path)).ToList();
+        var notCovered = operations.Where(o => !WriteMethods.Contains(o.Method) || PublicWrites.Concat(SessionWrites).Concat(SecretWrites).Contains(o.Path)).ToList();
         notCovered.ShouldNotBeEmpty();
         notCovered.Where(o => HeaderOf(o.Operation) is not null)
             .Select(o => $"{o.Method} {o.Path}").ShouldBeEmpty("the key is ignored on public writes, on the three session actions and on reads, so the document must not ask for it");

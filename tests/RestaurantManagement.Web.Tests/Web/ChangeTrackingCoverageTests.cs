@@ -26,6 +26,7 @@ public class ChangeTrackingCoverageTests : IClassFixture<PostgresDatabaseFixture
         ["OrganizationInvitation"] = "Identity invitations: access data, not synced to devices",
         ["OrganizationInvitationRole"] = "Identity invitations: access data, not synced to devices",
         ["OrganizationInvitationLevel"] = "Identity invitations: access data, not synced to devices",
+        ["Device"] = "Identity enrolled tablets: access data, not synced to devices",
         ["OrganizationSettings"] = "Plan and trial settings: not offline data yet",
         ["AuditLogEntry"] = "Server history: never synced to devices",
     };
