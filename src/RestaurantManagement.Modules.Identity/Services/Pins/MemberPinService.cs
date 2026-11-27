@@ -22,6 +22,7 @@ namespace RestaurantManagement.Modules.Identity.Services.Pins
         private readonly ICurrentUser _currentUser;
         private readonly IPasswordHasher _passwordHasher;
         private readonly IVerificationCodeHasher _codeHasher;
+        private readonly IMemberDelegationRules _rules;
         private readonly IAuditLog _auditLog;
         private readonly IStringLocalizer<SharedResource> _localizer;
         private readonly ILogger<MemberPinService> _logger;
@@ -42,6 +43,7 @@ namespace RestaurantManagement.Modules.Identity.Services.Pins
             _currentUser = currentUser;
             _passwordHasher = passwordHasher;
             _codeHasher = codeHasher;
+            _rules = rules;
             _auditLog = auditLog;
             _localizer = localizer;
             _logger = logger;
@@ -60,9 +62,17 @@ namespace RestaurantManagement.Modules.Identity.Services.Pins
             return await StoreAsync(member, request.Pin);
         }
 
-        public Task<MemberPinResponse> SetAsync(Guid userId, string pin) => throw new NotImplementedException();
+        public async Task<MemberPinResponse> SetAsync(Guid userId, string pin)
+        {
+            var member = await RequireManagedMemberAsync(userId);
+            return await StoreAsync(member, pin);
+        }
 
-        public Task<MemberPinResponse> ClearAsync(Guid userId) => throw new NotImplementedException();
+        public async Task<MemberPinResponse> ClearAsync(Guid userId)
+        {
+            var member = await RequireManagedMemberAsync(userId);
+            return await StoreAsync(member, null);
+        }
 
         private Guid RequireOrganizationId()
         {
@@ -81,6 +91,22 @@ namespace RestaurantManagement.Modules.Identity.Services.Pins
             var user = await _db.Users.FirstOrDefaultAsync(u => u.Id == userId);
             if (user == null || !user.IsActive || !user.IsVerified || !_passwordHasher.Verify(password, user.PasswordHash))
                 throw new BusinessException(ErrorCodes.Unauthorized, _localizer["UnauthorizedMessage"].Value);
+        }
+
+        // The delegation rules run before any write; they refuse self, the Owner and a caller without Members Manage.
+        private async Task<OrganizationMember> RequireManagedMemberAsync(Guid userId)
+        {
+            var organizationId = RequireOrganizationId();
+            var member = await RequireMemberAsync(userId, organizationId);
+            var levelLocations = _db.MemberLocationLevels.Where(l => l.UserId == userId && l.OrganizationId == organizationId)
+                .Select(l => l.LocationId);
+            var labelLocations = _db.MemberLocationRoles.Where(l => l.UserId == userId && l.OrganizationId == organizationId)
+                .Select(l => l.LocationId);
+            var locationIds = await levelLocations.Union(labelLocations).ToListAsync();
+
+            var noLevels = new Dictionary<AccessModule, AccessLevel>();
+            await _rules.RequireAsync(userId, locationIds.Select(id => new LocationGrant(id, noLevels)).ToList());
+            return member;
         }
 
         // A null PIN clears it. The salt is the membership, so the same digits differ between organizations.

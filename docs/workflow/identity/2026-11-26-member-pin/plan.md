@@ -32,7 +32,7 @@ are never offline data: no offline task.
 
 ## Checklist
 - [x] T1 — PIN on the membership and the member's own PIN
-- [ ] T2 — A manager sets or clears a staff member's PIN
+- [x] T2 — A manager sets or clears a staff member's PIN
 
 ## Assumptions
 - PIN per membership (per organization), never per account — a person working for two restaurants has two PINs
