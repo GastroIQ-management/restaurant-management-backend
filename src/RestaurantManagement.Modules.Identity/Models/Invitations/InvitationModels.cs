@@ -94,7 +94,15 @@ namespace RestaurantManagement.Modules.Identity.Models.Invitations
         [MaxLength(100, ErrorMessage = "MaxLengthAttribute_ValidationError")]
         public string LastName { get; set; } = string.Empty;
 
-        public string? PhoneNumber { get; set; }
+        private string? _phoneNumber;
+
+        [Phone(ErrorMessage = "PhoneAttribute_ValidationError")]
+        [MaxLength(20, ErrorMessage = "MaxLengthAttribute_ValidationError")]
+        public string? PhoneNumber
+        {
+            get => _phoneNumber;
+            set => _phoneNumber = string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+        }
 
         [Required(ErrorMessage = "RequiredAttribute_ValidationError")]
         [PasswordRules]

@@ -77,10 +77,14 @@ namespace RestaurantManagement.Modules.Identity.Controllers
         [HttpPost("accept-invitation")]
         [AllowAnonymous]
         [EnableRateLimiting(AuthRateLimitPolicies.Verify)]
-        public async Task<IActionResult> AcceptInvitation([FromBody] AcceptInvitationWithAccountRequest request)
+        public async Task<ActionResult<AuthResponse>> AcceptInvitation(
+            [FromBody] AcceptInvitationWithAccountRequest request, [FromServices] IOptions<NativeAppOptions> native)
         {
-            await _invitationService.AcceptWithNewAccountAsync(request);
-            return NoContent();
+            var accepted = await _invitationService.AcceptWithNewAccountAsync(request);
+            var transport = new RefreshTokenTransport(HttpContext, native.Value);
+            var result = await _sessionService.StartSessionAsync(
+                accepted.UserId, accepted.OrganizationId, RefreshTokenCookie.ClientOf(HttpContext));
+            return Ok(transport.Write(result));
         }
 
         // POST api/v1/auth/select-organization

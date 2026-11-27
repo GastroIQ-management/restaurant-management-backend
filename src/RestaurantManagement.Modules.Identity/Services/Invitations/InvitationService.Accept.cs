@@ -41,6 +41,7 @@ namespace RestaurantManagement.Modules.Identity.Services.Invitations
                 PasswordHash = _passwordHasher.Hash(request.Password),
                 FirstName = request.FirstName.Trim(),
                 LastName = request.LastName.Trim(),
+                PhoneNumber = request.PhoneNumber,
                 IsActive = true,
                 IsVerified = true,
                 CreatedAt = now,
@@ -49,7 +50,7 @@ namespace RestaurantManagement.Modules.Identity.Services.Invitations
             try
             {
                 await JoinAsync(invitation, user.Id, user);
-                return new AcceptedInvitation(Guid.Empty, Guid.Empty); // stub: the implementer returns user.Id and invitation.OrganizationId
+                return new AcceptedInvitation(user.Id, invitation.OrganizationId);
             }
             catch (DbUpdateException ex) when (ex.InnerException is PostgresException { ConstraintName: IdentityDbContext.UniqueEmailIndexName })
             {

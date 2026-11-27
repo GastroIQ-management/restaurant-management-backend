@@ -32,7 +32,7 @@ no offline task.
 
 ## Checklist
 - [x] T1 — Session start shared by sign-in flows
-- [ ] T2 — Accept with a new account: phone number and session
+- [x] T2 — Accept with a new account: phone number and session
 
 ## Assumptions
 - Phone number stays optional, as at registration — the design asks for it, but a missing number must not block joining
