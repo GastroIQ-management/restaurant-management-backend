@@ -228,7 +228,7 @@ namespace RestaurantManagement.Modules.Identity.Data
             modelBuilder.Entity<Device>(entity =>
             {
                 entity.ToTable("devices");
-                entity.Property(d => d.Name).IsRequired();
+                entity.Property(d => d.Name).IsRequired().HasMaxLength(Device.NameMaxLength);
                 entity.Property(d => d.TokenHash).IsRequired();
                 entity.HasIndex(d => d.TokenHash).IsUnique();
                 entity.HasIndex(d => d.LocationId);

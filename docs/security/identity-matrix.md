@@ -426,6 +426,7 @@ accented or non-Latin characters may not fit (R6, T7; bcrypt limit, ASVS V6.2.9)
 | T254 | Moving a tablet to a closed location (service) | 400 `device.location_closed`; the tablet stays | ✅ | `DeviceServiceMoveTests.MoveAsync_NewLocationIsClosed_Refuses400AndTheTabletStays` |
 | T255 | An Admin with Locations = Manage at Batel only removes a tablet at Mercado Municipal | 403; the tablet stays active | ✅ | `DeviceRevokeEndpointTests.Revoke_AdminWithManageAtBatelOnlyRemovesATabletAtMercado_ReturnsForbiddenAndTheTabletStaysActive` |
 | T256 | Enrolling a tablet with a name of only blanks | 400; nothing stored | ✅ | `DeviceEnrollEndpointTests.Enroll_NameOnlyBlanks_Returns400AndStoresNothing` |
+| T257 | Enrolling a tablet with a name over 100 characters | 400; nothing stored | ✅ | `DeviceEnrollNameLengthEndpointTests.Enroll_NameOver100Characters_Returns400AndStoresNothing` |
 | T91 | The Owner proposes any levels for a role | Allowed: no stored cells and no cap | ✅ | `RoleManagementRulesTests.RequireAsync_OwnerProposesManageInEveryModule_Passes` |
 | T92 | An Admin with Members = Manage at every non-closed location proposes levels at or below her own | Allowed | ✅ | `RoleManagementRulesTests.RequireAsync_AdminWithMembersManageAtBothLocationsProposesLevelsAtOrBelowHers_Passes` |
 | T93 | An Admin proposes a role level above her own (Cashier Manage without Cashier) | 403 (`CannotGrantAboveOwnLevel`) | ✅ | `RoleManagementRulesTests.RequireAsync_AdminWithoutCashierProposesCashierManage_Refuses403AboveOwnLevel` |

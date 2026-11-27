@@ -16,7 +16,7 @@ namespace RestaurantManagement.Modules.Identity.Migrations
                 columns: table => new
                 {
                     id = table.Column<Guid>(type: "uuid", nullable: false),
-                    name = table.Column<string>(type: "text", nullable: false),
+                    name = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
                     location_id = table.Column<Guid>(type: "uuid", nullable: false),
                     token_hash = table.Column<string>(type: "text", nullable: false),
                     enrolled_by_user_id = table.Column<Guid>(type: "uuid", nullable: false),

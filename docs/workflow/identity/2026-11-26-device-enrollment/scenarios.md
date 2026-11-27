@@ -4,7 +4,7 @@
 **Coverage:** 29 scenarios — 6 happy · 3 edge · 6 failure · 14 security · 0 guard (above the M budget of 25: the High-risk credential and cross-tenant cases of a move each need a test, decided in auto mode after the test-reviewer's findings)
 
 Unit tests (SQLite) hold the rules of the service; Web.Tests (PostgreSQL) hold what is HTTP- or grid-specific.
-Matrix rows: Identity T229-T256, Shared SH178 (all ❌ until implemented).
+Matrix rows: Identity T229-T257, Shared SH178 (all ❌ until implemented).
 
 | # | Task | Type | Scenario (plain words) | Test name | Test file |
 |---|---|---|---|---|---|
@@ -37,6 +37,7 @@ Matrix rows: Identity T229-T256, Shared SH178 (all ❌ until implemented).
 | 27 | T2 | Failure | Moving a tablet to a closed location answers 400 and the tablet stays | `MoveAsync_NewLocationIsClosed_Refuses400AndTheTabletStays` | `tests/RestaurantManagement.Modules.Identity.Tests/DeviceServiceMoveTests.cs` |
 | 28 | T2 | Security | An Admin who manages only Batel cannot remove a tablet at Mercado Municipal | `Revoke_AdminWithManageAtBatelOnlyRemovesATabletAtMercado_ReturnsForbiddenAndTheTabletStaysActive` | `.../DeviceRevokeEndpointTests.cs` |
 | 29 | T1 | Failure | A tablet name of only blanks is refused with 400 | `Enroll_NameOnlyBlanks_Returns400AndStoresNothing` | `.../DeviceEnrollEndpointTests.cs` |
+| 30 | T1 | Failure | A tablet name over 100 characters is refused with 400 and nothing is stored | `Enroll_NameOver100Characters_Returns400AndStoresNothing` | `.../DeviceEnrollNameLengthEndpointTests.cs` |
 
 ## Spec Outcome coverage
 No spec.md; the Outcome is request item #7 (part 3 of 5): "a tablet is tied to one location", with switch location and removal.
@@ -64,7 +65,7 @@ No spec.md; the Outcome is request item #7 (part 3 of 5): "a tablet is tied to o
 - The bound-pass refusal also covers list, move and remove (plan text names enroll and "devices are managed by password sessions only").
 - Listing: the Owner sees every location; others see tablets at locations where they hold Locations Read or more. Closed locations are not filtered from the list.
 - Tests seed devices only through the endpoints (no direct row inserts), because `Device` is not in the database model until the implementer adds the `DbSet` and migration. Reading rows back goes through `Set<Device>()` after the call.
-- Name: only a blank name is tested (#29, 400); a maximum length is not in the plan and not tested. A name of exactly "" is already refused by the `[Required]` stub attribute.
-- A move to the device's current location is not covered (not in the plan).
+- Name: only a blank name is tested (#29, 400); the maximum length (100) is covered by #30 (added in the review fix round). A name of exactly "" is already refused by the `[Required]` stub attribute.
+- A move to the device's current location now returns the device with no save and no audit entry (review fix); not tested.
 - Unit-test failures show "should throw BusinessException but threw NotImplementedException" (stub), a failed assertion for the right reason.
 - The only change outside stubs in `src/` is the one-line `IDeviceService` registration in `Program.cs`, needed so the stub controller answers 500 instead of failing DI (without it the 404 scenarios would pass wrongly).

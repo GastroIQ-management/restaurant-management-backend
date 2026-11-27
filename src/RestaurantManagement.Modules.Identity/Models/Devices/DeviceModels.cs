@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using RestaurantManagement.Modules.Identity.Entities.Devices;
 using RestaurantManagement.Shared.Models;
 
 namespace RestaurantManagement.Modules.Identity.Models.Devices
@@ -11,6 +12,7 @@ namespace RestaurantManagement.Modules.Identity.Models.Devices
         public Guid Id { get; set; }
 
         [Required(ErrorMessage = "RequiredAttribute_ValidationError")]
+        [MaxLength(Device.NameMaxLength, ErrorMessage = "MaxLengthAttribute_ValidationError")]
         public string Name { get; set; } = string.Empty;
 
         [RequiredId(ErrorMessage = "RequiredAttribute_ValidationError")]

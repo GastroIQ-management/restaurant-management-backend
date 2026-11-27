@@ -8,6 +8,8 @@ namespace RestaurantManagement.Modules.Identity.Entities.Devices
     /// </summary>
     public class Device : TenantEntity
     {
+        public const int NameMaxLength = 100;
+
         public string Name { get; set; } = string.Empty;
 
         public Guid LocationId { get; set; }

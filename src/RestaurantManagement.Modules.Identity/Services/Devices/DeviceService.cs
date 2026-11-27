@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 using RestaurantManagement.Modules.Identity.Data;
 using RestaurantManagement.Modules.Identity.Entities.Devices;
 using RestaurantManagement.Modules.Identity.Models.Devices;
@@ -23,6 +25,7 @@ namespace RestaurantManagement.Modules.Identity.Services.Devices
         private readonly IAuditLog _auditLog;
         private readonly TimeProvider _timeProvider;
         private readonly IStringLocalizer<SharedResource> _localizer;
+        private readonly ILogger<DeviceService> _logger;
 
         public DeviceService(
             IdentityDbContext db,
@@ -32,7 +35,8 @@ namespace RestaurantManagement.Modules.Identity.Services.Devices
             IOrganizationLookup organizationLookup,
             IAuditLog auditLog,
             TimeProvider timeProvider,
-            IStringLocalizer<SharedResource> localizer)
+            IStringLocalizer<SharedResource> localizer,
+            ILogger<DeviceService>? logger = null)
         {
             _db = db;
             _tenantContext = tenantContext;
@@ -42,6 +46,7 @@ namespace RestaurantManagement.Modules.Identity.Services.Devices
             _auditLog = auditLog;
             _timeProvider = timeProvider;
             _localizer = localizer;
+            _logger = logger ?? NullLogger<DeviceService>.Instance;
         }
 
         public async Task<EnrolledDeviceResponse> EnrollAsync(EnrollDeviceRequest request)
@@ -56,7 +61,8 @@ namespace RestaurantManagement.Modules.Identity.Services.Devices
 
             var now = _timeProvider.GetUtcNow().UtcDateTime;
             var token = InvitationTokens.Generate();
-            var userId = _currentUser.UserId ?? Guid.Empty;
+            var userId = _currentUser.UserId
+                ?? throw new BusinessException(ErrorCodes.Unauthorized, _localizer["UnauthorizedMessage"].Value);
             var device = new Device
             {
                 Id = request.Id,
@@ -108,6 +114,8 @@ namespace RestaurantManagement.Modules.Identity.Services.Devices
             await RequireUsableLocationAsync(request.LocationId, organizationId);
             var previousLocationId = device.LocationId;
             await _accessGuard.RequireAtLocationsAsync(AccessModule.Locations, AccessLevel.Manage, new[] { previousLocationId, request.LocationId });
+            if (request.LocationId == previousLocationId)
+                return MapToResponse(device);
 
             device.LocationId = request.LocationId;
             Stamp(device);
@@ -195,15 +203,25 @@ namespace RestaurantManagement.Modules.Identity.Services.Devices
         private static DeviceResponse MapToResponse(Device device)
             => new() { Id = device.Id, Name = device.Name, LocationId = device.LocationId, EnrolledAt = device.EnrolledAt };
 
-        private Task RecordAsync(string action, Device device, string? before, string? after)
-            => _auditLog.RecordAsync(new AuditEntryDto
+        // The change is already saved; a failed audit write must not undo it or fail the request.
+        private async Task RecordAsync(string action, Device device, string? before, string? after)
+        {
+            try
             {
-                Action = action,
-                EntityType = nameof(Device),
-                EntityId = device.Id,
-                LocationId = device.LocationId,
-                Before = before,
-                After = after
-            });
+                await _auditLog.RecordAsync(new AuditEntryDto
+                {
+                    Action = action,
+                    EntityType = nameof(Device),
+                    EntityId = device.Id,
+                    LocationId = device.LocationId,
+                    Before = before,
+                    After = after
+                });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Failed to record {Action} of device {DeviceId}.", action, device.Id);
+            }
+        }
     }
 }

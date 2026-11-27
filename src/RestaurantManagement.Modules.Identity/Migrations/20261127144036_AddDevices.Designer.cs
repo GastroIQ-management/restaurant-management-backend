@@ -12,7 +12,7 @@ using RestaurantManagement.Modules.Identity.Data;
 namespace RestaurantManagement.Modules.Identity.Migrations
 {
     [DbContext(typeof(IdentityDbContext))]
-    [Migration("20261127143429_AddDevices")]
+    [Migration("20261127144036_AddDevices")]
     partial class AddDevices
     {
         /// <inheritdoc />
@@ -74,7 +74,8 @@ namespace RestaurantManagement.Modules.Identity.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("text")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
                         .HasColumnName("name");
 
                     b.Property<Guid>("OrganizationId")
