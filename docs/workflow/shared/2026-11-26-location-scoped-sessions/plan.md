@@ -37,7 +37,7 @@ tokens yet: PIN (Personal Identification Number) sessions come in slice
 - [x] T1 — Location claim narrows the access guard and the location header
 - [x] T2 — The host reads the location claim
 - [x] T3 — Identity's own access rules honour the bound location
-- [ ] T4 — A malformed location claim answers like a forged token
+- [x] T4 — A malformed location claim answers like a forged token
 
 ## Assumptions
 - A location-bound token never counts as the Owner — Owner-only actions (organization edit, location create or close) stay on password sessions
