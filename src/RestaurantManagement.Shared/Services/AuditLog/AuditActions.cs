@@ -11,6 +11,7 @@ namespace RestaurantManagement.Shared.Services.AuditLog
         public const string MemberInvitationCancelled = "member.invitation_cancelled";
         public const string SettingsChanged = "settings.changed";
         public const string LocationStatusChanged = "location.status_changed";
+        public const string OrganizationOnboardingCompleted = "organization.onboarding_completed";
 
         public const string RoleCreated = "role.created";
         public const string RoleLevelsChanged = "role.levels_changed";

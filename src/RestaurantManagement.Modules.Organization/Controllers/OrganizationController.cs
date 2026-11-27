@@ -16,11 +16,13 @@ namespace RestaurantManagement.Modules.Organization.Controllers
     public class OrganizationController : ControllerBase
     {
         private readonly IOrganizationService _organizationService;
+        private readonly IOnboardingService _onboardingService;
         private readonly IStringLocalizer<SharedResource> _localizer;
 
-        public OrganizationController(IOrganizationService organizationService, IStringLocalizer<SharedResource> localizer)
+        public OrganizationController(IOrganizationService organizationService, IOnboardingService onboardingService, IStringLocalizer<SharedResource> localizer)
         {
             _organizationService = organizationService;
+            _onboardingService = onboardingService;
             _localizer = localizer;
         }
 
@@ -50,6 +52,15 @@ namespace RestaurantManagement.Modules.Organization.Controllers
             var userId = GetCurrentUserId();
 
             var response = await _organizationService.EditOrganizationAsync(userId, request);
+            return Ok(response);
+        }
+
+        // POST api/v1/organizations/onboarding/complete
+        [HttpPost("onboarding/complete")]
+        [Authorize]
+        public async Task<ActionResult<OrganizationResponse>> CompleteOnboarding()
+        {
+            var response = await _onboardingService.CompleteOnboardingAsync(GetCurrentUserId());
             return Ok(response);
         }
 
