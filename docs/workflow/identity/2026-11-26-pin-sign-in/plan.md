@@ -25,10 +25,10 @@ PINs lock the member after 5 tries and the device after 20 within an hour. Depen
 | T2 | — | — | New public sign-in endpoint; lockout rules |
 
 ## Overall Definition of Done
-- [ ] All tasks done, tests passing
-- [ ] All Outcomes met (the request items this plan covers)
+- [x] All tasks done, tests passing
+- [x] All Outcomes met (the request items this plan covers)
 - [ ] Affected tests green after the last batch; full suite green in CI (Continuous Integration)
-- [ ] No out-of-scope changes
+- [x] No out-of-scope changes
 
 ## Checklist
 - [x] T1 — Members who may sign in on this device
