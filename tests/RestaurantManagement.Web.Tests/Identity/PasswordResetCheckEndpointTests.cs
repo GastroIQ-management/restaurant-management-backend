@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
+using System.Text.Json.Nodes;
 using Microsoft.Extensions.DependencyInjection;
 using RestaurantManagement.Modules.Identity.Data;
 using RestaurantManagement.Modules.Identity.Entities.Passwords;
@@ -88,6 +89,14 @@ public class PasswordResetCheckEndpointTests : IClassFixture<PostgresDatabaseFix
         // Assert
         wrongCode.StatusCode.ShouldBe(HttpStatusCode.Unauthorized, "a wrong code is refused with a 401");
         unknownEmail.StatusCode.ShouldBe(wrongCode.StatusCode, "an unknown email must look exactly like a wrong code, so nobody can discover who has an account");
-        (await unknownEmail.Content.ReadAsStringAsync()).ShouldBe(await wrongCode.Content.ReadAsStringAsync(), "the body must not reveal whether the email has an account");
+        (await BodyWithoutTraceIdAsync(unknownEmail)).ShouldBe(await BodyWithoutTraceIdAsync(wrongCode), "the body must not reveal whether the email has an account");
+    }
+
+    // Each answer carries its own traceId, so it is left out of the comparison
+    private static async Task<string> BodyWithoutTraceIdAsync(HttpResponseMessage response)
+    {
+        var body = JsonNode.Parse(await response.Content.ReadAsStringAsync())!.AsObject();
+        body.Remove("traceId");
+        return body.ToJsonString();
     }
 }
