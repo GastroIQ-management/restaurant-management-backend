@@ -1,6 +1,6 @@
 # Plan: Tables, payment methods and staff PIN steps in setup progress
 
-**Source:** Request: frontend onboarding gaps of 2026-11-26, item 8   **Date:** 2026-11-26   **Status:** Approved
+**Source:** Request: frontend onboarding gaps of 2026-11-26, item 8   **Date:** 2026-11-26   **Status:** In progress
 **Risk:** High — three modules implement a Shared contract that crosses module lines
 **Kind:** Feature — the checklist reports every Done-screen step
 
@@ -39,7 +39,7 @@ keeps order 4 so the `tables` step (order 2) slots in before it later.
 ## Checklist
 - T1 — Tables step: out of scope (Payments dropped by the user; the tables step moves to the Tables plan 2026-11-26-location-tables)
 - T2 — Payment methods step: out of scope (Payments dropped by the user; the tables step moves to the Tables plan 2026-11-26-location-tables)
-- [ ] T3 — Staff PINs step
+- [x] T3 — Staff PINs step
 
 ## Assumptions
 - Out of scope: `tables` (order 2) is done when the organization has at least one table not removed
