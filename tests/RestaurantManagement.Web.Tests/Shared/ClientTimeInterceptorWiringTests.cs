@@ -4,7 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using RestaurantManagement.Modules.Identity.Data;
 using RestaurantManagement.Modules.Menu.Data;
 using RestaurantManagement.Modules.Organization.Data;
-using RestaurantManagement.Modules.Organization.Services;
+using RestaurantManagement.Modules.Organization.Services.BusinessDays;
 using RestaurantManagement.Shared.Data.AuditLog;
 using RestaurantManagement.Shared.Data.ClientTime;
 using RestaurantManagement.Shared.Services.ClientTime;

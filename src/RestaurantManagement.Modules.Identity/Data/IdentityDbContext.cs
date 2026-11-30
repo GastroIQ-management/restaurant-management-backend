@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using RestaurantManagement.Modules.Identity.Entities.Devices;
 using RestaurantManagement.Modules.Identity.Entities.Invitations;
 using RestaurantManagement.Modules.Identity.Entities.Members;
 using RestaurantManagement.Modules.Identity.Entities.Passwords;
@@ -28,6 +29,7 @@ namespace RestaurantManagement.Modules.Identity.Data
             : base(options) { }
 
         public DbSet<User> Users { get; set; }
+        public DbSet<UserConsent> UserConsents { get; set; }
         public DbSet<OrganizationMember> OrganizationMembers { get; set; }
         public DbSet<UserVerificationCode> UserVerificationCodes { get; set; }
         public DbSet<RefreshToken> RefreshTokens { get; set; }
@@ -41,6 +43,7 @@ namespace RestaurantManagement.Modules.Identity.Data
         public DbSet<OrganizationInvitation> OrganizationInvitations { get; set; }
         public DbSet<OrganizationInvitationRole> OrganizationInvitationRoles { get; set; }
         public DbSet<OrganizationInvitationLevel> OrganizationInvitationLevels { get; set; }
+        public DbSet<Device> Devices { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -59,6 +62,19 @@ namespace RestaurantManagement.Modules.Identity.Data
                     .HasDatabaseName(UniqueEmailIndexName);
             });
 
+            // Consent proof is account data (no organization) and is never updated; a user with consent rows cannot be deleted.
+            modelBuilder.Entity<UserConsent>(entity =>
+            {
+                entity.Property(c => c.Document).IsRequired().HasMaxLength(UserConsent.DocumentMaxLength);
+                entity.Property(c => c.Version).IsRequired().HasMaxLength(UserConsent.VersionMaxLength);
+                entity.Property(c => c.IpAddress).HasMaxLength(UserConsent.IpAddressMaxLength);
+                entity.HasOne<User>()
+                    .WithMany()
+                    .HasForeignKey(c => c.UserId)
+                    .OnDelete(DeleteBehavior.Restrict);
+                entity.HasIndex(c => c.UserId);
+            });
+
             // A membership blocks deleting its user. Identity has no query filter: login reads every
             // membership of a user.
             modelBuilder.Entity<OrganizationMember>(entity =>
@@ -74,6 +90,9 @@ namespace RestaurantManagement.Modules.Identity.Data
 
                 // The check below is raw SQL, so the column name is fixed to match it in every provider.
                 entity.Property(m => m.OrganizationId).HasColumnName("organization_id");
+
+                // A hex HMAC-SHA256 fingerprint is 64 characters.
+                entity.Property(m => m.PinHash).HasMaxLength(64);
 
                 // An unset Guid is all zeros, so reject it: a membership must belong to a real organization.
                 entity.ToTable(t => t.HasCheckConstraint(
@@ -139,6 +158,7 @@ namespace RestaurantManagement.Modules.Identity.Data
             });
 
             ConfigureInvitations(modelBuilder);
+            ConfigureDevices(modelBuilder);
 
             // Codes are owned by the user and useless without them, so they go with the user.
             modelBuilder.Entity<UserVerificationCode>()
@@ -200,6 +220,20 @@ namespace RestaurantManagement.Modules.Identity.Data
             modelBuilder.ApplyVersionTokens(Database);
 
             base.OnModelCreating(modelBuilder);
+        }
+
+        // A tablet's token is stored only as a fingerprint; the location belongs to another module, so it is an ID only.
+        private static void ConfigureDevices(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<Device>(entity =>
+            {
+                entity.ToTable("devices");
+                entity.Property(d => d.Name).IsRequired().HasMaxLength(Device.NameMaxLength);
+                entity.Property(d => d.TokenHash).IsRequired();
+                entity.HasIndex(d => d.TokenHash).IsUnique();
+                entity.HasIndex(d => d.LocationId);
+                entity.HasIndex(d => d.OrganizationId);
+            });
         }
 
         // The token is stored only as a fingerprint. At most one open invitation exists per organization

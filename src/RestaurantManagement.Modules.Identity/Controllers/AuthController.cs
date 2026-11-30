@@ -45,7 +45,7 @@ namespace RestaurantManagement.Modules.Identity.Controllers
         [EnableRateLimiting(AuthRateLimitPolicies.Register)]
         public async Task<ActionResult<AuthResponse>> Register([FromBody] RegisterRequest request)
         {
-            var response = await _registrationService.RegisterAsync(request);
+            var response = await _registrationService.RegisterAsync(request, RefreshTokenCookie.ClientOf(HttpContext));
             return Ok(response);
         }
 
@@ -77,10 +77,14 @@ namespace RestaurantManagement.Modules.Identity.Controllers
         [HttpPost("accept-invitation")]
         [AllowAnonymous]
         [EnableRateLimiting(AuthRateLimitPolicies.Verify)]
-        public async Task<IActionResult> AcceptInvitation([FromBody] AcceptInvitationWithAccountRequest request)
+        public async Task<ActionResult<AuthResponse>> AcceptInvitation(
+            [FromBody] AcceptInvitationWithAccountRequest request, [FromServices] IOptions<NativeAppOptions> native)
         {
-            await _invitationService.AcceptWithNewAccountAsync(request);
-            return NoContent();
+            var accepted = await _invitationService.AcceptWithNewAccountAsync(request, RefreshTokenCookie.ClientOf(HttpContext));
+            var transport = new RefreshTokenTransport(HttpContext, native.Value);
+            var result = await _sessionService.StartSessionAsync(
+                accepted.UserId, accepted.OrganizationId, RefreshTokenCookie.ClientOf(HttpContext));
+            return Ok(transport.Write(result));
         }
 
         // POST api/v1/auth/select-organization
@@ -131,10 +135,13 @@ namespace RestaurantManagement.Modules.Identity.Controllers
         [HttpPost("verify")]
         [AllowAnonymous]
         [EnableRateLimiting(AuthRateLimitPolicies.Verify)]
-        public async Task<ActionResult<MessageResponse>> VerifyEmail([FromBody] VerifyEmailRequest request)
+        public async Task<ActionResult<AuthResponse>> VerifyEmail(
+            [FromBody] VerifyEmailRequest request, [FromServices] IOptions<NativeAppOptions> native)
         {
-            var response = await _verificationService.VerifyEmailAsync(request);
-            return Ok(response);
+            var userId = await _verificationService.VerifyEmailAsync(request);
+            var transport = new RefreshTokenTransport(HttpContext, native.Value);
+            var result = await _sessionService.StartSessionAsync(userId, null, RefreshTokenCookie.ClientOf(HttpContext));
+            return Ok(transport.Write(result));
         }
 
         // POST api/v1/auth/resend-verification
@@ -165,6 +172,16 @@ namespace RestaurantManagement.Modules.Identity.Controllers
             [FromBody] ResetPasswordRequest request, [FromServices] IPasswordResetService resetService)
         {
             return Ok(await resetService.ResetPasswordAsync(request));
+        }
+
+        // POST api/v1/auth/reset-password/check
+        [HttpPost("reset-password/check")]
+        [AllowAnonymous]
+        [EnableRateLimiting(AuthRateLimitPolicies.ResetPassword)]
+        public async Task<ActionResult<MessageResponse>> CheckResetCode(
+            [FromBody] CheckResetCodeRequest request, [FromServices] IPasswordResetService resetService)
+        {
+            return Ok(await resetService.CheckResetCodeAsync(request));
         }
 
         // POST api/v1/auth/change-password

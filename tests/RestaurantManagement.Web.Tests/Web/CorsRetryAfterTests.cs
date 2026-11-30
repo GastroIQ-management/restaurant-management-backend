@@ -30,7 +30,7 @@ public class CorsRetryAfterTests : IDisposable
     public async Task Register_RateLimitedFromAllowedOrigin_ExposesRetryAfter()
     {
         // Arrange
-        _factory.RegistrationService.RegisterAsync(Arg.Any<RegisterRequest>())
+        _factory.RegistrationService.RegisterAsync(Arg.Any<RegisterRequest>(), Arg.Any<ClientInfo>())
             .Returns(new AuthResponse { Email = "marina@cantinadanonna.com.br", FirstName = "Marina", LastName = "Rossi" });
         using var factory = _factory.WithWebHostBuilder(builder =>
             builder.ConfigureAppConfiguration((_, configuration) =>
@@ -61,7 +61,9 @@ public class CorsRetryAfterTests : IDisposable
                 email = "marina@cantinadanonna.com.br",
                 password = "Sup3r$ecret!",
                 firstName = "Marina",
-                lastName = "Rossi"
+                lastName = "Rossi",
+                termsVersion = "2026-11-01",
+                privacyPolicyVersion = "2026-11-01"
             })
         };
         request.Headers.Add("Origin", AllowedOrigin);
@@ -74,7 +76,7 @@ public class CorsRetryAfterTests : IDisposable
     public async Task Register_RateLimited_AnswersProblemDetailsWithRateLimitCodeAndRetryAfter()
     {
         // Arrange
-        _factory.RegistrationService.RegisterAsync(Arg.Any<RegisterRequest>())
+        _factory.RegistrationService.RegisterAsync(Arg.Any<RegisterRequest>(), Arg.Any<ClientInfo>())
             .Returns(new AuthResponse { Email = "marina@cantinadanonna.com.br", FirstName = "Marina", LastName = "Rossi" });
         using var factory = _factory.WithWebHostBuilder(builder =>
             builder.ConfigureAppConfiguration((_, configuration) =>

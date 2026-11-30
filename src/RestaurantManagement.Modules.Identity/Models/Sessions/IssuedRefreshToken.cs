@@ -8,5 +8,7 @@ namespace RestaurantManagement.Modules.Identity.Models.Sessions
         public Guid UserId { get; init; }
         public Guid? OrganizationId { get; init; }
         public Guid FamilyId { get; init; }
+        public Guid? LocationId { get; init; }
+        public Guid? DeviceId { get; init; }
     }
 }

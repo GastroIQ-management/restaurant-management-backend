@@ -67,7 +67,23 @@ namespace RestaurantManagement.Modules.Identity.Services.Passwords
 
         public async Task<MessageResponse> ResetPasswordAsync(ResetPasswordRequest request)
         {
-            var user = await _db.Users.FirstOrDefaultAsync(u => u.Email == request.Email);
+            var (user, resetCode) = await FindValidCodeAsync(request.Email, request.Code);
+
+            await ReplacePasswordAsync(user, resetCode, request.NewPassword);
+            await RecordAuditAsync(user.Id);
+            return new MessageResponse { Message = _localizer["PasswordResetSucceeded"].Value };
+        }
+
+        // Shares the lookup, refusals and failure counter with the reset, but changes nothing on success.
+        public async Task<MessageResponse> CheckResetCodeAsync(CheckResetCodeRequest request)
+        {
+            await FindValidCodeAsync(request.Email, request.Code);
+            return new MessageResponse { Message = _localizer["ResetCodeValid"].Value };
+        }
+
+        private async Task<(User User, PasswordResetCode Code)> FindValidCodeAsync(string email, string code)
+        {
+            var user = await _db.Users.FirstOrDefaultAsync(u => u.Email == email);
 
             // The code lookup runs even for an unknown email so both paths look alike.
             var userId = user?.Id ?? Guid.Empty;
@@ -79,15 +95,13 @@ namespace RestaurantManagement.Modules.Identity.Services.Passwords
             if (user == null || !user.IsActive || IsResetLocked(user))
                 throw InvalidRequest();
 
-            if (resetCode == null || !_hasher.IsMatch(user.Id, request.Code, resetCode.CodeHash))
+            if (resetCode == null || !_hasher.IsMatch(user.Id, code, resetCode.CodeHash))
             {
                 await RegisterFailedAttemptAsync(user);
                 throw InvalidRequest();
             }
 
-            await ReplacePasswordAsync(user, resetCode, request.NewPassword);
-            await RecordAuditAsync(user.Id);
-            return new MessageResponse { Message = _localizer["PasswordResetSucceeded"].Value };
+            return (user, resetCode);
         }
 
         // The password is already saved; a failed audit write must not fail the request.

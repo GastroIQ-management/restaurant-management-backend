@@ -34,6 +34,10 @@ namespace RestaurantManagement.Modules.Organization.Migrations
                         .HasColumnType("text")
                         .HasColumnName("address");
 
+                    b.Property<string>("AddressLine2")
+                        .HasColumnType("text")
+                        .HasColumnName("address_line2");
+
                     b.Property<long>("ChangeStamp")
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("bigint")
@@ -55,6 +59,10 @@ namespace RestaurantManagement.Modules.Organization.Migrations
                     b.Property<TimeSpan?>("ClockError")
                         .HasColumnType("interval")
                         .HasColumnName("clock_error");
+
+                    b.Property<string>("Cnpj")
+                        .HasColumnType("text")
+                        .HasColumnName("cnpj");
 
                     b.Property<string>("Code")
                         .IsRequired()
@@ -79,6 +87,14 @@ namespace RestaurantManagement.Modules.Organization.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("created_by_user_id");
 
+                    b.Property<string>("District")
+                        .HasColumnType("text")
+                        .HasColumnName("district");
+
+                    b.Property<string>("LegalName")
+                        .HasColumnType("text")
+                        .HasColumnName("legal_name");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("text")
@@ -89,7 +105,6 @@ namespace RestaurantManagement.Modules.Organization.Migrations
                         .HasColumnName("organization_id");
 
                     b.Property<string>("PhoneNumber")
-                        .IsRequired()
                         .HasColumnType("text")
                         .HasColumnName("phone_number");
 
@@ -110,6 +125,10 @@ namespace RestaurantManagement.Modules.Organization.Migrations
                     b.Property<int>("Status")
                         .HasColumnType("integer")
                         .HasColumnName("status");
+
+                    b.Property<string>("StreetNumber")
+                        .HasColumnType("text")
+                        .HasColumnName("street_number");
 
                     b.Property<string>("TimeZone")
                         .IsRequired()
@@ -211,6 +230,10 @@ namespace RestaurantManagement.Modules.Organization.Migrations
                         .IsRequired()
                         .HasColumnType("text")
                         .HasColumnName("name");
+
+                    b.Property<DateTime?>("OnboardingCompletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("onboarding_completed_at");
 
                     b.Property<string>("PrimaryColor")
                         .HasColumnType("text")

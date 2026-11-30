@@ -1,3 +1,4 @@
+using RestaurantManagement.Modules.Identity.Models.Sessions;
 using System.Globalization;
 using Microsoft.Extensions.Logging;
 using NSubstitute;
@@ -36,7 +37,7 @@ namespace RestaurantManagement.Modules.Identity.Tests
             var request = new RegisterRequest { Email = "giulia@cantinadanonna.com.br", Password = "Password1!", FirstName = "Giulia", LastName = "Rossi" };
 
             // Act
-            await sut.RegisterAsync(request);
+            await sut.RegisterAsync(request, new ClientInfo());
 
             // Assert
             await emailService.Received(1).SendVerificationEmailAsync("giulia@cantinadanonna.com.br", "Giulia", Arg.Any<string>(), 15, expectedLanguage);

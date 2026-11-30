@@ -3,7 +3,7 @@ using Microsoft.Extensions.Logging;
 using NSubstitute;
 using RestaurantManagement.Modules.Organization.Data;
 using RestaurantManagement.Modules.Organization.Models;
-using RestaurantManagement.Modules.Organization.Services;
+using RestaurantManagement.Modules.Organization.Services.Organizations;
 using RestaurantManagement.Shared.Auth;
 using RestaurantManagement.Shared.Data.AuditLog;
 using RestaurantManagement.Shared.Data.Tenancy;

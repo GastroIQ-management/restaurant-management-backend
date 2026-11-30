@@ -23,25 +23,6 @@ namespace RestaurantManagement.Modules.Identity.Tests
         }
 
         [Fact]
-        [Trait("Rule", "V1")]
-        public async Task VerifyEmail_ValidRequest_ReturnsOkWithMessageBody()
-        {
-            // Arrange
-            var verificationService = Substitute.For<IVerificationService>();
-            verificationService.VerifyEmailAsync(Arg.Any<VerifyEmailRequest>())
-                .Returns(new MessageResponse { Message = "UserVerified" });
-            var sut = CreateSut(verificationService);
-
-            // Act
-            var result = await sut.VerifyEmail(new VerifyEmailRequest { Email = "user@test.com", Code = "123456" });
-
-            // Assert
-            var okResult = result.Result.Should().BeOfType<OkObjectResult>("a correct code verifies the email and answers 200").Subject;
-            var body = okResult.Value.Should().BeOfType<MessageResponse>().Subject;
-            body.Message.Should().NotBeNullOrEmpty();
-        }
-
-        [Fact]
         [Trait("Rule", "RS1")]
         public async Task ResendVerification_ValidRequest_ReturnsOkWithMessageBody()
         {

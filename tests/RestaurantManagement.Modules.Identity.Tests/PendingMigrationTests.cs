@@ -1,3 +1,4 @@
+using RestaurantManagement.Modules.Identity.Models.Sessions;
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
@@ -55,7 +56,7 @@ namespace RestaurantManagement.Modules.Identity.Tests
             };
 
             // Act
-            var act = () => sut.RegisterAsync(request);
+            var act = () => sut.RegisterAsync(request, new ClientInfo());
 
             // Assert: matches the "column verification_failed_attempts does not exist" error
             // reported when registering against an under-migrated database.
@@ -95,7 +96,7 @@ namespace RestaurantManagement.Modules.Identity.Tests
             };
 
             // Act
-            var act = () => sut.RegisterAsync(request);
+            var act = () => sut.RegisterAsync(request, new ClientInfo());
 
             // Assert
             await act.Should().NotThrowAsync("registration works on a database with every migration applied");

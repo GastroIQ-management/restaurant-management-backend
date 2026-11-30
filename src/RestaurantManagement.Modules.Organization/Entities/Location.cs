@@ -17,12 +17,18 @@ namespace RestaurantManagement.Modules.Organization.Entities
         public string State { get; set; } = null!;
         public string PostalCode { get; set; } = null!;
         public string Country { get; set; } = null!;
-        public string PhoneNumber { get; set; } = null!;
+        public string? PhoneNumber { get; set; }
         public LocationStatus Status { get; set; } = LocationStatus.Active;
 
         public string TimeZone { get; set; } = null!;
         public LocationType Type { get; set; }
         public string Code { get; set; } = null!;
+
+        public string? StreetNumber { get; set; }
+        public string? AddressLine2 { get; set; }
+        public string? District { get; set; }
+        public string? Cnpj { get; set; }
+        public string? LegalName { get; set; }
 
 
         // Navigation

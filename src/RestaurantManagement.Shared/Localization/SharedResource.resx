@@ -27,6 +27,9 @@
   <data name="RequiredAttribute_ValidationError" xml:space="preserve">
   <value>The {0} field is required.</value>
   </data>
+  <data name="PinRules_ValidationError" xml:space="preserve">
+    <value>The PIN must be exactly 4 digits, not all the same and not a straight run such as 1234 or 4321.</value>
+  </data>
   <data name="MaxLengthAttribute_ValidationError" xml:space="preserve">
     <value>The field {0} must be a maximum of {1} characters.</value>
   </data>
@@ -72,9 +75,6 @@
   <data name="InvalidRefreshToken" xml:space="preserve">
     <value>The refresh token is invalid or expired. Please request a new login session.</value>
   </data>
-  <data name="UserVerified" xml:space="preserve">
-    <value>Your account has been verified successfully.</value>
-  </data>
   <data name="InvalidOrExpiredCode" xml:space="preserve">
     <value>The verification code is invalid or has expired.</value>
   </data>
@@ -83,6 +83,9 @@
   </data>
   <data name="VerificationCodeRecentlySent" xml:space="preserve">
     <value>A verification code was sent recently. Please wait a moment before requesting another.</value>
+  </data>
+  <data name="EmailNotVerified" xml:space="preserve">
+    <value>Verify your email to sign in.</value>
   </data>
   <data name="InvalidEmailOrPassword" xml:space="preserve">
     <value>Invalid email or password.</value>
@@ -110,6 +113,18 @@
   </data>
   <data name="LocationCodeAlreadyUsed" xml:space="preserve">
     <value>Another location of this organization already uses this code.</value>
+  </data>
+  <data name="PostalCodeInvalid" xml:space="preserve">
+    <value>The postal code is not valid.</value>
+  </data>
+  <data name="PostalCodeNotFound" xml:space="preserve">
+    <value>No address was found for this postal code.</value>
+  </data>
+  <data name="PostalCodeCountryNotSupported" xml:space="preserve">
+    <value>Postal code lookup is not available for this country.</value>
+  </data>
+  <data name="PostalCodeLookupUnavailable" xml:space="preserve">
+    <value>The postal code lookup is not available right now. Enter the address by hand.</value>
   </data>
   <data name="UserNotMemberOfOrganization" xml:space="preserve">
     <value>User is not a member of this organization.</value>
@@ -204,6 +219,9 @@
   <data name="IanaTimeZone_ValidationError" xml:space="preserve">
     <value>{0} must be a valid IANA time zone name.</value>
   </data>
+  <data name="Cnpj_ValidationError" xml:space="preserve">
+    <value>{0} must be a valid CNPJ.</value>
+  </data>
   <data name="UrlAttribute_ValidationError" xml:space="preserve">
     <value>The {0} field is not a valid URL.</value>
   </data>
@@ -218,6 +236,9 @@
   </data>
   <data name="InvalidEmailOrResetCode" xml:space="preserve">
     <value>Invalid email or reset code.</value>
+  </data>
+  <data name="ResetCodeValid" xml:space="preserve">
+    <value>The code is valid.</value>
   </data>
   <data name="PasswordResetSucceeded" xml:space="preserve">
     <value>Password reset. Sign in with your new password.</value>
@@ -299,6 +320,21 @@
   </data>
   <data name="ClientTimeTooOld" xml:space="preserve">
     <value>The action time cannot be older than 7 days.</value>
+  </data>
+  <data name="PinNotAllowedForOwner" xml:space="preserve">
+    <value>This member cannot have a PIN.</value>
+  </data>
+  <data name="DeviceNotFound" xml:space="preserve">
+    <value>Device not found.</value>
+  </data>
+  <data name="DeviceInvalid" xml:space="preserve">
+    <value>Device token is not valid.</value>
+  </data>
+  <data name="InvalidPin" xml:space="preserve">
+    <value>Incorrect PIN.</value>
+  </data>
+  <data name="DeviceLocationClosed" xml:space="preserve">
+    <value>Devices cannot be set up at a closed location.</value>
   </data>
 </root>
 

@@ -90,10 +90,18 @@ namespace RestaurantManagement.Modules.Identity.Services.Sessions
             if (user == null || isLocked)
                 await SimulateFailedAttemptAsync(user == null, client.IpAddress);
 
-            // Unknown email, wrong password, locked, unverified and deactivated accounts all collapse into the
+            // Unknown email, wrong password, locked and deactivated accounts all collapse into the
             // same response so none of them can be told apart from the outside.
-            if (user == null || isLocked || !isPasswordValid || !user.IsVerified || !user.IsActive)
+            if (user == null || isLocked || !isPasswordValid || !user.IsActive)
                 throw new BusinessException(SessionErrorCodes.InvalidCredentials, _localizer["InvalidEmailOrPassword"].Value);
+
+            // Only someone who proved the password learns the account is unverified. Nothing is stored or
+            // cleared; the simulated failure keeps the database work equal to a wrong password.
+            if (!user.IsVerified)
+            {
+                await SimulateFailedAttemptAsync(false, client.IpAddress);
+                throw new BusinessException(SessionErrorCodes.EmailNotVerified, _localizer["EmailNotVerified"].Value);
+            }
 
             // A correct password restarts this address's count; the account's count ages out of its window.
             await _lockout.ClearAddressAsync(user, client.IpAddress);
@@ -109,13 +117,51 @@ namespace RestaurantManagement.Modules.Identity.Services.Sessions
                 await _refreshTokens.RevokeAsync(previousRefreshToken);
 
             // Issued only after every check passed, so a refused login leaves no token behind.
-            var issued = await _refreshTokens.IssueAsync(user.Id, null, client.DeviceDescription, client.IpAddress);
+            return await BuildSessionAsync(user, null, client);
+        }
+
+        public async Task<SessionResult> StartSessionAsync(Guid userId, Guid? organizationId, ClientInfo client)
+        {
+            var user = await _db.Users.FirstOrDefaultAsync(u => u.Id == userId);
+            if (user == null || !user.IsActive || !user.IsVerified)
+                throw InvalidSession();
+
+            // Same generic refusal as any invalid session, so it never reveals whether the organization exists.
+            if (organizationId.HasValue && !await _organizations.IsMemberOfAsync(user.Id, organizationId.Value))
+                throw InvalidSession();
+
+            // The organization is set explicitly, so the token never depends on how many memberships exist.
+            return await BuildSessionAsync(user, organizationId, client);
+        }
+
+        public async Task<SessionResult> StartPinSessionAsync(
+            Guid userId, Guid organizationId, Guid locationId, Guid deviceId, ClientInfo client)
+        {
+            var user = await _db.Users.FirstOrDefaultAsync(u => u.Id == userId);
+            if (user == null || !user.IsActive || !user.IsVerified)
+                throw InvalidSession();
+
+            var issued = await _refreshTokens.IssuePinSessionAsync(
+                userId, organizationId, locationId, deviceId, client.DeviceDescription, client.IpAddress);
+            return await BuildResultAsync(user, issued, organizationId, locationId);
+        }
+
+        private async Task<SessionResult> BuildSessionAsync(User user, Guid? organizationId, ClientInfo client)
+        {
+            var issued = await _refreshTokens.IssueAsync(user.Id, organizationId, client.DeviceDescription, client.IpAddress);
+            return await BuildResultAsync(user, issued, organizationId, null);
+        }
+
+        private async Task<SessionResult> BuildResultAsync(
+            User user, IssuedRefreshToken issued, Guid? organizationId, Guid? locationId)
+        {
             var memberOrganizationIds = await _organizations.GetOrganizationIdsAsync(user.Id);
             var organizations = await _organizations.GetActiveChoicesAsync(memberOrganizationIds);
 
-            var auth = SessionResults.BuildAuth(user, _accessTokens.Create(user, memberOrganizationIds, null));
+            var auth = SessionResults.BuildAuth(user, _accessTokens.Create(user, memberOrganizationIds, organizationId, locationId));
             auth.PhoneNumber = null;
             auth.Organizations = organizations;
+            auth.LocationId = locationId;
 
             return SessionResults.Build(auth, issued);
         }
@@ -135,7 +181,8 @@ namespace RestaurantManagement.Modules.Identity.Services.Sessions
             // Same gates as login, so a refresh token can't outlive deactivation, unverified or locked state.
             var isLocked = user != null && user.LockedUntil.HasValue && user.LockedUntil > DateTime.UtcNow;
             var membershipLost = user != null && rotated.OrganizationId.HasValue && !await _organizations.IsMemberOfAsync(user!.Id, rotated.OrganizationId.Value);
-            if (user == null || !user.IsActive || !user.IsVerified || isLocked || membershipLost)
+            var pinSessionLost = user != null && rotated.DeviceId.HasValue && !await IsPinSessionStillValidAsync(rotated);
+            if (user == null || !user.IsActive || !user.IsVerified || isLocked || membershipLost || pinSessionLost)
             {
                 // The replacement was already issued; revoke it so no active token is left behind.
                 await _refreshTokens.RevokeAsync(rotated.Token);
@@ -143,7 +190,18 @@ namespace RestaurantManagement.Modules.Identity.Services.Sessions
             }
 
             var memberOrganizationIds = await _organizations.GetOrganizationIdsAsync(user.Id);
-            return SessionResults.Build(SessionResults.BuildAuth(user, _accessTokens.Create(user, memberOrganizationIds, rotated.OrganizationId)), rotated);
+            var auth = SessionResults.BuildAuth(user, _accessTokens.Create(user, memberOrganizationIds, rotated.OrganizationId, rotated.LocationId));
+            auth.LocationId = rotated.LocationId;
+            return SessionResults.Build(auth, rotated);
+        }
+
+        // A PIN session ends with its device (revoked or moved) or with the member's PIN.
+        private async Task<bool> IsPinSessionStillValidAsync(IssuedRefreshToken token)
+        {
+            var deviceOk = await _db.Devices.AnyAsync(d =>
+                d.Id == token.DeviceId && d.OrganizationId == token.OrganizationId && d.RevokedAt == null && d.LocationId == token.LocationId);
+            return deviceOk && await _db.OrganizationMembers.AnyAsync(m =>
+                m.UserId == token.UserId && m.OrganizationId == token.OrganizationId && m.PinHash != null);
         }
 
         public async Task<SessionResult> SelectOrganizationAsync(
@@ -151,6 +209,10 @@ namespace RestaurantManagement.Modules.Identity.Services.Sessions
         {
             if (request.OrganizationId == Guid.Empty)
                 throw new BusinessException(SessionErrorCodes.SelectOrganizationRequired, _localizer[OrganizationRequiredKey].Value);
+
+            // The device belongs to one organization, so a PIN session cannot switch; nothing is rotated or revoked.
+            if (!string.IsNullOrWhiteSpace(refreshToken) && await _refreshTokens.IsPinSessionAsync(refreshToken))
+                throw InvalidSession();
 
             var user = await _db.Users
                 .FirstOrDefaultAsync(u => u.Id == userId);

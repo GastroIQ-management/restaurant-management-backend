@@ -68,5 +68,6 @@ namespace RestaurantManagement.Modules.Organization.Models
         public decimal ServiceChargeRate { get; set; }
         public decimal DiscountApprovalLimit { get; set; }
         public string BusinessDayCutoff { get; set; } = string.Empty;
+        public DateTime? OnboardingCompletedAt { get; set; }
     }
 }

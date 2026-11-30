@@ -18,7 +18,7 @@ namespace RestaurantManagement.Modules.Identity.Services.Sessions
             _jwtOptions = jwtOptions;
         }
 
-        public string Create(User user, IReadOnlyList<Guid> memberOrganizationIds, Guid? selectedOrganizationId)
+        public string Create(User user, IReadOnlyList<Guid> memberOrganizationIds, Guid? selectedOrganizationId, Guid? locationId = null)
         {
             var claims = new List<Claim>
             {
@@ -37,6 +37,11 @@ namespace RestaurantManagement.Modules.Identity.Services.Sessions
             if (organizationId.HasValue)
             {
                 claims.Add(new Claim(AppClaimTypes.OrganizationId, organizationId.Value.ToString()));
+            }
+
+            if (locationId.HasValue)
+            {
+                claims.Add(new Claim(AppClaimTypes.LocationId, locationId.Value.ToString()));
             }
 
             var jwtKey = _jwtOptions.Key;

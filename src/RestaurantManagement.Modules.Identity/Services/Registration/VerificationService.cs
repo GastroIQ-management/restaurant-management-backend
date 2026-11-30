@@ -35,7 +35,7 @@ namespace RestaurantManagement.Modules.Identity.Services.Registration
             _hasher = hasher;
         }
 
-        public async Task<MessageResponse> VerifyEmailAsync(VerifyEmailRequest request)
+        public async Task<Guid> VerifyEmailAsync(VerifyEmailRequest request)
         {
             var user = await _db.Users.FirstOrDefaultAsync(u => u.Email == request.Email);
 
@@ -68,7 +68,7 @@ namespace RestaurantManagement.Modules.Identity.Services.Registration
             verification.IsUsed = true;
 
             await _db.SaveChangesAsync();
-            return new MessageResponse { Message = _localizer["UserVerified"].Value };
+            return user.Id;
         }
 
         // The request only queues the email, whatever it is: it never reads accounts and never sends,

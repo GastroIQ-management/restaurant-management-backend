@@ -17,6 +17,8 @@ namespace RestaurantManagement.Modules.Organization.Entities
 
         public Currency Currency { get; set; }
 
+        public DateTime? OnboardingCompletedAt { get; set; }
+
         // Navigation Properties
         public OrganizationSettings? Settings { get; set; }
         public ICollection<Location> Locations { get; set; } = new List<Location>();

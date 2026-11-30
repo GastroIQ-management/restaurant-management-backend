@@ -94,7 +94,7 @@ namespace RestaurantManagement.Modules.Identity.Tests
 
             using var loginUnverifiedContext = database.CreateContext();
             var loginUnverifiedAct = () => CreateSessionService(loginUnverifiedContext)
-                .LoginAsync(new LoginRequest { Email = "unverified@test.com", Password = Password }, TestClients.KitchenTablet, null);
+                .LoginAsync(new LoginRequest { Email = "unverified@test.com", Password = "WrongPassword1!" }, TestClients.KitchenTablet, null);
 
             var loginUnknownThrown = await loginUnknownAct.Should().ThrowAsync<BusinessException>();
             var loginWrongPasswordThrown = await loginWrongPasswordAct.Should().ThrowAsync<BusinessException>();
@@ -124,8 +124,8 @@ namespace RestaurantManagement.Modules.Identity.Tests
             // Assert: each endpoint's folded cases share one status code and one message
             var loginStatusCodes = new[] { loginUnknownThrown.Which.StatusCode, loginWrongPasswordThrown.Which.StatusCode, loginUnverifiedThrown.Which.StatusCode };
             var loginMessages = new[] { loginUnknownThrown.Which.Message, loginWrongPasswordThrown.Which.Message, loginUnverifiedThrown.Which.Message };
-            loginStatusCodes.Distinct().Should().ContainSingle("unknown email, wrong password and unverified account must all get the same login status, so nobody can tell which accounts exist");
-            loginMessages.Distinct().Should().ContainSingle("unknown email, wrong password and unverified account must all get the same login message");
+            loginStatusCodes.Distinct().Should().ContainSingle("unknown email, wrong password and unverified account with a wrong password must all get the same login status, so nobody can tell which accounts exist");
+            loginMessages.Distinct().Should().ContainSingle("unknown email, wrong password and unverified account with a wrong password must all get the same login message");
 
             var verifyStatusCodes = new[] { verifyUnknownThrown.Which.StatusCode, verifyInvalidCodeThrown.Which.StatusCode };
             var verifyMessages = new[] { verifyUnknownThrown.Which.Message, verifyInvalidCodeThrown.Which.Message };

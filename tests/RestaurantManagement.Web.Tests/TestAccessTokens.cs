@@ -25,9 +25,16 @@ public static class TestAccessTokens
         => CreateWithSubject(services, userId.ToString(), organizationId);
 
     /// <summary>
+    /// Signs a pass limited to one location (a tablet session). The claim is any text so a test can
+    /// also send one that is not an ID.
+    /// </summary>
+    public static string CreateBoundToLocation(IServiceProvider services, Guid userId, Guid organizationId, string locationClaim)
+        => CreateWithSubject(services, userId.ToString(), organizationId, locationClaim);
+
+    /// <summary>
     /// Signs a valid pass whose user identifier is any text, for example one that is not a user ID.
     /// </summary>
-    public static string CreateWithSubject(IServiceProvider services, string subject, Guid? organizationId)
+    public static string CreateWithSubject(IServiceProvider services, string subject, Guid? organizationId, string? locationClaim = null)
     {
         var jwt = services.GetRequiredService<IOptions<JwtOptions>>().Value;
         var claims = new List<Claim>
@@ -37,6 +44,8 @@ public static class TestAccessTokens
         };
         if (organizationId.HasValue)
             claims.Add(new Claim(AppClaimTypes.OrganizationId, organizationId.Value.ToString()));
+        if (locationClaim is not null)
+            claims.Add(new Claim(AppClaimTypes.LocationId, locationClaim));
         var credentials = new SigningCredentials(
             new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwt.Key)), SecurityAlgorithms.HmacSha256);
         var token = new JwtSecurityToken(jwt.Issuer, jwt.Audience, claims,

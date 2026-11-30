@@ -46,7 +46,7 @@ namespace RestaurantManagement.Modules.Identity.Services.Registration
             _passwordHasher = passwordHasher;
         }
 
-        public async Task<AuthResponse> RegisterAsync(RegisterRequest request)
+        public async Task<AuthResponse> RegisterAsync(RegisterRequest request, ClientInfo client)
         {
             // 1. Check if user already exits
             if (await _db.Users.AnyAsync(u => u.Email == request.Email))
@@ -82,6 +82,10 @@ namespace RestaurantManagement.Modules.Identity.Services.Registration
                 ExpiresAt = DateTime.UtcNow.AddMinutes(_securityOptions.VerificationCodeExpiryMinutes)
             };
             _db.UserVerificationCodes.Add(verification);
+
+            // 5. Store the proof of consent in the same save as the user
+            _db.UserConsents.AddRange(UserConsent.ForNewAccount(
+                user.Id, request.TermsVersion, request.PrivacyPolicyVersion, DateTime.UtcNow, client.IpAddress));
 
             try
             {

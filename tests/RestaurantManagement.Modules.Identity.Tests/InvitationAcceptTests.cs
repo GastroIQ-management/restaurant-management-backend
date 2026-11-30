@@ -1,4 +1,5 @@
 using RestaurantManagement.Modules.Identity.Models.Invitations;
+using RestaurantManagement.Modules.Identity.Models.Sessions;
 using RestaurantManagement.Shared.Utils.Exceptions;
 using Shouldly;
 using static RestaurantManagement.Modules.Identity.Tests.InvitationHarness;
@@ -95,12 +96,59 @@ namespace RestaurantManagement.Modules.Identity.Tests
 
             // Act
             var exception = await Should.ThrowAsync<BusinessException>(() => harness.Anonymous().AcceptWithNewAccountAsync(
-                new AcceptInvitationWithAccountRequest { Token = token, FirstName = "Rita", LastName = "Souza", Password = "Senha@Segura9" }));
+                new AcceptInvitationWithAccountRequest { Token = token, FirstName = "Rita", LastName = "Souza", Password = "Senha@Segura9" }, new ClientInfo()));
 
             // Assert
             exception.StatusCode.ShouldBe(400, "a person with an account accepts while signed in, not by creating a second account");
             exception.Message.ShouldBe("InvitationAccountExistsSignIn");
             harness.IsMemberOfCantina(RitaId).ShouldBeFalse("nothing is joined by the refused request");
+        }
+
+        [Theory]
+        [InlineData("+55 41 99876-5432", "+55 41 99876-5432")]
+        [InlineData("", null)]
+        [InlineData("   ", null)]
+        [InlineData(null, null)]
+        [Trait("Rule", "T183")]
+        public async Task AcceptWithNewAccountAsync_PhoneNumberGivenBlankOrMissing_StoresItOrNull(string? phone, string? expected)
+        {
+            // Arrange
+            using var harness = await InvitationHarness.CreateAsync();
+            await harness.As(AnaId).CreateAsync(Invite("bruno@exemplo.com.br", (BatelId, new[] { "Waiter" })), "en");
+            var token = harness.LatestTokenSentTo("bruno@exemplo.com.br");
+
+            // Act
+            await harness.Anonymous().AcceptWithNewAccountAsync(new AcceptInvitationWithAccountRequest
+            {
+                Token = token,
+                FirstName = "Bruno",
+                LastName = "Souza",
+                Password = "Senha@Segura9",
+                PhoneNumber = phone
+            }, new ClientInfo());
+
+            // Assert
+            using var context = harness.Database.CreateContext();
+            context.Users.Single(u => u.Email == "bruno@exemplo.com.br").PhoneNumber
+                .ShouldBe(expected, "a given phone number is stored; a blank or missing one is stored as no phone number");
+        }
+
+        [Fact]
+        [Trait("Rule", "T185")]
+        public async Task AcceptWithNewAccountAsync_ValidLink_ReturnsTheNewUserAndTheInvitationsOrganization()
+        {
+            // Arrange
+            using var harness = await InvitationHarness.CreateAsync();
+            await harness.As(AnaId).CreateAsync(Invite("bruno@exemplo.com.br", (BatelId, new[] { "Waiter" })), "en");
+            var token = harness.LatestTokenSentTo("bruno@exemplo.com.br");
+
+            // Act
+            var accepted = await harness.Anonymous().AcceptWithNewAccountAsync(
+                new AcceptInvitationWithAccountRequest { Token = token, FirstName = "Bruno", LastName = "Souza", Password = "Senha@Segura9" }, new ClientInfo());
+
+            // Assert
+            accepted.OrganizationId.ShouldBe(CantinaId, "the session that follows is for the organization that invited, set explicitly");
+            harness.IsMemberOfCantina(accepted.UserId).ShouldBeTrue("the returned user is the one who joined");
         }
     }
 }

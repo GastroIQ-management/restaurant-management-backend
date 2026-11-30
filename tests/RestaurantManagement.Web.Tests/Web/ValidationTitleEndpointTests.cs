@@ -21,7 +21,9 @@ public class ValidationTitleEndpointTests : IDisposable
         password = "Pao@Queijo2026",
         firstName = "Joana",
         lastName = "Pereira",
-        phoneNumber = "+55 41 ABCD-EFGH"
+        phoneNumber = "+55 41 ABCD-EFGH",
+        termsVersion = "2026-11-01",
+        privacyPolicyVersion = "2026-11-01"
     };
 
     [Theory]

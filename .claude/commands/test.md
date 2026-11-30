@@ -23,7 +23,8 @@ If I give changes, send them to the tester. Do not implement features.
 
 When I approve the tests (Gate 2), commit them. This is the baseline commit: tests are
 read-only from here.
-1. I must be on the feature's branch `<type>/<spec-name>`; if not, stop and tell me.
+1. I must be on the feature's branch `<type>/<spec-name>`, or, for a slice of a request plan, the
+   request's shared branch; if not, stop and tell me.
 2. `dotnet build RestaurantManagement.sln` and `python3 .claude/scripts/check-security-matrices.py`
    must pass. If either fails, stop and show me the error.
 3. Stage only what the tester wrote, by path: `scenarios.md`, the batch files, stubs, tests and

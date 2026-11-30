@@ -1,3 +1,4 @@
+using RestaurantManagement.Modules.Identity.Models.Sessions;
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
@@ -47,8 +48,8 @@ namespace RestaurantManagement.Modules.Identity.Tests
 
             // Act: fire both registrations at the same time so both can pass the AnyAsync
             // pre-check before either insert commits.
-            var task1 = InvokeCapturingExceptionAsync(() => sut1.RegisterAsync(request1));
-            var task2 = InvokeCapturingExceptionAsync(() => sut2.RegisterAsync(request2));
+            var task1 = InvokeCapturingExceptionAsync(() => sut1.RegisterAsync(request1, new ClientInfo()));
+            var task2 = InvokeCapturingExceptionAsync(() => sut2.RegisterAsync(request2, new ClientInfo()));
             var results = await Task.WhenAll(task1, task2);
 
             // Assert

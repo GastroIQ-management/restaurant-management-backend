@@ -9,6 +9,7 @@ using RestaurantManagement.Modules.Identity.Data;
 using RestaurantManagement.Modules.Identity.Entities.Registration;
 using RestaurantManagement.Modules.Identity.Entities.Users;
 using RestaurantManagement.Modules.Identity.Services.Registration;
+using RestaurantManagement.Modules.Identity.Services.Sessions;
 using RestaurantManagement.Shared.Services.Email;
 using Shouldly;
 using Xunit;
@@ -46,6 +47,8 @@ public class VerificationEmailWorkerEndpointTests : IClassFixture<PostgresDataba
             {
                 services.RemoveAll<IVerificationService>();
                 services.AddScoped<IVerificationService, VerificationService>();
+                services.RemoveAll<ISessionService>();
+                services.AddScoped<ISessionService, SessionService>();
                 services.RemoveAll<IEmailService>();
                 services.AddSingleton(emailService);
             });

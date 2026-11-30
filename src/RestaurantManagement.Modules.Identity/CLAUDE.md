@@ -9,8 +9,9 @@ tests/RestaurantManagement.Web.Tests/Identity/.
 
 Verification is account-level, never organization-scoped: a user has no organization membership (and no
 OrganizationId) until after verification, when they create/join an organization.
-Login collapses unknown email, wrong password, locked account, and unverified account into
-one generic 401; verify collapses unknown email, wrong code and a verification-locked account
+Login collapses unknown email, wrong password, locked account and deactivated account into
+one generic 401; an unverified account with the right password (active, not locked) gets 403
+`auth.email_not_verified` with no token, and still runs the simulated-failure commands; verify collapses unknown email, wrong code and a verification-locked account
 into one generic 401; resend only queues the email and always returns the same acknowledgement, whatever the account state.
 Login hashes against a fixed dummy password when no user row exists, so an unregistered
 email does the same work as a wrong password for a real one, and LoginLockout.SimulateFailureAsync runs the same

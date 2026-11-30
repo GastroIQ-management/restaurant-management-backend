@@ -104,12 +104,13 @@ public class PrivateByDefaultTests : IDisposable
 
     // Scenario 30
     [Theory]
-    [InlineData("/api/v1/auth/register", """{"email":"maria.souza@cantina.com.br","password":"Feijoada#2026","firstName":"Maria","lastName":"Souza"}""")]
+    [InlineData("/api/v1/auth/register", """{"email":"maria.souza@cantina.com.br","password":"Feijoada#2026","firstName":"Maria","lastName":"Souza","termsVersion":"2026-11-01","privacyPolicyVersion":"2026-11-01"}""")]
     [InlineData("/api/v1/auth/login", """{"email":"maria.souza@cantina.com.br","password":"Feijoada#2026"}""")]
     [InlineData("/api/v1/auth/refresh", "")]
     [InlineData("/api/v1/auth/logout", "")]
     [InlineData("/api/v1/auth/verify", """{"email":"maria.souza@cantina.com.br","code":"482913"}""")]
     [InlineData("/api/v1/auth/resend-verification", """{"email":"maria.souza@cantina.com.br"}""")]
+    [InlineData("/api/v1/auth/reset-password/check", """{"email":"maria.souza@cantina.com.br","code":"482913"}""")]
     [Trait("Rule", "T3")]
     [Trait("Rule", "W4")]
     public async Task PublicAuthEndpoint_NoAccessToken_IsNotRefusedAsUnauthorized(string url, string jsonBody)
@@ -124,6 +125,7 @@ public class PrivateByDefaultTests : IDisposable
         };
         _factory.SessionService.LoginAsync(Arg.Any<LoginRequest>(), Arg.Any<ClientInfo>(), Arg.Any<string?>()).Returns(issuedSession);
         _factory.SessionService.RefreshTokenAsync(Arg.Any<string?>()).Returns(issuedSession);
+        _factory.SessionService.StartSessionAsync(Arg.Any<Guid>(), Arg.Any<Guid?>(), Arg.Any<ClientInfo>()).Returns(issuedSession);
         var request = new HttpRequestMessage(HttpMethod.Post, url)
         {
             Content = new StringContent(jsonBody, Encoding.UTF8, "application/json")

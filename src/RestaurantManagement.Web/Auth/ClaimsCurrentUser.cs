@@ -16,6 +16,8 @@ namespace RestaurantManagement.Web.Auth
 
         public Guid? OrganizationId => ReadGuidClaim(AppClaimTypes.OrganizationId);
 
+        public Guid? LocationId => ReadGuidClaim(AppClaimTypes.LocationId);
+
         private Guid? ReadGuidClaim(string claimType)
         {
             var value = _httpContextAccessor.HttpContext?.User.FindFirst(claimType)?.Value;

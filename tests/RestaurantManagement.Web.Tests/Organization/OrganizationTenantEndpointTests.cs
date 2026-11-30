@@ -183,6 +183,8 @@ public class OrganizationTenantEndpointTests : IClassFixture<PostgresDatabaseFix
     [InlineData("GET", "/api/v1/locations")]
     [InlineData("POST", "/api/v1/locations")]
     [InlineData("PUT", "/api/v1/organizations/edit")]
+    [InlineData("POST", "/api/v1/organizations/onboarding/complete")]
+    [Trait("Rule", "OR104")]
     [Trait("Rule", "OR12")]
     public async Task OrganizationEndpoints_NoOrganizationInToken_ReturnsForbiddenOrganizationRequired(string method, string url)
     {

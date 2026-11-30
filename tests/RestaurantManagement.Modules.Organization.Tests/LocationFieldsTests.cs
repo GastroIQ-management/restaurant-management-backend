@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using NSubstitute;
 using RestaurantManagement.Modules.Organization.Entities;
 using RestaurantManagement.Modules.Organization.Models;
-using RestaurantManagement.Modules.Organization.Services;
+using RestaurantManagement.Modules.Organization.Services.Locations;
 using RestaurantManagement.Shared;
 using RestaurantManagement.Shared.Services.Identity;
 using RestaurantManagement.Shared.Utils.Exceptions;
@@ -59,8 +59,6 @@ namespace RestaurantManagement.Modules.Organization.Tests
             { CreateRequest("E. South America Standard Time", null, "PAU"), nameof(CreateLocationRequest.TimeZone) },
             { CreateRequest("America/Sao_Paulo", "Warehouse", "PAU"), nameof(CreateLocationRequest.Type) },
             { CreateRequest("America/Sao_Paulo", "1", "PAU"), nameof(CreateLocationRequest.Type) },
-            { CreateRequest("America/Sao_Paulo", null, null), nameof(CreateLocationRequest.Code) },
-            { CreateRequest("America/Sao_Paulo", null, ""), nameof(CreateLocationRequest.Code) },
             { CreateRequest("America/Sao_Paulo", null, "PAU-01"), nameof(CreateLocationRequest.Code) },
             { CreateRequest("America/Sao_Paulo", null, "PAULISTA001"), nameof(CreateLocationRequest.Code) },
             { EditRequest(null, null, "QSW"), nameof(EditLocationRequest.TimeZone) },

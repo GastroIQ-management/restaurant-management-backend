@@ -187,7 +187,7 @@ wrong, stop and say why.
 ### Docs layout
 - `docs/workflow/`: what the workflow produces, one folder per module:
   `<module>/<YYYY-MM-DD>-<feature>/` holds `spec.md`, `plan.md`, `batches/`, `scenarios.md` and
-  `review.md` (a plan made from a backlog item has no `spec.md`), and `<module>/brief.md` holds
+  `review.md` (a plan made from a backlog item or a plain-language request has no `spec.md`), and `<module>/brief.md` holds
   the module brief. Also `context-map.md` (how the modules relate) and `reviews/` (reviews of
   small changes and backlog fixes)
 - `docs/roadmap/`: build order and status of every slice, the only place for both

@@ -140,6 +140,14 @@ The menu, link and category feeds return what changed after a cursor, plus tombs
 | MD4 | `MenuChangeTrackingTests.DeleteMenu_OfTrattoria_TombstonesCarryTrattoriasOrganizationNeverCantinas` | Every tombstone carries the organization of the deleted row |
 | MD5 | `MenuUnlinkedDeleteTrackingTests.DeleteMenu_WithNoLocationLinks_LeavesOneTombstoneWithNoLocationCarryingTheMenusOrganization` | Deleting an unlinked menu leaves one tombstone with no location, carrying the menu's own organization |
 
+## 8. Setup step
+The Menu module reports the "menu" step of the setup checklist (`GET api/v1/organizations/setup-progress`, Organization matrix section 11) through `ISetupStepSource`.
+
+| ID | Case | Expected | Status | Test |
+|---|---|---|---|---|
+| M95 | The "menu" step (key `menu`, first in order) of an organization with no menu, and with one menu | Not done with no menu; done with at least one; the endpoint lists `{ key: "menu", done }` | ✅ | `MenuSetupStepTests.IsDoneAsync_OrganizationHasNoMenu_ReturnsFalse`, `MenuSetupStepTests.IsDoneAsync_OrganizationHasOneMenu_ReturnsTrue`, `MenuSetupStepTests.KeyAndOrder_MenuStep_AreMenuAndFirst`, `MenuSetupStepEndpointTests.GetSetupProgress_OrganizationWithNoMenu_ListsTheMenuStepNotDone`, `MenuSetupStepEndpointTests.GetSetupProgress_OrganizationWithAMenu_ListsTheMenuStepDone` |
+| M96 | Only another organization has a menu | The step is not done | ✅ | `MenuSetupStepTests.IsDoneAsync_OnlyAnotherOrganizationHasAMenu_ReturnsFalse`, `MenuSetupStepEndpointTests.GetSetupProgress_OnlyTheOwnersOtherOrganizationHasAMenu_ListsTheMenuStepNotDone` |
+
 ## Open questions (no row until decided)
 - **Categories of an unknown menu or location:** the lists answer 200 with an empty list, while
   an unknown menu elsewhere answers 404. Should these be 404 too?

@@ -18,6 +18,7 @@ using RestaurantManagement.Shared.Middleware;
 using RestaurantManagement.Shared.Options;
 using RestaurantManagement.Shared.Services.AuditLog;
 using RestaurantManagement.Shared.Services.Email;
+using RestaurantManagement.Shared.Services.PostalCodes;
 using RestaurantManagement.Shared.Services.ClientTime;
 using RestaurantManagement.Shared.Services.Changes;
 using RestaurantManagement.Shared.Services.Idempotency;
@@ -39,7 +40,10 @@ using RestaurantManagement.Modules.Identity.Services.Sessions;
 using RestaurantManagement.Modules.Menu.Data;
 using RestaurantManagement.Modules.Menu.Services;
 using RestaurantManagement.Modules.Organization.Data;
-using RestaurantManagement.Modules.Organization.Services;
+using RestaurantManagement.Modules.Organization.Services.BusinessDays;
+using RestaurantManagement.Modules.Organization.Services.Locations;
+using RestaurantManagement.Modules.Organization.Services.Organizations;
+using RestaurantManagement.Modules.Organization.Services.PostalCodes;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -96,6 +100,7 @@ builder.Services.AddAuthentication(options =>
 
     options.Events = new JwtBearerEvents
     {
+        OnTokenValidated = LocationClaimValidator.RejectMalformedAsync,
         // Forged and expired tokens answer alike, so the body never says why.
         OnAuthenticationFailed = async ctx =>
         {
@@ -173,6 +178,7 @@ if (builder.Configuration.GetValue("Idempotency:CleanupEnabled", true))
 builder.Services.Configure<EmailOptions>(builder.Configuration.GetSection("Email"));
 builder.Services.Configure<CorsOptions>(builder.Configuration.GetSection("Cors"));
 builder.Services.AddAuthRateLimiting(builder.Configuration);
+builder.Services.AddPostalCodeLookup(builder.Configuration);
 
 // ---------------------------------------------
 // Database Contexts (Per Module)
@@ -317,22 +323,30 @@ builder.Services.AddSingleton<IPasswordHasher, BcryptPasswordHasher>();
 
 // Organization Module Services
 builder.Services.AddScoped<IOrganizationService, OrganizationService>();
+builder.Services.AddScoped<IOnboardingService, OnboardingService>();
+builder.Services.AddScoped<ISetupProgressService, SetupProgressService>();
 builder.Services.AddScoped<ILocationService, LocationService>();
+builder.Services.AddScoped<IPostalCodeService, PostalCodeService>();
 
 // Menu Module Services
 builder.Services.AddScoped<RestaurantManagement.Modules.Menu.Services.IMenuService, RestaurantManagement.Modules.Menu.Services.MenuService>();
 builder.Services.AddScoped<RestaurantManagement.Modules.Menu.Services.IMenuCategoryService, RestaurantManagement.Modules.Menu.Services.MenuCategoryService>();
 builder.Services.AddScoped<RestaurantManagement.Modules.Menu.Services.IMenuChangesService, RestaurantManagement.Modules.Menu.Services.MenuChangesService>();
+builder.Services.AddScoped<RestaurantManagement.Shared.Services.Setup.ISetupStepSource, RestaurantManagement.Modules.Menu.Services.MenuSetupStep>();
 
 // Cross-Module Contracts (Shared interface, implemented by the owning module)
-builder.Services.AddScoped<IOrganizationLookup, RestaurantManagement.Modules.Organization.Services.OrganizationLookup>();
+builder.Services.AddScoped<IOrganizationLookup, RestaurantManagement.Modules.Organization.Services.Organizations.OrganizationLookup>();
 builder.Services.AddSingleton<IBusinessDayCalculator, BusinessDayCalculator>();
-builder.Services.AddScoped<ILocationBusinessDay, RestaurantManagement.Modules.Organization.Services.LocationBusinessDay>();
+builder.Services.AddScoped<ILocationBusinessDay, RestaurantManagement.Modules.Organization.Services.BusinessDays.LocationBusinessDay>();
 builder.Services.AddScoped<IMemberAccessLookup, RestaurantManagement.Modules.Identity.Services.Members.MemberAccessLookup>();
 builder.Services.AddScoped<IOrganizationAccessSetup, RestaurantManagement.Modules.Identity.Services.Members.OrganizationAccessSetup>();
 builder.Services.AddScoped<RestaurantManagement.Modules.Identity.Services.Members.IMemberAccessService, RestaurantManagement.Modules.Identity.Services.Members.MemberAccessService>();
 builder.Services.AddScoped<RestaurantManagement.Modules.Identity.Services.Members.IMemberGridBuilder, RestaurantManagement.Modules.Identity.Services.Members.MemberGridBuilder>();
 builder.Services.AddScoped<RestaurantManagement.Modules.Identity.Services.Members.IMemberDelegationRules, RestaurantManagement.Modules.Identity.Services.Members.MemberDelegationRules>();
+builder.Services.AddScoped<RestaurantManagement.Modules.Identity.Services.Pins.IMemberPinService, RestaurantManagement.Modules.Identity.Services.Pins.MemberPinService>();
+builder.Services.AddScoped<RestaurantManagement.Shared.Services.Setup.ISetupStepSource, RestaurantManagement.Modules.Identity.Services.Pins.StaffPinsSetupStep>();
+builder.Services.AddScoped<RestaurantManagement.Modules.Identity.Services.Devices.IDeviceService, RestaurantManagement.Modules.Identity.Services.Devices.DeviceService>();
+builder.Services.AddScoped<RestaurantManagement.Modules.Identity.Services.Pins.IPinSignInService, RestaurantManagement.Modules.Identity.Services.Pins.PinSignInService>();
 builder.Services.AddScoped<RestaurantManagement.Modules.Identity.Services.Roles.IRoleManagementRules, RestaurantManagement.Modules.Identity.Services.Roles.RoleManagementRules>();
 builder.Services.AddScoped<RestaurantManagement.Modules.Identity.Services.Roles.IRoleService, RestaurantManagement.Modules.Identity.Services.Roles.RoleService>();
 builder.Services.AddScoped<RestaurantManagement.Modules.Identity.Services.Invitations.IInvitationService, RestaurantManagement.Modules.Identity.Services.Invitations.InvitationService>();

@@ -10,5 +10,8 @@ namespace RestaurantManagement.Modules.Identity.Services.Passwords
 
         /// <summary>Replaces the password with a valid code and ends every session of the user (task T7).</summary>
         Task<MessageResponse> ResetPasswordAsync(ResetPasswordRequest request);
+
+        /// <summary>Tells whether the code would reset the password, without using it; a wrong code counts toward the reset lock.</summary>
+        Task<MessageResponse> CheckResetCodeAsync(CheckResetCodeRequest request);
     }
 }

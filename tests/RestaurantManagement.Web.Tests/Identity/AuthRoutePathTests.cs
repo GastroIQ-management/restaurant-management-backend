@@ -35,8 +35,7 @@ public class AuthRoutePathTests : IDisposable
 
         // Act
         var template = endpoints.SingleOrDefault(raw =>
-            raw.EndsWith("/" + action, StringComparison.OrdinalIgnoreCase)
-            && raw.StartsWith("api/v1/auth", StringComparison.OrdinalIgnoreCase));
+            raw.Equals("api/v1/auth/" + action, StringComparison.OrdinalIgnoreCase));
 
         // Assert
         template.ShouldNotBeNull("the auth endpoint must exist under the api/v1/auth path");

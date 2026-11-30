@@ -13,7 +13,9 @@ namespace RestaurantManagement.Modules.Identity.Tests
             Email = "ana@cantinadanonna.com.br",
             Password = "Massa@Fresca2026",
             FirstName = "Ana",
-            LastName = "Souza"
+            LastName = "Souza",
+            TermsVersion = "2026-11-01",
+            PrivacyPolicyVersion = "2026-11-01"
         };
 
         private static List<ValidationResult> Validate(RegisterRequest request)

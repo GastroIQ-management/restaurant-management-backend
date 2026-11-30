@@ -79,7 +79,7 @@ public class InvitationSizeLimitEndpointTests : IClassFixture<PostgresDatabaseFi
         var token = new string('a', 201);
 
         // Act
-        var response = await client.PostAsJsonAsync(url, new { token, firstName = "Bruno", lastName = "Souza", password = "Senha@Segura9" });
+        var response = await client.PostAsJsonAsync(url, new { token, firstName = "Bruno", lastName = "Souza", password = "Senha@Segura9", termsVersion = "2026-11-01", privacyPolicyVersion = "2026-11-01" });
 
         // Assert
         response.StatusCode.ShouldBe(HttpStatusCode.BadRequest, "an oversized token is refused before it is looked up");

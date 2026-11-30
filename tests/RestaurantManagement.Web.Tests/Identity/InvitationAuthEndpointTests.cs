@@ -44,7 +44,7 @@ public class InvitationAuthEndpointTests
                 ["AuthRateLimit:Verify:WindowSeconds"] = "600"
             })));
         var client = factory.CreateClient();
-        var body = new { token = "invalid", firstName = "Bruno", lastName = "Souza", password = "Senha@Segura9" };
+        var body = new { token = "invalid", firstName = "Bruno", lastName = "Souza", password = "Senha@Segura9", termsVersion = "2026-11-01", privacyPolicyVersion = "2026-11-01" };
         await client.PostAsJsonAsync(AcceptWithAccountUrl, body);
 
         // Act
@@ -66,7 +66,7 @@ public class InvitationAuthEndpointTests
 
         // Act
         var response = await client.PostAsJsonAsync(AcceptWithAccountUrl,
-            new { token = "invalid", firstName = "Bruno", lastName = "Souza", password });
+            new { token = "invalid", firstName = "Bruno", lastName = "Souza", password, termsVersion = "2026-11-01", privacyPolicyVersion = "2026-11-01" });
 
         // Assert
         response.StatusCode.ShouldBe(HttpStatusCode.BadRequest, "the new account follows the registration password rules");

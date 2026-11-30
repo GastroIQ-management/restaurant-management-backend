@@ -1,3 +1,4 @@
+using RestaurantManagement.Modules.Identity.Models.Sessions;
 using Microsoft.Extensions.Logging;
 using NSubstitute;
 using Shouldly;
@@ -23,7 +24,7 @@ namespace RestaurantManagement.Modules.Identity.Tests
             var sut = new RegistrationService(context, TestSecurityOptions.Create(), TestLocalizer.Create(), FailingEmailService(), logger, TestVerificationCodeHasher.Create(), TestPasswordHasher.Create());
 
             // Act
-            await sut.RegisterAsync(new RegisterRequest { Email = Email, Password = "Password1!", FirstName = "Maria", LastName = "Silva" });
+            await sut.RegisterAsync(new RegisterRequest { Email = Email, Password = "Password1!", FirstName = "Maria", LastName = "Silva" }, new ClientInfo());
 
             // Assert
             var userId = context.Users.Single().Id;

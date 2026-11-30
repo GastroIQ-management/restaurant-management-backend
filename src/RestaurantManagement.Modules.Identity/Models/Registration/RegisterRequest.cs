@@ -41,6 +41,14 @@ namespace RestaurantManagement.Modules.Identity.Models.Registration
         }
 
         [Required(ErrorMessage = "RequiredAttribute_ValidationError")]
+        [MaxLength(20, ErrorMessage = "MaxLengthAttribute_ValidationError")]
+        public string TermsVersion { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "RequiredAttribute_ValidationError")]
+        [MaxLength(20, ErrorMessage = "MaxLengthAttribute_ValidationError")]
+        public string PrivacyPolicyVersion { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "RequiredAttribute_ValidationError")]
         [MaxLength(100, ErrorMessage = "MaxLengthAttribute_ValidationError")]
         public string LastName
         {

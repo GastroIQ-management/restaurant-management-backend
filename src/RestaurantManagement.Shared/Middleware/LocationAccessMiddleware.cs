@@ -32,7 +32,19 @@ namespace RestaurantManagement.Shared.Middleware
             IStringLocalizer<SharedResource> localizer)
         {
             var isSignedIn = context.User.Identity?.IsAuthenticated == true && currentUser.UserId is not null;
-            if (!isSignedIn || !context.Request.Headers.TryGetValue(HeaderName, out var header))
+            var hasHeader = context.Request.Headers.TryGetValue(HeaderName, out var header);
+            if (isSignedIn && currentUser.LocationId is { } boundLocationId)
+            {
+                // A location-bound pass acts at its own location only; the grid is narrowed to it in AccessGuard.
+                if (hasHeader && (!Guid.TryParse(header.ToString(), out var requested) || requested != boundLocationId))
+                    throw new BusinessException(ErrorCodes.LocationAccessDenied, localizer["LocationAccessDenied"]);
+
+                selectedLocation.LocationId = boundLocationId;
+                await _next(context);
+                return;
+            }
+
+            if (!isSignedIn || !hasHeader)
             {
                 await _next(context);
                 return;

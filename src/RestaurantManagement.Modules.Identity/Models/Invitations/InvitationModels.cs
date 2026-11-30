@@ -42,12 +42,43 @@ namespace RestaurantManagement.Modules.Identity.Models.Invitations
         public DateTime ExpiresAt { get; set; }
     }
 
+    public class InvitationPreviewRequest
+    {
+        [Required(ErrorMessage = "RequiredAttribute_ValidationError")]
+        [MaxLength(200, ErrorMessage = "MaxLengthAttribute_ValidationError")]
+        public string Token { get; set; } = string.Empty;
+    }
+
+    /// <summary>Names only: no ID and never the token.</summary>
+    public class InvitationPreviewLocation
+    {
+        public string Name { get; set; } = string.Empty;
+
+        public List<string> Roles { get; set; } = new();
+    }
+
+    public class InvitationPreviewResponse
+    {
+        public string OrganizationName { get; set; } = string.Empty;
+
+        public string InviterName { get; set; } = string.Empty;
+
+        public string Email { get; set; } = string.Empty;
+
+        public DateTime ExpiresAt { get; set; }
+
+        public List<InvitationPreviewLocation> Locations { get; set; } = new();
+    }
+
     public class AcceptInvitationRequest
     {
         [Required(ErrorMessage = "RequiredAttribute_ValidationError")]
         [MaxLength(200, ErrorMessage = "MaxLengthAttribute_ValidationError")]
         public string Token { get; set; } = string.Empty;
     }
+
+    /// <summary>Who joined and where, so the caller can start that person's session.</summary>
+    public record AcceptedInvitation(Guid UserId, Guid OrganizationId);
 
     public class AcceptInvitationWithAccountRequest
     {
@@ -63,9 +94,27 @@ namespace RestaurantManagement.Modules.Identity.Models.Invitations
         [MaxLength(100, ErrorMessage = "MaxLengthAttribute_ValidationError")]
         public string LastName { get; set; } = string.Empty;
 
+        private string? _phoneNumber;
+
+        [Phone(ErrorMessage = "PhoneAttribute_ValidationError")]
+        [MaxLength(20, ErrorMessage = "MaxLengthAttribute_ValidationError")]
+        public string? PhoneNumber
+        {
+            get => _phoneNumber;
+            set => _phoneNumber = string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+        }
+
         [Required(ErrorMessage = "RequiredAttribute_ValidationError")]
         [PasswordRules]
         [DataType(DataType.Password)]
         public string Password { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "RequiredAttribute_ValidationError")]
+        [MaxLength(20, ErrorMessage = "MaxLengthAttribute_ValidationError")]
+        public string TermsVersion { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "RequiredAttribute_ValidationError")]
+        [MaxLength(20, ErrorMessage = "MaxLengthAttribute_ValidationError")]
+        public string PrivacyPolicyVersion { get; set; } = string.Empty;
     }
 }
